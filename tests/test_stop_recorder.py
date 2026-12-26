@@ -60,6 +60,70 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(src['sequence'], row['sequence'])
         self.assertEqual(src['sha256'], hashlib.sha256(self.path.read_bytes()).hexdigest())
 
+    def check_rejected_bytes(self, raw, message, *picks):
+        self.path.write_bytes(raw)
+        before = {p.name: p.read_bytes() for p in self.root.iterdir()}
+        with self.assertRaisesRegex(ValueError, message):
+            recorder.convert(self.root, self.out, picks)
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir()})
+
+    def test_number_range_at_decode_including_unselected_frames(self):
+        for index, picks in [(1, ()), (2, ('T0001=101',)), (0, ())]:
+            w = window()
+            w['frames'][index]['players'][0]['time_s'] = 'MARK'
+            for literal in (b'3e-512', b'-1.2E-999', b'2e-324', b'1e309'):
+                with self.subTest(index=index, literal=literal):
+                    raw = json.dumps(w).encode().replace(b'"MARK"', literal)
+                    self.check_rejected_bytes(raw, 'T0001.json: .*JSON number', *picks)
+
+    def test_exact_zero_and_smallest_subnormal_survive(self):
+        for index, literal in enumerate((b'0e-512', b'-0.000E+999', b'5e-324')):
+            with self.subTest(literal=literal):
+                self.out = self.root / f'valid{index}.csv'
+                raw = json.dumps(self.w).encode().replace(b'0.125', literal)
+                self.path.write_bytes(raw)
+                recorder.convert(self.root, self.out)
+                self.assertEqual(self.path.read_bytes(), raw)
+                with self.out.open(encoding='utf8', newline='') as handle:
+                    row, = csv.DictReader(handle)
+                self.assertEqual(float(row['selected_time_s']), float(literal))
+                self.assertEqual(row['result'], 'unknown')
+
+    def test_invalid_search_rejected_before_writing(self):
+        for index, picks in [(1, ()), (2, ('T0001=101',)), (2, ())]:
+            cases = [dict(asset='Search', time_s=v) for v in
+                     ('0.55', False, True, -0.1, 86401, [], {})]
+            cases.extend([False, [], {'asset': 'Search'}, dict(asset=None, time_s=.55)])
+            for search in cases:
+                with self.subTest(index=index, picks=picks, search=search):
+                    self.w['frames'][index]['search'] = search
+                    self.check_rejected_bytes(json.dumps(self.w).encode(), 'search', *picks)
+
+    def test_missing_search_and_null_hit_keep_playback(self):
+        for index, search in enumerate((None, dict(asset='A', time_s=None),
+                                        dict(asset=None, time_s=None), dict(asset='A', time_s=0))):
+            with self.subTest(search=search):
+                self.out = self.root / f'empty{index}.csv'
+                self.w['frames'][1].update(search=search,
+                    motion_status='observed' if search else 'no_search_state')
+                row, = self.export()
+                self.assertEqual(row['selected_time_s'], '0.125')
+                side = json.loads(self.out.with_suffix('.sources.json').read_bytes())
+                self.assertEqual(side['sources'][0]['search'], search)
+
+    def test_bad_second_window_preserves_first_and_existing_outputs(self):
+        self.export()
+        for value in (b'false', b'3e-512'):
+            other = window(2)
+            other['frames'][1]['search']['time_s'] = 'MARK'
+            second = json.dumps(other).encode().replace(b'"MARK"', value)
+            (self.root / 'T0002.json').write_bytes(second)
+            self.check_rejected_bytes(self.path.read_bytes(), 'T0002.json: (.*search|.*JSON number)')
+            prior = self.out
+            self.out = self.root / 'fresh.csv'
+            self.check_rejected_bytes(self.path.read_bytes(), 'T0002.json: (.*search|.*JSON number)')
+            self.out = prior
+
     def test_duplicate_json_members_leave_input_and_outputs_untouched(self):
         self.w['frames'][1]['players'][0]['time_s'] = .55
         valid = json.dumps(self.w)

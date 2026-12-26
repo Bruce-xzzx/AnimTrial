@@ -1,5 +1,9 @@
 # Installation and Reproduction
 
+## AnimTrial v0.5.0-beta.1
+
+Open [AnimTrial.html](tools/animtrial/AnimTrial.html) locally after downloading it. No build, UE or Python is needed for review. Use **Open Recording** for trial JSON or CSV. See [quick start](README.md). Stop Review below is the legacy viewer.
+
 ## Recorder 0.1
 
 Use the [Recorder setup on Windows with UE 5.4.4](docs/stop_recorder.md) or

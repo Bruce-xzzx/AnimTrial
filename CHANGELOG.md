@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0-beta.1 · AnimTrial (Pre-release)
+
+- Prevent silent float underflow to zero in the Python converter. Validate search clocks in every frame before export. Explicit null clocks stay missing.
+- Restore the legacy example link in the manual test guide.
+
+- Renamed the project from HorrorFirstPersonGASP-Tools to AnimTrial. Update the [demo bookmark](https://bruce-xzzx.github.io/AnimTrial/).
+- Added single-file browser review of Recorder 0.1 release trials and seven-column CSV. Multiple files are checked in a local worker before applying the selection.
+- Compare across runs, switch time axes, inspect label distributions and export manual results. Reopen valid viewer exports within the 3 MiB CSV limit.
+- Preserved the original Stop Review HTML, optional Python conversion path, plugin source and historical fixtures. See [release notes](RELEASE_NOTES.md).
+
 ## 0.4.0-alpha.1 · First public pre-release
 
 - Added the reviewed Recorder 0.1 source overlay, Python converter and

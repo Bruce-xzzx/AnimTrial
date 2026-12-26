@@ -1,6 +1,6 @@
-# HorrorFirstPersonGASP v0.4.0-alpha.1
+# AnimTrial v0.5.0-beta.1
 
-The release contains [Stop Review](tools/stop-review/README.md), bilingual
+The release contains [AnimTrial](tools/animtrial/AnimTrial.html), its source and synthetic fixtures, legacy [Stop Review](tools/stop-review/README.md), bilingual
 entry points, [UE guides](docs/TUTORIALS.md), synthetic inputs, an offline demo
 animation, Recorder source and companion tools,
 tests and a standard-library release checker.

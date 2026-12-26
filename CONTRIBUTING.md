@@ -1,4 +1,4 @@
-# Contributing to HorrorFirstPersonGASP
+# Contributing to AnimTrial
 
 English and Chinese reports are welcome. Choose [Bug report](.github/ISSUE_TEMPLATE/bug_report.md)
 or [Feature request](.github/ISSUE_TEMPLATE/feature_request.md) in **Issues → New issue**.
@@ -13,7 +13,7 @@ Report potential leaks [privately](SECURITY.md).
 ## Pull requests
 
 1. Keep changes focused and explain how to reproduce the original problem.
-2. Keep Stop Review self-contained. Update the English and Chinese help together.
+2. Keep AnimTrial and legacy Stop Review self-contained. Update the English and Chinese help together.
    Retain missing values and distinguish manual results from automated checks.
 3. Follow [Testing](TESTING.md). Run the relevant tests, regenerate the manifest after
    intentional edits, and review the diff including new files.
@@ -21,5 +21,4 @@ Report potential leaks [privately](SECURITY.md).
    data, Blueprints, builds, private captures, logs, machine paths and credentials.
    Use a public-safe Git identity and check both author and committer metadata.
 
-Describe attribution and licensing for contributed work. The candidate’s MIT scope
-awaits owner confirmation. See [asset boundaries](ASSET_LICENSES.md).
+Describe attribution and licensing for contributed work. Exclude work of uncertain origin. See [asset boundaries](ASSET_LICENSES.md).

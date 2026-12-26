@@ -60,7 +60,7 @@ The execution status and full protocol are in
 | Comfort and motion-sickness acceptance | C | The camera tutorial defines a manual test protocol. | No human comfort result is recorded. Low is a subjective preference. |
 | Complete OS-level packaged mouse-flow acceptance | D | No complete OS-level mouse protocol is documented. The packaged test covered the recorded in-game checks. | The test did not operate the OS mouse or window focus. |
 | Public UE sample project or installer | E | No public Unreal project, Blueprint, map, or installer is included. | GASP and derived assets cannot be redistributed here. |
-| GASP and derived asset redistribution | E | The proposed MIT scope awaits owner confirmation. | GASP, modified animations, Pose Search databases, Choosers, Blueprints, meshes, skeletons, maps, screenshots, logs, and packaged builds are excluded. |
+| GASP and derived asset redistribution | E | The project license excludes Epic assets and derivatives. | GASP, modified animations, Pose Search databases, Choosers, Blueprints, meshes, skeletons, maps, screenshots, logs, and packaged builds are excluded. |
 | Public screenshots or raw evidence | E | Raw evidence is retained privately. | Privacy, provenance, and asset-license review are incomplete. |
 | Full directional horror locomotion style | D | The forward domain is documented; other directions use the legacy route. | Side, diagonal, and backward horror styling were not implemented. |
 | Final female character | D | The reference character is not a final female character. | Not implemented or validated. |
@@ -76,10 +76,11 @@ The A–E grades cover Unreal behavior. The repository tools have separate tests
 
 | Tooling | Verification | Boundary |
 | --- | --- | --- |
+| [AnimTrial](../README.md) | Chrome on Windows, synthetic JSON and seven-column CSV, cross-batch comparison, manual label export and re-import. | Local browser review only. No additional UE validation. |
 | [Stop Review](../tools/stop-review/README.md) | Offline CSV and browser tests, including [partial UE telemetry](reproducibility.md). | Manual labels only. No automated pose or visibility verdict. |
 | `tools/check_release.py` | Standard-library checks for required files, forbidden extensions, paths, secrets, links, and manifest hashes. | A guardrail, not a legal or privacy review. |
 | Unit tests | `python -m unittest discover -s tests -v` | Tests the checker, not Unreal behavior. |
-| Other examples | Synthetic JSON in `examples/` | Documentation inputs. Use the viewer’s separate CSV template for imports. |
+| Other examples | Synthetic JSON in `examples/` | Direct import requires Recorder trial windows. Arbitrary example JSON and schema files are unsupported. |
 
 ## How to use the matrix
 

@@ -1,5 +1,7 @@
 # Security and Privacy
 
+AnimTrial reads local files in a browser worker. Hosting providers may log ordinary page requests. Use the offline file for sensitive work. Keep original JSON, labels and mappings private. Treat spreadsheet formulas in untrusted CSV as unsafe and import fields as plain text.
+
 This repository should not contain credentials, access tokens, private keys,
 machine names, user names, absolute local paths, or production logs.
 

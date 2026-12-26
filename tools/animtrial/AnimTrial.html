@@ -1,0 +1,3111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="worker-src blob:; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>AnimTrial · v0.5.0-beta.1</title><style>* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  color-scheme: dark;
+  --bg: #0c1015;
+  --box: #141a22;
+  --line: #2a3441;
+  --mut: #a6b4c5;
+  --a: #68e2bc;
+  --b: #b6a5ff;
+  background: var(--bg);
+  color: #edf2f7;
+  font:
+    14px/1.5 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+main {
+  max-width: 1550px;
+  margin: auto;
+  padding: 0 3vw 28px;
+  overflow-wrap: anywhere;
+}
+header,
+footer,
+.row,
+.bar,
+.actions,
+.seg,
+.pair,
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header,
+.bar,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+header strong {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+header svg {
+  width: 36px;
+}
+small,
+.mut,
+footer,
+label {
+  color: var(--mut);
+  font-size: 13px;
+}
+h1 {
+  font-size: clamp(21px, 1.9vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.55px;
+  line-height: 1.25;
+  margin-bottom: 5px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.intro {
+  padding: 22px 0 15px;
+  gap: 14px;
+}
+.intro .mut {
+  font-size: 15px;
+}
+.meta {
+  margin-bottom: 17px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.badge,
+code,
+.num,
+.tick,
+.time,
+.diff,
+.id {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  font-size: 12px;
+  border: 1px solid #384455;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: #bbcada;
+}
+.a,
+.green {
+  color: var(--a);
+}
+.b {
+  color: var(--b);
+}
+.badge.green {
+  background: #142e2b;
+  border-color: #27534a;
+  color: var(--a);
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #384454;
+  border-radius: 7px;
+  background: #1c2530;
+  padding: 8px 12px;
+  cursor: pointer;
+  max-width: 100%;
+  min-height: 38px;
+}
+button {
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.35;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+button:hover,
+select:hover,
+summary:hover {
+  background: #293646;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--a);
+  color: #09251d;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #92f2d3;
+}
+.flat {
+  background: transparent;
+  border-color: transparent;
+  color: #bbc9d9;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+  outline: 3px solid #79bcff;
+  outline-offset: 2px;
+}
+select {
+  padding: 6px 9px;
+  text-overflow: ellipsis;
+  color: #edf2f7;
+  font-size: 14px;
+}
+input[type="checkbox"] {
+  min-height: auto;
+  accent-color: var(--a);
+}
+.seg {
+  gap: 2px;
+  background: #0d1219;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 8px;
+  flex-wrap: nowrap;
+}
+.seg button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--mut);
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.seg [aria-pressed="true"] {
+  color: #fff;
+  background: #2a3544;
+  border-color: #404d60;
+}
+section,
+.notice {
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+section > .bar,
+.pad,
+.notice {
+  padding: 14px 18px;
+}
+.rule {
+  border-bottom: 1px solid var(--line);
+}
+.notice {
+  border-left: 3px solid var(--a);
+  background: #132424;
+}
+.notice p,
+.pad p {
+  margin: 6px 0;
+}
+.drop {
+  text-align: center;
+  border: 1px dashed #587d80;
+  padding: 18px 8px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.drag .drop,
+.drag section:first-of-type {
+  outline: 2px solid var(--a);
+}
+.error,
+.clip {
+  color: #ffad96;
+}
+.clear {
+  color: var(--a);
+}
+.unknown {
+  color: #bfcbda;
+}
+.chart {
+  padding: 12px 20px 14px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 110px 1fr 98px;
+  align-items: center;
+  gap: 16px;
+}
+.track {
+  position: relative;
+  height: 54px;
+  background: linear-gradient(to right, #34414e 1px, transparent 1px) 0 0/25%
+    100%;
+  border-right: 1px solid #34414e;
+}
+.rail {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  background: #303b48;
+  border-radius: 3px;
+}
+.fill {
+  height: 100%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+.needle:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px #141a22;
+}
+.b .needle:after {
+  border-radius: 1px;
+  transform: translate(-50%, -40%) rotate(45deg);
+}
+.ruler {
+  height: 28px;
+  position: relative;
+  border-bottom: 1px solid #455364;
+  background: linear-gradient(to right, #475569 1px, transparent 1px) bottom
+    left/5% 6px repeat-x;
+}
+.tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #aebcce;
+}
+.time {
+  text-align: right;
+  font-size: 17px;
+}
+.id {
+  font-size: 15px;
+}
+.range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #869cc715;
+  border-inline: 1px dashed #697992;
+}
+.dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #222d39;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  min-height: 0;
+  font-size: 12px;
+}
+.dot.active {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.diff {
+  font-size: 20px;
+  color: var(--a);
+}
+.bottom {
+  align-items: flex-start;
+  gap: 14px;
+}
+.bottom > section {
+  flex: 1;
+}
+.bottom > .log {
+  flex: 1.25;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.88fr;
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+}
+.pair .num {
+  font-size: 14px;
+}
+.pair select {
+  width: 100%;
+}
+.logline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 80px;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 16px;
+  border-top: 1px solid var(--line);
+}
+.scroll {
+  max-height: 360px;
+  overflow: auto;
+  scrollbar-color: #425166 transparent;
+}
+.logline button {
+  min-height: 31px;
+  padding: 4px 7px;
+  font-size: 13px;
+}
+.logline.selected {
+  background: #203039;
+}
+.logline select {
+  width: 100%;
+  padding: 3px;
+  font-size: 13px;
+  min-height: 32px;
+}
+.slot {
+  display: flex;
+  gap: 4px;
+}
+.slot button {
+  flex: 1;
+}
+.on {
+  background: #354052;
+  border-color: currentColor;
+}
+.filters label {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.filters {
+  display: flex;
+  gap: 9px;
+  padding: 0 16px 12px;
+}
+.filters label:first-child {
+  flex: 1.55;
+}
+.filters select {
+  width: 100%;
+}
+details {
+  padding: 10px 16px;
+  color: var(--mut);
+}
+summary {
+  cursor: pointer;
+}
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chips span {
+  padding: 6px;
+  background: #1d2936;
+  border-radius: 5px;
+}
+footer {
+  padding-block: 8px;
+}
+@media (max-width: 1100px) {
+  .bottom {
+    display: block;
+  }
+  .intro {
+    padding-top: 14px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 1fr 100px;
+  }
+}
+@media (max-width: 650px) {
+  main {
+    padding-inline: 10px;
+  }
+  .wide {
+    display: none;
+  }
+  .lane {
+    grid-template-columns: 46px 1fr 64px;
+    gap: 12px;
+  }
+  .time,
+  .id,
+  .pair .num {
+    font-size: 12px;
+  }
+  .chart {
+    padding-inline: 10px;
+  }
+  .tick {
+    font-size: 11px;
+  }
+  .tick:nth-child(even) {
+    display: none;
+  }
+  .pair,
+  .logline,
+  section > .bar,
+  .pad,
+  .notice {
+    padding: 10px;
+    gap: 5px;
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr 1fr 0.85fr;
+    font-size: 12px;
+  }
+  .pair select {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .filters {
+    padding: 0 10px 10px;
+    flex-wrap: wrap;
+  }
+  .filters label:first-child {
+    flex: 100%;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    font-size: 12px;
+  }
+  .slot {
+    grid-column: 1/-1;
+  }
+  .slot button {
+    min-height: 36px;
+  }
+  .logline select {
+    font-size: 12px;
+    padding: 0;
+  }
+  .seg button,
+  button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .seg {
+    max-width: 100%;
+  }
+  .actions {
+    width: 100%;
+  }
+  .actions button {
+    flex: auto;
+  }
+  .intro .mut {
+    font-size: 14px;
+  }
+  header {
+    gap: 4px;
+  }
+  header .row {
+    gap: 5px;
+  }
+  header strong {
+    font-size: 19px;
+  }
+  header svg {
+    width: 28px;
+  }
+  .diff {
+    font-size: 17px;
+  }
+  .meta {
+    font-size: 12px;
+  }
+  .bar .row {
+    max-width: 100%;
+  }
+  .pair small {
+    font-size: 12px;
+  }
+  .chart .mut {
+    font-size: 12px;
+  }
+}
+.tick {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.tick:first-child {
+  transform: none;
+}
+.tick:last-child {
+  transform: translateX(-100%);
+}
+.lane .id {
+  line-height: 1.25;
+}
+.notice button {
+  flex-shrink: 0;
+}
+.logline button,
+.pair select {
+  min-height: 34px;
+}
+@media (max-width: 650px) {
+  .lane .id {
+    font-size: 11px;
+  }
+  .lane {
+    grid-template-columns: 52px 1fr 59px;
+  }
+  .chart .mut {
+    flex: 1 1 170px;
+  }
+  .notice {
+    position: relative;
+    padding-right: 36px;
+  }
+  .notice #dismiss {
+    position: absolute;
+    right: 4px;
+    top: 5px;
+  }
+  .logline select {
+    min-height: 36px;
+  }
+  .ruler .tick {
+    font-size: 10px;
+  }
+}
+@media (max-width: 365px) {
+  header .badge {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  header button svg {
+    display: none;
+  }
+  header {
+    padding-block: 10px;
+  }
+  .lane {
+    grid-template-columns: 45px 1fr 59px;
+  }
+  .ruler .tick:nth-child(3) {
+    display: none;
+  }
+}
+
+.clear {
+  color: #93ceff;
+}
+.unknown {
+  color: #b8c1cf;
+}
+.tag {
+  display: block;
+  color: inherit;
+  font:
+    12px/1.4 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.tag.clip {
+  color: #ffad96;
+}
+.tag.clear {
+  color: #93ceff;
+}
+.tag.unknown {
+  color: #b8c1cf;
+}
+.case,
+.match,
+.warn {
+  padding: 9px 18px;
+  background: #192532;
+  color: #d6e3ef;
+  font-size: 13px;
+}
+.case b {
+  color: var(--a);
+  font-weight: 500;
+}
+.match,
+.warn {
+  background: #2a241b;
+  color: #ffd697;
+}
+.warn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.lane {
+  grid-template-columns: 126px minmax(0, 1fr) 98px;
+}
+.lane .id {
+  font-size: 14px;
+}
+.bucket .time {
+  color: #edf2f7;
+}
+.bucket .needle {
+  color: white;
+}
+.chart .bar .mut {
+  flex: 1 1 200px;
+}
+.logline {
+  grid-template-columns: 1fr 1fr 1fr minmax(117px, 1.2fr) 80px;
+}
+.dot.mixed {
+  border-style: dashed;
+  color: #e1e8ef;
+}
+.num,
+.time {
+  overflow-wrap: anywhere;
+}
+.lane .time {
+  line-height: 1.2;
+}
+.lane .time .tag {
+  margin-top: 3px;
+}
+@media (max-width: 650px) {
+  .case b {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  .lane {
+    grid-template-columns: 72px minmax(0, 1fr) 64px;
+    gap: 14px;
+  }
+  .lane .id,
+  .bucket,
+  .lane small {
+    font-size: 11px;
+  }
+  .lane .time {
+    font-size: 12px;
+  }
+  .modes {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .modes .seg button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .case,
+  .match,
+  .warn {
+    padding: 8px 10px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr minmax(98px, 1.35fr);
+    gap: 3px;
+  }
+  .logline button {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .logline .slot {
+    gap: 8px;
+  }
+  #reset {
+    padding: 4px 0;
+  }
+  .meta {
+    margin-bottom: 4px;
+  }
+  .chart {
+    padding-top: 7px;
+  }
+  .actions button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 405px) {
+  .modes .seg {
+    flex: auto;
+  }
+  .modes .seg button {
+    flex: 1;
+    padding-inline: 3px;
+  }
+  .actions button svg {
+    display: none;
+  }
+  .actions button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .lane {
+    grid-template-columns: 64px minmax(0, 1fr) 56px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 88px;
+  }
+  .logline button {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .modes .seg {
+    width: 100%;
+  }
+}
+
+.exporthint {
+  padding: 0 16px 10px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.dot.mixed {
+  font-weight: bold;
+  color: #ffd697;
+}
+.scroll .logline .flat {
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  padding: 14px 0 10px;
+}
+.meta {
+  margin-bottom: 4px;
+}
+.modes {
+  gap: 20px;
+}
+.modes small {
+  display: block;
+  margin-bottom: 4px;
+}
+#plot section > .bar {
+  padding-block: 10px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 14px;
+  padding: 10px 18px;
+  background: #192532;
+  font-size: 14px;
+  color: #c8d6e6;
+}
+.reading .totals {
+  grid-column: 1/-1;
+}
+.reading .totals b,
+.chart .mut strong {
+  color: #edf2f7;
+}
+#pairSummary {
+  grid-column: 1/-1;
+  padding: 0;
+  color: #e0eaf6;
+  font-weight: 500;
+}
+.axisHint b {
+  color: var(--a);
+}
+#readHelp {
+  padding: 0;
+  color: #b8cada;
+}
+#readHelp summary {
+  color: var(--a);
+  text-align: right;
+  list-style-position: inside;
+}
+#readHelp[open] {
+  grid-column: 1/-1;
+}
+#readHelp[open] summary {
+  text-align: left;
+}
+#readHelp p {
+  margin: 6px 0;
+}
+.chart .bar {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.assign button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 34px;
+}
+.chart .bar .mut {
+  flex: 1 1 260px;
+}
+.chart .diff {
+  white-space: normal;
+}
+.chart .bar > .mut strong {
+  font-size: 14px;
+}
+@media (max-width: 830px) {
+  .modes {
+    gap: 10px;
+  }
+  .reading {
+    grid-template-columns: 1fr;
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  #readHelp summary {
+    text-align: left;
+  }
+  .chart .bar .mut {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 650px) {
+  .modes {
+    gap: 5px;
+  }
+  .modes > div {
+    flex: auto;
+  }
+  .modes .seg button {
+    flex: 1;
+  }
+  .chart .bar {
+    gap: 6px;
+  }
+  .assign {
+    gap: 4px;
+  }
+  .assign button {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .chart .diff {
+    font-size: 14px;
+  }
+  #plot .track {
+    height: 43px;
+  }
+  .modes small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .modes > div {
+    flex: 1 1 45%;
+  }
+  .modes > div:last-child {
+    flex: 1 1 52%;
+  }
+  .modes .seg button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .chart .bar > .assign {
+    width: 100%;
+  }
+  .assign button {
+    flex: 1;
+  }
+}
+.chooseDot {
+  text-align: right;
+  font-size: 12px;
+  color: var(--mut);
+}
+@media (max-width: 650px) {
+  .lane .id {
+    font-size: 10px;
+  }
+  .chooseDot {
+    font-size: 11px;
+  }
+  .chart .bar {
+    justify-content: flex-start;
+  }
+  .assign {
+    margin-right: auto;
+  }
+}
+@media (max-width: 365px) {
+  .lane {
+    grid-template-columns: 70px minmax(0, 1fr) 55px;
+  }
+}
+</style><body><main></main><script id="engine">
+// One CSV row per stop trial. Unknown outcomes stay separate from reviewed stops.
+function parseTrials(csvText) {
+  const names = ['batch', 'trial', 'sequence', 'selected_time_s',
+    'release_elapsed_s', 'pitch_deg', 'result'];
+  const fail = (line, message, cn) => {
+    const error = new Error('Line ' + line + ': ' + message);
+    error.zhMessage = '第 ' + line + ' 行，' + cn;
+    throw error;
+  };
+  if (typeof csvText !== 'string') fail(1, 'Expected CSV text.', '请输入 CSV 文本。');
+  const text = csvText.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+
+  // Track physical line numbers even when quoted fields contain newlines.
+  function* records() {
+    let line = 1, start = 1, fields = [], field = '';
+    let quoted = false, closed = false;
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === undefined) fail(start, 'Unclosed quoted field.', '引号未闭合。');
+        if (ch === '"' && text[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          quoted = false;
+          closed = true;
+        } else {
+          if (ch === '\n') line++;
+          field += ch;
+        }
+      } else if (ch === ',' || ch === '\n' || ch === undefined) {
+        fields.push(field.trim());
+        field = '';
+        if (ch === ',') {
+          if (fields.length >= names.length) fail(start, 'Too many columns.', '列数超过七列。');
+        } else {
+          if (fields.length > 1 || fields[0] || closed) yield {line: start, fields};
+          fields = [];
+          start = ++line;
+        }
+        closed = false;
+      } else if (closed) {
+        fail(line, 'Unexpected text after closing quote.', '结束引号后有其他字符。');
+      } else if (ch === '"') {
+        if (field.length) fail(line, 'Unexpected quote in unquoted field.', '字段中有未转义的引号。');
+        quoted = true;
+      } else {
+        field += ch;
+      }
+      if (field.length > 128) fail(start, 'Field exceeds 128 characters.', '字段超过 128 个 UTF-16 代码单元。');
+    }
+  }
+
+  function numeric(line, name, value, min, max) {
+    if (!value) return null;
+    const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+    const x = Number(value);
+    if (!decimal.test(value) || !Number.isFinite(x) ||
+        (x === 0 && /[1-9]/.test(value.split(/[eE]/)[0]))) {
+      fail(line, `Invalid number in ${name}.`, `${name} 需要有效的数字。`);
+    }
+    if (x < min || x > max) fail(line, `${name} must be between ${min} and ${max}.`,
+      `${name} 的取值范围是 ${min} 到 ${max}。`);
+    return x;
+  }
+
+  const rows = [], seen = new Set();
+  let header;
+  for (const {line, fields} of records()) {
+    if (!header) {
+      if (fields.length !== names.length || !names.every(name => fields.includes(name))) {
+        fail(line, 'Expected these columns exactly once: ' + names.join(', '),
+          '以下各列应各出现一次：' + names.join(', '));
+      }
+      header = fields;
+      continue;
+    }
+    if (fields.length !== names.length) fail(line, 'Expected seven columns.', '每行应有七列。');
+    if (rows.length >= 2500) fail(line, 'Maximum 2500 trials per file.', '每个文件最多 2500 次试验。');
+    if (fields.some(value => /[\x00-\x08\x0B-\x1F\x7F]/.test(value))) {
+      fail(line, 'Unexpected control character.', '存在无效的控制字符。');
+    }
+    const row = Object.fromEntries(header.map((name, i) => [name, fields[i]]));
+    if (!row.batch || !row.trial) fail(line, 'Both batch and trial are required.', '批次和试次均为必填项。');
+    const key = JSON.stringify([row.batch, row.trial]);
+    if (seen.has(key)) fail(line, 'Duplicate batch and trial. Use one row per stop.', '同一批次内试次编号重复。每次急停只保留一行。');
+    seen.add(key);
+    if (!['clip', 'clear', 'unknown'].includes(row.result)) {
+      fail(line, 'Use clip, clear or unknown for result.', 'result 仅接受小写 clip、clear 或 unknown。');
+    }
+    for (const name of ['selected_time_s', 'release_elapsed_s']) {
+      row[name] = numeric(line, name, row[name], 0, 86400);
+    }
+    row.pitch_deg = numeric(line, 'pitch_deg', row.pitch_deg, -90, 90);
+    if (row.selected_time_s !== null && !row.sequence) {
+      fail(line, 'A selected time requires an animation sequence.', '填写动画播放时间时必须提供动画名称。');
+    }
+    rows.push(row);
+  }
+  if (!header) fail(1, 'Missing CSV header.', '缺少 CSV 表头。');
+  if (!rows.length) fail(1, 'Add at least one trial after the header.', '表头后请至少填写一条记录。');
+  return rows;
+}
+
+function summarizeTrials(rows) {
+  const counts = {total: rows.length, clip: 0, clear: 0, unknown: 0};
+  for (const row of rows) counts[row.result]++;
+  return counts;
+}
+
+</script>
+<script id="sample" type="text/plain">batch,trial,sequence,selected_time_s,release_elapsed_s,pitch_deg,result
+A,T01,Demo_Stop_Right,0.24,0.17,0,clear
+A,T02,Demo_Stop_Right,0.46,0.31,-70,clear
+A,T03,Demo_Stop_Right,0.79,0.22,-80,clip
+A,T04,Demo_Stop_Right,0.91,0.35,-80,clip
+A,T05,Demo_Stop_Right,1.03,0.26,-70,clip
+A,T06,Demo_Stop_Right,1.08,0.39,-80,unknown
+A,T07,Demo_Stop_Right,1.31,0.32,-70,clear
+A,T08,Demo_Stop_Right,1.55,0.35,-80,clear
+B,T01,Demo_Stop_Right,0.18,0.09,0,clear
+B,T02,Demo_Stop_Right,0.38,0.22,-70,clear
+B,T03,Demo_Stop_Right,0.62,0.25,-80,clear
+B,T04,Demo_Stop_Right,0.77,0.41,-80,unknown
+B,T05,Demo_Stop_Right,1.18,0.38,-70,clear
+B,T06,Demo_Stop_Right,1.40,0.29,-80,clear
+B,T07,Demo_Stop_Right,1.64,0.20,-70,clear
+B,T08,Demo_Stop_Right,1.74,0.24,-80,clear
+A,T09,Demo_Stop_Left,0.28,0.11,0,clear
+A,T10,Demo_Stop_Left,0.68,0.22,-70,clear
+A,T11,Demo_Stop_Left,1.17,0.31,-80,unknown
+A,T12,Demo_Stop_Left,1.44,0.39,-80,clear
+B,T09,Demo_Stop_Left,0.43,0.15,0,clear
+B,T10,Demo_Stop_Left,0.72,0.33,-70,clear
+B,T11,Demo_Stop_Left,1.06,0.38,-80,clear
+B,T12,Demo_Stop_Left,,,-80,unknown
+</script>
+<script>const brand={"name":"AnimTrial","subtitle":"Animation Trial Recorder & Review Toolkit","line":"Record. Compare. Review.","mark":"frames","origin":"HorrorFirstPersonGASP"},logo=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke-linejoin="round"><path d="M3 33 15 6h9L12 33z" fill="#69e3be"/><path d="M23 13 37 33H26l-7-11z" fill="#b5a4ff"/><path d="M3 19h34" stroke="#0d1218" stroke-width="3"/></svg>`;
+// Self-contained so it can run inside a local Blob worker.
+// Never pass untrusted text to the JS compiler. Only decode JSON string tokens.
+function recorderReader() {
+  "use strict";
+  function fail(code, path, en, zh) {
+    throw { code, en: path + " · " + en, zh: path + " · " + zh };
+  }
+  function check(ok, path, en, zh, code = "FIELD") {
+    if (!ok) fail(code, path, en, zh);
+  }
+
+  function parse(text) {
+    let i = 0, nodes = 0;
+    const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+    const ws = /[ \r\n\t]*/y;
+    const space = () => { ws.lastIndex = i; ws.exec(text); i = ws.lastIndex; };
+    const syntax = () => fail("JSON", "@" + i, "Invalid JSON", "JSON 语法错误");
+    function string() {
+      const start = i++;
+      while (i < text.length) {
+        if (i - start > 16384) fail("LIMIT", "@" + i, "Long string", "字符串过长");
+        const ch = text[i++];
+        if (ch === "\\") i++;
+        if (ch !== '"') continue;
+        let s;
+        try { s = JSON.parse(text.slice(start, i)); } catch { syntax(); }
+        if (/[\uD800-\uDFFF]/u.test(s)) fail("UNICODE", "@" + i, "Lone surrogate", "孤立代理项");
+        return s;
+      }
+      syntax();
+    }
+    function value(path, depth, integer) {
+      if (depth > 48 || ++nodes > 500000)
+        fail("LIMIT", path, "JSON depth or item limit", "JSON 深度或元素数超限");
+      space();
+      const ch = text[i];
+      if (ch === '"') return string();
+      if (ch === "[" || ch === "{") {
+        const array = ch === "[", close = array ? "]" : "}";
+        const obj = array ? [] : Object.create(null);
+        i++; space();
+        if (text[i] === close) { i++; return obj; }
+        for (;;) {
+          if (array) {
+            obj.push(value(path + "[" + obj.length + "]", depth + 1, false));
+          } else {
+            if (text[i] !== '"') syntax();
+            const k = string();
+            if (k.length > 128) fail("LIMIT", path, "Long key", "字段名过长");
+            const child = path + "." + k;
+            if (Object.hasOwn(obj, k))
+              fail("DUPLICATE_KEY", child, "Repeated JSON key", "JSON 字段重复");
+            space();
+            if (text[i++] !== ":") syntax();
+            const id = /^(trial|release_frame|frame|release_trial|pose_index|mode|custom_mode)$/.test(k);
+            obj[k] = value(child, depth + 1, id);
+          }
+          space();
+          if (text[i] === close) { i++; return obj; }
+          if (text[i++] !== ",") syntax();
+          space();
+        }
+      }
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      number.lastIndex = i;
+      const m = number.exec(text);
+      if (!m) syntax();
+      i = number.lastIndex;
+      const token = m[0], x = Number(token);
+      if (token.length > 128 || !Number.isFinite(x) ||
+          (x === 0 && /[1-9]/.test(token.split(/[eE]/)[0])))
+        fail("NUMBER", path, "Non-representable number", "数字溢出或下溢");
+      if (integer && (!Number.isSafeInteger(x) || /[.eE]/.test(token)))
+        fail("INTEGER", path, "Expected an exact integer", "须为精确整数");
+      return x;
+    }
+    const root = value("$", 0, false);
+    space();
+    if (i !== text.length) syntax();
+    return root;
+  }
+
+  const isObject = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const name = x => typeof x === "string" && !!x.trim() && !/[\x00-\x1f\x7f]/.test(x);
+  const finite = (x, min = 0, max = 86400) => Number.isFinite(x) && min <= x && x <= max;
+  const id = (x, low = 0, high = Number.MAX_SAFE_INTEGER) =>
+    Number.isSafeInteger(x) && low <= x && x <= high;
+  const maxID = 2147483647;
+  const unavailable = ["mesh_unavailable", "no_anim_instance", "no_graph_update",
+    "no_anim_class", "multiple_nodes", "no_node", "no_player", "no_current_player_tick"];
+  function source(s, path) {
+    check(isObject(s) && (s.asset === null || name(s.asset)), path + ".asset",
+      "Expected asset name or null", "需要资产名或 null");
+    check(s.time_s === null || (finite(s.time_s) && !!s.asset), path + ".time_s",
+      "Expected seconds with an asset, or null", "需要资产和有效秒数，或 null");
+  }
+  function motion(f, p) {
+    const s = f.search, stack = f.players;
+    check(Array.isArray(stack), p + ".players", "Expected list", "需要播放器列表");
+    stack.forEach((x, i) => source(x, p + ".players[" + i + "]"));
+    const status = f.motion_status;
+    check(status === "observed" ? isObject(s) && stack.length > 0 :
+      s === null && (status === "no_search_state" ? stack.length > 0 :
+        unavailable.includes(status) && !stack.length),
+      p + ".motion_status", "Inconsistent search or player state", "搜索或播放器状态不一致");
+    if (s !== null) {
+      source(s, p + ".search");
+      check(name(s.database) && (s.pose_index === null || id(s.pose_index, 0, maxID)) &&
+        typeof s.jumped === "boolean" && typeof s.mirrored === "boolean",
+        p + ".search", "Invalid search metadata", "搜索元数据错误");
+    }
+    check(f.pitch_deg === null || finite(f.pitch_deg, -90, 90), p + ".pitch_deg",
+      "Expected pitch in ±90° or null", "俯仰角须在 ±90° 内或为 null");
+    for (const k of ["yaw_deg", "roll_deg", "forward", "right"])
+      check(f[k] === null || Number.isFinite(f[k]), p + "." + k, "Number or null", "需要数字或 null");
+    for (const k of ["velocity_cm_s", "accel_cm_s2", "camera_cm"])
+      check(f[k] === null || (Array.isArray(f[k]) && f[k].length === 3 && f[k].every(Number.isFinite)),
+        p + "." + k, "Vector or null", "需要三维向量或 null");
+    for (const k of ["mode", "custom_mode"])
+      check(f[k] === null || id(f[k], 0, 255), p + "." + k, "Byte or null", "需要字节值或 null");
+  }
+  function validate(w) {
+    check(isObject(w) && w.schema === "gsr/1", "$.schema", "Expected gsr/1", "仅支持 gsr/1", "SCHEMA");
+    check(typeof w.run === "string" && /^[0-9a-f]{32}$/i.test(w.run), "$.run", "Invalid Run ID", "运行编号无效");
+    check(id(w.trial, 1, maxID), "$.trial", "Expected a release trial, not a snapshot", "需要急停试次，不支持快照");
+    check(id(w.release_frame), "$.release_frame", "Missing release", "松键帧无效");
+    check(name(w.engine) && name(w.action), "$.engine/action", "Expected names", "引擎或输入动作缺失");
+    check(finite(w.pre_s, 0, 5) && finite(w.post_s, 0, 10), "$.pre_s/post_s", "Invalid window", "采样窗口无效");
+    check(["complete", "stopped", "pawn_changed", "sample_limit"].includes(w.end_reason),
+      "$.end_reason", "Invalid end reason", "结束状态无效");
+    check(Array.isArray(w.frames) && w.frames.length >= 1 && w.frames.length <= 4096,
+      "$.frames", "Expected 1–4096 frames", "需要 1–4096 帧");
+    let previous = -1, game = 0, clock = 0, anchor;
+    for (const [i, f] of w.frames.entries()) {
+      const p = "$.frames[" + i + "]";
+      check(isObject(f) && id(f.frame) && f.frame > previous, p + ".frame", "Frame order", "帧编号须递增");
+      check(finite(f.game_s, game, 1e12) && finite(f.monotonic_s, clock, 1e12) &&
+        finite(f.delta_s) && f.delta_s > 0, p, "Invalid clocks or tick", "时钟倒退或帧间隔无效");
+      previous = f.frame; game = f.game_s; clock = f.monotonic_s;
+      check((f.release_trial === null || id(f.release_trial, 1, maxID)) &&
+        ((f.release_trial === w.trial) === (f.frame === w.release_frame)),
+        p + ".release_trial", "Release anchor mismatch", "松键事件与试次不符");
+      if (f.frame === w.release_frame) anchor = f;
+      motion(f, p);
+    }
+    check(anchor, "$.release_frame", "Anchor absent", "未找到松键帧");
+    w.frames.forEach((f, i) => {
+      const t = f.since_release_s;
+      check(finite(t, -5) && Math.abs(f.game_s - anchor.game_s - t) < 1e-6 &&
+        (f === anchor ? t === 0 : f.frame < anchor.frame ? t <= 0 : t >= 0),
+        "$.frames[" + i + "].since_release_s", "Inconsistent release clock", "松键后时钟不一致");
+    });
+    check(w.end_reason !== "complete" || w.frames.at(-1).since_release_s >= w.post_s,
+      "$.end_reason", "Incomplete post window", "松键后采样不足");
+  }
+
+  async function sha(bytes) {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return async function readRecorder(bytes, text, file, frame, result = "unknown") {
+    const w = parse(text);
+    validate(w);
+    const trial = "T" + String(w.trial).padStart(4, "0");
+    check(file === trial + ".json", "$.trial", "Filename must be " + trial + ".json",
+      "文件名应为 " + trial + ".json", "FILENAME");
+    const pick = frame === undefined ? w.release_frame : frame;
+    const f = w.frames.find(x => x.frame === pick);
+    check(f && pick >= w.release_frame, "$.frames", "Pick a recorded frame at or after release",
+      "请指定松键帧或此后已有帧", "PICK");
+    check(["clip", "unknown", "clear"].includes(result) &&
+      !(result === "clear" && w.end_reason !== "complete"),
+      "result", "Invalid label or interrupted clear", "标签无效或中断窗口标为未见穿模", "LABEL");
+    check(globalThis.crypto?.subtle, "SHA-256", "Secure context required", "需要安全上下文", "CRYPTO");
+    const player = f.players[0];
+    const sequence = player?.asset ?
+      "seq_" + (await sha(new TextEncoder().encode(player.asset))).slice(0, 16) : "";
+    return {
+      batch: "R" + w.run, trial, sequence, selected_time_s: player?.time_s ?? null,
+      release_elapsed_s: f.since_release_s, pitch_deg: f.pitch_deg, result,
+      hit: f.search?.time_s ?? null,
+      source: { kind: "gsr/1", sha256: await sha(bytes), frame: pick,
+        release_frame: w.release_frame, end_reason: w.end_reason,
+        motion_status: f.motion_status, player_count: f.players.length }
+    };
+  };
+}
+
+// Load Recorder.js and the public Stop Review parseTrials first.
+// One local worker per selection. Only immutable summaries cross back to the UI.
+function trialFileWorker(parseCSV, readRecorder, maxRows) {
+  "use strict";
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  async function read({ file, frame, result }) {
+    const bytes = await file.arrayBuffer();
+    let text;
+    try { text = decoder.decode(bytes); }
+    catch { throw { code: "UTF8", en: "Invalid UTF-8", zh: "UTF-8 编码错误" }; }
+    if (/\.json$/i.test(file.name))
+      return [await readRecorder(bytes, text, file.name, frame, result)];
+    if (frame !== undefined || result !== undefined)
+      throw { code: "PICK", en: "Picks require Recorder JSON", zh: "指定帧仅适用于 Recorder JSON" };
+    try { return parseCSV(text); }
+    catch (e) {
+      if (!e.zhMessage) throw e;
+      throw { code: "CSV", en: e.message, zh: e.zhMessage };
+    }
+  }
+  // A request that cannot be decoded never reaches onmessage. Null is the
+  // transfer-failure signal; normal replies are always arrays of groups.
+  self.addEventListener("messageerror", () => self.postMessage(null));
+  self.onmessage = async ({ data }) => {
+    const groups = [];
+    let total = 0;
+    for (const [index, item] of data.entries()) {
+      const name = item.file.name;
+      try {
+        const rows = await read(item);
+        total += rows.length;
+        if (total > maxRows) {
+          groups.push({ name, index, code: "ROW_BUDGET", error: ["Split this import", "请分批导入"] });
+          break;
+        }
+        groups.push({ name, index, rows, bytes: item.file.size });
+      } catch (e) {
+        const detail = e?.en && e?.zh ? [e.en, e.zh] : ["File read failed", "文件读取失败"];
+        groups.push({ name, index, code: e?.en ? e.code : "READ", error: detail });
+      }
+    }
+    self.postMessage(groups);
+  };
+}
+
+function createTrialCore(parseCSV) {
+  "use strict";
+  const MiB = 1024 * 1024;
+  const columns = ["batch", "trial", "sequence", "selected_time_s",
+    "release_elapsed_s", "pitch_deg", "result"];
+  // Budget for a full, canonical seven-column UTF-8 export (including merged files).
+  // A UTF-16 unit costs <=3 bytes; a doubled quote costs 2, a surrogate pair 4.
+  // JS decimal output uses <=17 significant digits. Fixed notation down to 1e-6
+  // needs at most 24 bytes plus a possible pitch sign. Exponent form is shorter.
+  const maxRows = 2500;
+  const rowBytes = 3 * 128 * 3 + (24 + 24 + 25) + 7 // three text fields, numbers, unknown
+    + 2 * columns.length + (columns.length - 1) + 2; // quotes, commas, CRLF
+  const exportBound = columns.join(",").length + maxRows * rowBytes; // ASCII header
+  const csvMiB = Math.ceil(exportBound / MiB); // 3,135,071 bytes rounded to 3 MiB
+  const limits = Object.freeze({ files: 2500, csv: csvMiB * MiB, json: 32 * MiB,
+    bytes: 256 * MiB, preview: 5000, trials: maxRows, issues: 40 });
+  const plans = new WeakMap(), valid = new WeakSet(), byteCosts = new WeakMap();
+  const freeze = Object.freeze;
+  const empty = freeze([]);
+  const problem = (code, en, zh) => Object.assign(new Error(en), { code, zhMessage: zh });
+  function row(r) {
+    if (r.source) freeze(r.source);
+    valid.add(r);
+    return freeze(r);
+  }
+  function seal(groups) {
+    return freeze(groups.map(g => {
+      if (g.rows) {
+        // Retain the cost but never the File or its contents. Also covers legacy
+        // callers combining results from individual read() calls into one plan.
+        const cost = freeze({ bytes: g.bytes });
+        g.rows = freeze(g.rows.map(r => {
+          byteCosts.set(r, cost);
+          return row(r);
+        }));
+      }
+      if (g.error) {
+        g.error = freeze(g.error.map(s => "[" + g.code + "] " + s));
+      }
+      return freeze(g);
+    }));
+  }
+  function failure(code, en, zh, name = "Import", index = 0) {
+    return seal([{ name, index, code, error: [en, zh] }]);
+  }
+  function readMany(files, { signal } = {}) {
+    const cancel = () => failure("ABORT", "Import cancelled", "已取消导入");
+    if (signal?.aborted) return Promise.resolve(cancel());
+    if (!files.length || files.length > limits.files)
+      return Promise.resolve(failure("FILES", "Choose 1–2500 files", "请选择 1–2500 个文件"));
+    const items = [], errors = [];
+    let total = 0;
+    for (const item of files) {
+      const { file, frame, result } = item instanceof File ? { file: item } : item ?? {};
+      const index = items.length;
+      if (!(file instanceof File))
+        return Promise.resolve(failure("FILE", "Expected File", "需要文件", "Import", index));
+      const name = file.name;
+      const limit = /\.json$/i.test(name) ? limits.json : /\.csv$/i.test(name) ? limits.csv : 0;
+      if (!limit || name.length > 255 || file.size > limit)
+        errors.push({ name: name.slice(0, 255), index, code: "FILE",
+          error: ["Use CSV ≤" + csvMiB + " MiB or JSON ≤32 MiB, filename ≤255",
+            "仅支持 CSV ≤" + csvMiB + " MiB 或 JSON ≤32 MiB，文件名最多 255 字符"] });
+      total += file.size;
+      items.push({ file, frame, result });
+    }
+    if (errors.length) return Promise.resolve(seal(errors));
+    if (total > limits.bytes)
+      return Promise.resolve(failure("BYTE_BUDGET", "Selection exceeds 256 MiB", "所选文件合计超过 256 MiB"));
+    return new Promise(resolve => {
+      let worker, url, settled = false;
+      const abort = () => finish(cancel());
+      function finish(groups) {
+        if (settled) return;
+        settled = true;
+        signal?.removeEventListener("abort", abort);
+        if (worker) {
+          worker.onmessage = worker.onerror = null;
+          worker.removeEventListener("messageerror", transferFailed);
+          worker.terminate();
+        }
+        if (url) URL.revokeObjectURL(url);
+        resolve(groups);
+      }
+      const transferFailed = () => finish(failure("WORKER",
+        "Import data transfer failed. Your workspace is unchanged. Retry the import.",
+        "导入数据传输失败，工作区未变。请重试导入。"));
+      const broken = () => finish(failure("WORKER", "Check local Worker and CSP support",
+        "请检查浏览器 Worker 和 CSP 设置"));
+      try {
+        const js = "(" + trialFileWorker + ")((" + parseCSV + "), (" +
+          recorderReader + ")(), " + limits.preview + ");";
+        url = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = e => Array.isArray(e.data) ? finish(seal(e.data)) : transferFailed();
+        worker.onerror = broken;
+        // Some browsers dispatch this event without an onmessageerror property.
+        worker.addEventListener("messageerror", transferFailed);
+        signal?.addEventListener("abort", abort, { once: true });
+        worker.postMessage(items);
+      } catch { broken(); }
+    });
+  }
+  async function read(file, options = {}) {
+    const [g] = await readMany([{ file, frame: options.frame, result: options.result }], options);
+    if (g.error) throw Object.assign([...g.error], { code: g.code });
+    return g.rows;
+  }
+
+  // Reserve the converter's Run + numeric trial namespace, even for re-imported CSV.
+  const run = b => /^R[0-9a-f]{32}$/i.test(b);
+  function identity(r) {
+    const trial = run(r.batch) && /^T[0-9]+$/i.test(r.trial)
+      ? "T" + r.trial.slice(1).replace(/^0+(?=\d)/, "") : r.trial;
+    return JSON.stringify([run(r.batch) ? r.batch.toUpperCase() : r.batch, trial]);
+  }
+  // Only validated, finite scalar fields enter this key. CSV has no frame proof.
+  function observation(r, result = r.result) {
+    return JSON.stringify([r.source?.sha256, r.source?.frame,
+      ...columns.map(k => k === "result" ? result : r[k])]);
+  }
+  function matchesResident(current, incoming) {
+    return observation(current) === observation(incoming,
+      incoming.result === "unknown" ? current.result : incoming.result);
+  }
+  function plan(groups, base = empty, mode = "append") {
+    const seen = new Map(), batches = new Map(), next = [], issues = [], codes = [];
+    const counts = [0, 0, 0, 0];
+    let total = 0;
+    function note(kind, code, at, en, zh) {
+      counts[kind]++;
+      const i = issues.length < limits.issues ? issues.length :
+        kind >= 2 ? codes.indexOf("DUPLICATE") : -1;
+      if (i >= 0) {
+        issues[i] = freeze([at, "[" + code + "] " + en, "[" + code + "] " + zh]);
+        codes[i] = code;
+      }
+    }
+    // TC-01: compare the selection strictly before applying any resident-label
+    // exception. Keep distinct variants so A,A,B and B,A,A count identically.
+    const selection = new Map();
+    function stage(r, file) {
+      if (!valid.has(r)) {
+        note(3, "ROW", file, "Use validated input rows", "请使用已校验的行");
+        return;
+      }
+      const key = identity(r), signature = observation(r);
+      if (!selection.has(key)) selection.set(key, new Map());
+      const variants = selection.get(key);
+      if (variants.has(signature))
+        note(1, "DUPLICATE", file + " · " + r.batch + "/" + r.trial,
+          "Repeated input counted once", "相同输入只计一次");
+      else variants.set(signature, { r, file });
+    }
+    function add(r, file, resident) {
+      if (!valid.has(r)) {
+        note(3, "ROW", file, "Use validated input rows", "请使用已校验的行");
+        return;
+      }
+      const key = identity(r), previous = seen.get(key);
+      const at = file + " · " + r.batch + "/" + r.trial;
+      if (run(r.batch)) {
+        const batch = r.batch.toUpperCase();
+        if (batches.has(batch) && batches.get(batch) !== r.batch) {
+          note(2, "RUN_CASE", at, "Run spelling differs", "相同运行编号大小写不一致");
+          return;
+        }
+        batches.set(batch, r.batch);
+      }
+      if (previous) {
+        if (!resident && previous.resident && matchesResident(previous.r, r))
+          note(1, "DUPLICATE", at, "Skipped, existing label kept", "跳过重复，保留原标签");
+        else note(2, "CONFLICT", at, "Check source, pick or label against " + previous.file,
+          "请核对来源、观察帧或标签，对照 " + previous.file);
+        return;
+      }
+      seen.set(key, { r, resident, file });
+      if (!resident) { next.push(r); counts[0]++; }
+    }
+    if (mode !== "append" && mode !== "replace")
+      note(3, "MODE", "Import", "Invalid mode", "模式无效");
+    if (mode === "append") for (const r of base) add(r, "Workspace", true);
+    let bytes = 0;
+    if (!groups.length || groups.length > limits.files)
+      note(3, "FILES", "Import", "Choose 1–2500 files", "请选择 1–2500 个文件");
+    else for (const [i, g] of groups.entries()) {
+      const at = "#" + ((g.index ?? i) + 1) + " " + g.name;
+      if (g.error) {
+        note(3, g.code || g.error.code || "READ", at, ...g.error.map(x => x.replace(/^\[\w+\] /, "")));
+        continue;
+      }
+      if (!g.rows?.length || (total += g.rows.length) > limits.preview) {
+        note(3, "ROW_BUDGET", at, "Expected 1–5000 preview rows", "预检行数须为 1–5000");
+        break;
+      }
+      const costs = new Set(g.rows.map(r => byteCosts.get(r)));
+      for (const cost of costs) bytes += cost?.bytes ?? 0;
+      if (bytes > limits.bytes) {
+        note(3, "BYTE_BUDGET", at, "Selection exceeds 256 MiB", "所选文件合计超过 256 MiB");
+        break;
+      }
+      for (const r of g.rows) stage(r, at);
+    }
+    for (const [key, variants] of selection) {
+      let first = variants.values().next().value;
+      if (variants.size > 1) {
+        // Choose a resident match for accounting only. Every other distinct
+        // variant still conflicts, so no row of this plan can be committed.
+        const current = seen.get(key)?.r;
+        if (current) {
+          for (const v of variants.values()) {
+            if (matchesResident(current, v.r)) { first = v; break; }
+          }
+        }
+        for (const v of variants.values()) {
+          if (v !== first)
+            note(2, "CONFLICT", v.file + " · " + v.r.batch + "/" + v.r.trial,
+              "Input conflicts with " + first.file, "新增记录与以下输入冲突 " + first.file);
+        }
+      }
+      add(first.r, first.file, false);
+    }
+    if (seen.size > limits.trials)
+      note(3, "CAPACITY", "Import", "Limit of 2500 trials", "工作区最多 2500 条");
+    const ready = counts[0] > 0 && !counts[2] && !counts[3];
+    const report = freeze({ counts: freeze(counts), issues: freeze(issues), codes: freeze(codes),
+      next: ready ? freeze(next) : empty, ready, mode });
+    if (ready) plans.set(report, base);
+    return report;
+  }
+  function apply(report, current = empty, { confirmReplace = false } = {}) {
+    if (!report.ready || plans.get(report) !== current)
+      throw problem("STALE", "Invalid or stale plan", "预检无效或已过期");
+    if (report.mode === "replace" && current.length && confirmReplace !== true)
+      throw problem("CONFIRM", "Confirm replacement including labels", "请确认替换工作区与标签");
+    plans.delete(report);
+    return report.mode === "replace" ? report.next : freeze(current.concat(report.next));
+  }
+  function update(data, index, item) {
+    const changed = data.slice();
+    changed[index] = item;
+    return freeze(changed);
+  }
+  function label(data, index, result) {
+    const r = data[index];
+    if (!Number.isInteger(index) || !valid.has(r) || !["unknown", "clear", "clip"].includes(result) ||
+        (result === "clear" && r.source && r.source.end_reason !== "complete"))
+      throw problem("LABEL", "Invalid label or interrupted clear", "标签无效，中断窗口不得标为未见穿模");
+    const edited = row({ ...r, result });
+    byteCosts.set(edited, byteCosts.get(r));
+    return update(data, index, edited);
+  }
+  function reselect(data, index, picked, { confirmReset = false } = {}) {
+    const old = data[index];
+    if (!Number.isInteger(index) || !valid.has(old) || !valid.has(picked) || !old.source ||
+        old.source.sha256 !== picked.source?.sha256 || identity(old) !== identity(picked) ||
+        picked.result !== "unknown" || picked.source.frame === old.source.frame)
+      throw problem("PICK", "Pick another frame from the same file, without a label",
+        "请从同一文件选取另一帧，不传标签");
+    if (old.result !== "unknown" && confirmReset !== true)
+      throw problem("CONFIRM", "Confirm resetting the old label", "请确认重置旧帧标签");
+    return update(data, index, picked);
+  }
+  function toCSV(data) {
+    const quote = x => '"' + String(x ?? "").replaceAll('"', '""') + '"';
+    return [columns.join(","), ...data.map(r => columns.map(k => quote(r[k])).join(","))].join("\r\n");
+  }
+  return freeze({ limits, read, readMany, plan, apply, identity, label, reselect, toCSV });
+}
+
+const core=createTrialCore(parseTrials);
+const syntheticHashes=["dd19ed10a1d2ad038ba89573a25396e1dd9e5170a51e4d94b92eb1bd9ea919fd","caa4840a61f63cf0e73fd01b54b0f50f09f644156fffc0beeccf5773931c7641"];
+const $ = (id) => document.getElementById(id),
+  root = document.querySelector("main");
+let zh = navigator.language.startsWith("zh");
+const t = (en, cn) => (zh ? cn : en),
+  esc = (x) =>
+    String(x)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+const P = "selected_time_s",
+  R = "release_elapsed_s",
+  sample = $("sample").textContent,
+  rows = parseTrials(sample);
+const icons = {
+  play: "M6 4L20 12 6 20Z",
+  folder: "M3 19V5H10L13 8H21V19Z",
+  compare: "M3 7H21M8 3V11M3 17H21M16 13V21",
+  shield: "M12 2L20 5V11Q20 17 12 22Q4 17 4 11V5ZM8 11L11 14L16 9",
+  globe:
+    "M2 12H22M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 2Q4 12 12 22Q20 12 12 2",
+  graph: "M2 12H6L9 4L14 20L17 12H22",
+};
+const icon = (k) =>
+  k
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+      icons[k] +
+      '"/></svg>'
+    : "";
+const btn = (id, label, cls = "", pic = "", attrs = "") =>
+  '<button id="' +
+  id +
+  '" class="' +
+  cls +
+  '" ' +
+  attrs +
+  ">" +
+  icon(pic) +
+  label +
+  "</button>";
+const toggle = (id, label, on) =>
+  btn(id, label, "", "", 'aria-pressed="' + on + '"');
+const select = (id, arr, index, name) =>
+  '<select id="' +
+  id +
+  '" aria-label="' +
+  name +
+  '">' +
+  arr
+    .map(
+      (x, i) =>
+        "<option " +
+        (i === index ? "selected" : "") +
+        ' value="' +
+        i +
+        '">' +
+        esc(x) +
+        "</option>",
+    )
+    .join("") +
+  "</select>";
+const states = ["clip", "clear", "unknown"],
+  results = () =>
+    zh ? ["穿模", "未见穿模", "未知"] : ["Clipping", "No clip seen", "Unknown"];
+const shortBatch = (r) => s.aliases.get(r.batch) || r.batch,
+  names = (r) => esc(shortBatch(r) + " / " + r.trial),
+  num = (n) =>
+    n == null ? "—" : Number(n.toFixed(3)) === n ? n.toFixed(3) : String(n),
+  seconds = (n) => (n == null ? "—" : num(n) + " s");
+function aliases(data) {
+  const batches = new Set(data.map((r) => r.batch)),
+    map = new Map();
+  let i = 0;
+  for (const b of batches)
+    if (/^R[0-9a-f]{32}$/i.test(b)) {
+      let key;
+      do {
+        key = "R" + ++i;
+      } while (batches.has(key));
+      map.set(b, key);
+    }
+  return map;
+}
+function session(data, type) {
+  return {
+    data,
+    type,
+    page: 0,
+    aliases: aliases(data),
+    pins: [data[0], data[1]],
+    focus: data[0],
+    seq: data[0].sequence,
+    batch: null,
+    filter: 0,
+    axis: P,
+    dirty: false,
+    distribution: false,
+    auto: false,
+    exported: false,
+  };
+}
+function example() {
+  let x = session(
+    rows.map((r) => ({ ...r })),
+    "sample",
+  );
+  x.batch = "A";
+  x.focus = x.pins[0] = x.data[3];
+  x.pins[1] = x.data[7];
+  return x;
+}
+let s = example(),
+  saved = null,
+  step = 0,
+  after = false,
+  panel = false,
+  groups = [],
+  mode = "replace",
+  ok = false,
+  busy = false,
+  epoch = 0,
+  undo = null;
+const uniq = (k) => [...new Set(s.data.map((d) => d[k]))];
+const subset = () =>
+  s.data.filter(
+    (r) => r.sequence === s.seq && (s.batch === null || s.batch === r.batch),
+  );
+function view() {
+  const all = subset(),
+    list = all.filter((r) => !s.filter || r.result === states[s.filter - 1]);
+  const focus = list.includes(s.focus) ? s.focus : list[0];
+  return { list, focus, counts: summarizeTrials(all) };
+}
+function matchInfo() {
+  const [a, b] = s.pins;
+  if (
+    !a ||
+    !b ||
+    (a.batch === b.batch && a.sequence && a.sequence === b.sequence)
+  )
+    return "";
+  const same = !!a.sequence && a.sequence === b.sequence,
+    id = a.trial === b.trial;
+  const rule = s.auto
+    ? same
+      ? id
+        ? t(
+            "First matching record in import order",
+            "按文件顺序取其他批次首个同动画同编号测试",
+          )
+        : t(
+            "Fallback: first record with matching sequence",
+            "回退到首个同动画测试，编号不同",
+          )
+      : t("Fallback: first trial from another batch", "回退到其他批次首条记录")
+    : a.batch === b.batch
+      ? t("Same batch", "同一批次")
+      : t("Cross-batch pair", "跨批次对比");
+  return (
+    '<div class="match" role="status">' +
+    rule +
+    " · " +
+    (same
+      ? t("Same sequence", "动画相同")
+      : t("Different or missing sequence", "动画不同或缺失")) +
+    " · " +
+    (id ? t("Same ID", "编号相同") : t("Different IDs", "编号不同")) +
+    (zh ? "。" : ". ") +
+    t(
+      "Check conditions. Δ does not measure fix quality.",
+      "请核对实验条件，差值不能证明修复效果。",
+    ) +
+    "</div>"
+  );
+}
+let helpOpen = false;
+function reading(shown, focus) {
+  const c = summarizeTrials(shown),
+    [a, b] = s.pins;
+  const total = t(
+    "Filtered: " + c.total + " tests",
+    "当前筛选共 " + c.total + " 次测试",
+  );
+  const counts = states.map((k, i) => results()[i] + " " + c[k]).join(" · ");
+  const isExample =
+    s.type === "sample" &&
+    !s.distribution &&
+    !step &&
+    a &&
+    b &&
+    [a, b].every((r) => r === s.data[3] || r === s.data[7]);
+  const explain = (k) => {
+    const title =
+      k === P ? t("Playback", "播放位置") : t("After release", "松键后时间");
+    if (a[k] == null || b[k] == null)
+      return title + t(" unavailable", "缺数据，无法比较");
+    if (a[k] === b[k]) return title + t(" both at ", "都是 ") + seconds(a[k]);
+    return title + t(" differs by ", "相差 ") + seconds(delta(a[k], b[k]));
+  };
+  const pair =
+    a && b
+      ? names(a) +
+        " ↔ " +
+        names(b) +
+        "　" +
+        explain(R) +
+        t(" · ", "，") +
+        explain(P) +
+        (!a.sequence || a.sequence !== b.sequence
+          ? t(" · Different or missing animation.", " · 动画不同或缺失。")
+          : "")
+      : t(
+          "Select two tests to see the time difference.",
+          "选两次测试后可看时间差。",
+        );
+  const axis =
+    s.axis === P
+      ? t(
+          "Like a video progress bar: how far has the animation played?",
+          "像视频进度条，表示动画播到了第几秒。",
+        )
+      : t(
+          "Like a stopwatch: how much time has passed since the key was released?",
+          "像秒表，从松开按键开始计时，看过去了多久。",
+        );
+  const missing = shown.filter((r) => r[s.axis] == null).length;
+  return (
+    '<div class="reading"><div class="totals" aria-live="polite"><b>' +
+    total +
+    "</b>　" +
+    counts +
+    (missing ? t(" · Missing time: ", " · 缺时间 ") + missing : "") +
+    "</div>" +
+    '<div id="pairSummary" class="' +
+    (isExample ? "case" : "") +
+    '">' +
+    pair +
+    "</div>" +
+    '<div class="axisHint"><b>' +
+    (s.axis === P
+      ? t("Playback position", "动画播放位置")
+      : t("Time after release", "松键后时间")) +
+    "</b> · " +
+    axis +
+    "</div>" +
+    '<details id="readHelp" ' +
+    (helpOpen ? "open" : "") +
+    "><summary>" +
+    t("How to read this chart", "怎么看这张图？") +
+    "</summary><div>" +
+    "<p>" +
+    (s.distribution
+      ? t(
+          "Each row groups tests by manual result. The number on the right counts tests, including those missing a time.",
+          "每一行是一种人工判断，右侧数字是测试数，包括缺少时间的测试。",
+        )
+      : t(
+          "Mint ● and purple ◆ identify tests 1 and 2. They do not mean safe or unsafe. The bottom row shows all filtered tests. Pick a dot, then use Set as 1 or 2 to change the pair.",
+          "薄荷绿 ● 和浅紫 ◆ 分别代表对比 1、2，不表示安全或危险。底行圆点来自当前筛选的全部测试。点圆点只会选中，点「设为对比 1 / 2」才会更换对比对象。",
+        )) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Each dot marks a test. Further right means later. A number groups nearby tests. Click repeatedly to cycle. The white ring marks the group and the vertical line shows the exact selected time.",
+      "一个圆点代表一次测试，越靠右表示时间越晚。数字表示附近有几次测试，重复点击可轮换。白圈标出选中的组，竖线标出当前测试的准确时间。",
+    ) +
+    "</p>" +
+    '<p><b class="clip">' +
+    t("Orange: clipping", "橙色：穿模") +
+    '</b> · <b class="clear">' +
+    t("Blue: no clip seen", "蓝色：未见穿模") +
+    "</b> · " +
+    t(
+      "Gray: unknown. Dashed ! includes clipping. Dashed ? mixes unknown and no clip seen.",
+      "灰色：未知。虚线 ! 表示组里有穿模，虚线 ? 表示未见穿模和未知混在一起。",
+    ) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Clipping means a body part appears through another surface or blocks the camera from inside. These labels come from people. Δ is the absolute gap in seconds (s), not a cause or a score. A dash means missing data.",
+      "穿模指身体穿过物体，或镜头看到身体内部。标签来自人工判断。Δ 表示两个时间相差几秒（s），不能说明原因或修复效果。— 表示数据缺失。",
+    ) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Playback starts with the animation. The stopwatch starts at key release. The animation may already be playing then. ",
+      "动画开始播放和松开按键是两个计时起点。松键时，动画可能已经播了一段。",
+    ) +
+    (focus
+      ? t("Selected: ", "当前选中：") +
+        names(focus) +
+        " · " +
+        play() +
+        " " +
+        seconds(focus[P]) +
+        " · " +
+        release() +
+        " " +
+        seconds(focus[R])
+      : t("No matching tests.", "没有匹配的测试。")) +
+    "</p></div></details></div>"
+  );
+}
+function focusActions(focus) {
+  if (!focus) return "";
+  return (
+    '<div class="row assign">' +
+    [0, 1]
+      .map((i) =>
+        btn(
+          "assign" + i,
+          (i ? "◆ " : "● ") + t("Set as ", "设为对比 ") + (i + 1),
+          i ? "b" : "a",
+          "",
+          s.pins[i] === focus ? "disabled" : "",
+        ),
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function focusRow(r) {
+  s.focus = r;
+  s.seq = r.sequence;
+  if (s.batch !== null) s.batch = r.batch;
+  s.filter = 0;
+}
+function source() {
+  return s.type === "sample" || s.synthetic
+    ? s.type === "sample"
+      ? t("Synthetic demo", "合成示例")
+      : s.data[0].source
+        ? t("Recorder JSON · synthetic", "Recorder JSON · 合成")
+        : t("Synthetic CSV", "合成 CSV")
+    : s.data.some((r) => r.source)
+      ? s.data.some((r) => !r.source)
+        ? t("Local JSON + CSV", "本地 JSON + CSV")
+        : t("Recorder JSON · release frame", "Recorder JSON · 松键帧")
+      : t("Local CSV", "本地 CSV");
+}
+const play = () => t("Playback", "动画播放"),
+  release = () => t("After release", "松键后"),
+  batch = () => t("Batch", "批次");
+function guide() {
+  if (!step && !after) return "";
+  const copy = [
+    t(
+      "Next: switch the axis, compare batches or return to your workspace.",
+      "下一步可切换时间轴、跨批次对比或返回工作区。",
+    ),
+    t(
+      "T04 and T08 are both 0.350 s after release at −80°. What was playing?",
+      "T04 与 T08 均在松键后 0.350 秒，俯仰角 −80°。此时动画播到哪里？",
+    ),
+    t(
+      "The clocks start at different events. Playback is 0.910 s vs 1.550 s, a gap of 0.640 s.",
+      "两个时钟起点不同。同一动画播到 0.910 和 1.550 秒，相差 0.640 秒。",
+    ),
+    t(
+      "T04 was marked clip, T08 no clip seen. These manual observations do not prove a cause.",
+      "T04 人工标记为穿模，T08 未见穿模。时间差不能证明原因。",
+    ),
+  ];
+  return (
+    '<div class="notice bar" role="status"><div><b>' +
+    (step
+      ? step + " / 3 · " + t("Synthetic walkthrough", "合成引导")
+      : t("Comparison ready", "对比已保留")) +
+    "</b><p>" +
+    copy[step] +
+    '</p></div><div class="row">' +
+    (step
+      ? (step > 1 ? btn("back", t("Back", "上一步")) : "") +
+        btn(
+          "next",
+          step === 3 ? t("Finish", "完成") : t("Next", "下一步"),
+          "primary",
+        ) +
+        btn("skip", t("Skip", "跳过"), "flat") +
+        btn("exit", t("Exit", "退出"), "flat")
+      : btn("dismiss", "×", "", "", 'aria-label="Dismiss / 关闭"')) +
+    "</div></div>"
+  );
+}
+function importer() {
+  let html =
+    '<section class="pad"><div class="bar"><h2>' +
+    t("Open recording · local preview", "打开记录 · 本地预检") +
+    "</h2>" +
+    btn("cancel", t("Cancel", "取消")) +
+    '</div><div class="drop"><b>' +
+    t(
+      "Drop Recorder JSON or seven-column CSV files here",
+      "拖入 Recorder JSON 或七列 CSV，支持多选",
+    ) +
+    "</b><details><summary>" +
+    t("File types and limits", "格式与大小限制") +
+    "</summary><p>" +
+    t(
+      "UTF-8 · JSON ≤32 MiB · CSV ≤" + core.limits.csv / 1048576 + " MiB · 256 MiB per selection · 2,500 trials",
+      "UTF-8 · JSON ≤32 MiB · CSV ≤" + core.limits.csv / 1048576 + " MiB · 单次 ≤256 MiB · 最多 2500 条",
+    ) +
+    '</p></details><input type="file" multiple id="files" aria-label="Recorder JSON / CSV" accept=".csv,.json"></div><div class="row">' +
+    btn("template", t("Blank template", "空白模板")) +
+    btn("sampleCSV", t("Sample CSV", "示例 CSV")) +
+    "</div><details><summary>" +
+    t("Recording & CSV columns", "采集方式与 CSV 列名") +
+    "</summary><p>" +
+    t(
+      "Capture requires UE Recorder and C++. gsr/1 release windows only. Keep original names (T0001.json). Review starts at release. Sequence names become aliases. CSV columns below.",
+      "采集需要 UE Recorder 和 C++。仅支持 gsr/1 松键窗口。保留原文件名（如 T0001.json）。默认复核松键帧，动画名以别名显示。CSV 列名如下。",
+    ) +
+    "</p><code>" +
+    sample.split("\n")[0] +
+    "</code></details>";
+  if (uniq("batch").length < 2)
+    html +=
+      '<p class="a">' +
+      t(
+        "Compare batches: choose another Run or batch.",
+        "对比批次需不同 Run 或批次。",
+      ) +
+      "</p>";
+  if (busy) html += '<p role="status">' + t("Reading…", "读取中…") + "</p>";
+  if (groups.length) {
+    const { counts, issues } = plan();
+    html +=
+      "<p>" +
+      groups
+        .slice(0, 6)
+        .map((g) => esc(g.name))
+        .join(" · ") +
+      (groups.length > 6 ? " … × " + groups.length : "") +
+      '</p><div class="row">' +
+      btn("replace", t("Replace", "替换"), mode === "replace" ? "on a" : "") +
+      btn(
+        "append",
+        t("Append", "追加"),
+        mode === "append" ? "on a" : "",
+        "",
+        canAppend() ? "" : "disabled",
+      ) +
+      "<small>" +
+      t(
+        "Append to local data. Duplicates skipped. Conflicts block import. Editing ends undo.",
+        "可追加到本地记录。重复跳过，冲突阻止导入。改标签后无法撤销导入。",
+      ) +
+      '</small></div><p class="chips" role="status">' +
+      counts
+        .map(
+          (n, i) =>
+            "<span>" +
+            t(
+              ["New", "Duplicates", "Conflicts", "Errors"][i],
+              ["新增", "重复", "冲突", "错误"][i],
+            ) +
+            " " +
+            n +
+            "</span>",
+        )
+        .join("") +
+      "</p>";
+    if (mode === "append" && counts[2])
+      html +=
+        "<p>" +
+        t(
+          "Conflicts block this selection. Check labels within the selection and against the workspace.",
+          "本次导入被阻止。请核对新文件之间以及与工作区的标签和来源。",
+        ) +
+        "</p>";
+    for (const [file, en, cn] of issues)
+      html += '<p class="error">' + esc(file) + " · " + esc(t(en, cn)) + "</p>";
+    if (s.dirty)
+      html +=
+        '<p class="error">' +
+        t(
+          "Manual edits present. Export your CSV before replacing.",
+          "已有人工修改，替换前建议导出。",
+        ) +
+        "</p>";
+    if (needsOK())
+      html +=
+        '<p><label><input type="checkbox" id="confirm" ' +
+        (ok ? "checked" : "") +
+        ">" +
+        t(
+          "Replace the current workspace and its labels",
+          "确认替换当前工作区和标签",
+        ) +
+        "</label></p>";
+    html += btn(
+      "apply",
+      t("Apply import", "确认导入"),
+      "primary",
+      "",
+      allowed() ? "" : "disabled",
+    );
+  }
+  return html + "</section>";
+}
+function canAppend() {
+  return s.type === "local";
+}
+function needsOK() {
+  return mode === "replace" && (s.dirty || s.edited || s.type !== "sample");
+}
+function plan() {
+  return core.plan(groups, s.data, mode);
+}
+function allowed() {
+  const { counts: c } = plan();
+  return !busy && c[0] > 0 && !c[2] && !c[3] && (!needsOK() || ok);
+}
+let controller,
+  notice = "";
+function closePanel() {
+  controller?.abort();
+  notice = "";
+  panel = false;
+  groups = [];
+  busy = ok = false;
+  epoch++;
+}
+async function load(files) {
+  if (!files.length) return;
+  if (saved) restore();
+  controller?.abort();
+  controller = new AbortController();
+  notice = "";
+  const token /* import sequence */ = ++epoch;
+  panel = busy = true;
+  groups = [];
+  ok = false;
+  mode = canAppend() ? "append" : "replace";
+  render();
+  const items = await core.readMany(files, { signal: controller.signal });
+  if (token !== epoch) return;
+  groups = items;
+  busy = false;
+  render();
+}
+function timeline({ list: shown, focus } = view()) {
+  const k = s.axis,
+    dist = s.distribution,
+    [a, b] = s.pins;
+  const values = [a, b, s.focus, ...s.data.filter((r) => r.sequence === s.seq)]
+    .map((r) => r?.[k])
+    .filter((n) => n != null);
+  const raw = Math.max(0.01, ...values) / 4,
+    scale = 10 ** Math.floor(Math.log10(raw)),
+    end =
+      4 *
+      scale *
+      [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10].find(
+        (x) => x * scale >= raw,
+      );
+  const pct = (r) => (r[k] / end) * 100;
+  const both = a?.[k] != null && b?.[k] != null;
+  const band = both
+    ? '<div class="range" style="left:' +
+      Math.min(pct(a), pct(b)) +
+      "%;width:" +
+      Math.abs(pct(a) - pct(b)) +
+      '%"></div>'
+    : "";
+  const line = (r, i) =>
+    '<div class="lane ' +
+    (i ? "b" : "a") +
+    '"><span class="id">' +
+    (i ? "◆2 " : "●1 ") +
+    (r
+      ? names(r) +
+        '<small class="tag ' +
+        r.result +
+        '">' +
+        results()[states.indexOf(r.result)] +
+        "</small>"
+      : "—") +
+    '</span><div class="track">' +
+    band +
+    '<div class="rail">' +
+    (r?.[k] != null
+      ? '<div class="fill" style="width:' + pct(r) + '%"></div>'
+      : "") +
+    "</div>" +
+    (r?.[k] != null
+      ? '<div class="needle" style="left:' + pct(r) + '%"></div>'
+      : "") +
+    '</div><span class="time">' +
+    seconds(r?.[k]) +
+    "</span></div>";
+  function scatter(items, key) {
+    const marks = [];
+    for (const r of items
+      .filter((x) => x[k] != null)
+      .sort((a, b) => a[k] - b[k])) {
+      const prev = marks.at(-1);
+      if (prev && ((pct(r) - pct(prev[0])) * trackWidth) / 100 < 31)
+        prev.push(r);
+      else marks.push([r]);
+    }
+    const dots = marks
+      .map((g, i) => {
+        const r = g.includes(focus) ? focus : g[0],
+          n = g[(g.indexOf(focus) + 1) % g.length];
+        const mixed = g.some((x) => x.result !== r.result);
+        const hint = esc(
+          (mixed
+            ? states
+                .map(
+                  (k, j) =>
+                    results()[j] +
+                    " × " +
+                    g.filter((x) => x.result === k).length,
+                )
+                .join(" · ") + " | "
+            : "") +
+            g
+              .slice(0, 12)
+              .map(
+                (x) =>
+                  x.batch +
+                  "/" +
+                  x.trial +
+                  " " +
+                  results()[states.indexOf(x.result)] +
+                  " " +
+                  seconds(x[k]),
+              )
+              .join(" · "),
+        );
+        return btn(
+          "dot" + key + "-" + i,
+          mixed
+            ? g.some((x) => x.result === "clip")
+              ? "!"
+              : "?"
+            : g.length > 1
+              ? g.length
+              : "",
+          "dot " +
+            (mixed ? "mixed" : r.result) +
+            (r === focus ? " active" : ""),
+          "",
+          'aria-label="' +
+            hint +
+            '" title="' +
+            hint +
+            '" data-row="' +
+            s.data.indexOf(n) +
+            '" style="left:' +
+            pct(g[0]) +
+            '%"',
+        );
+      })
+      .join("");
+    const cursor =
+      items.includes(focus) && focus?.[k] != null
+        ? '<div class="needle" style="pointer-events:none;left:' +
+          pct(focus) +
+          '%"></div>'
+        : "";
+
+    return (
+      "<div " +
+      (key === 0 ? 'id="track"' : "") +
+      ' class="track"><div class="rail"></div>' +
+      cursor +
+      dots +
+      "</div>"
+    );
+  }
+  const lanes = dist
+    ? states
+        .map((state, i) => {
+          const items = shown.filter((r) => r.result === state),
+            missing = items.filter((r) => r[k] == null).length;
+          return (
+            '<div class="lane bucket ' +
+            state +
+            '"><span>' +
+            results()[i] +
+            "</span>" +
+            scatter(items, i) +
+            '<span class="time">' +
+            items.length +
+            (missing
+              ? '<small class="tag">' +
+                t("No time ", "缺时间 ") +
+                missing +
+                "</small>"
+              : "") +
+            "</span></div>"
+          );
+        })
+        .join("")
+    : line(a, 0) +
+      line(b, 1) +
+      '<div class="lane"><small>' +
+      t("Tests", "全部") +
+      " · " +
+      shown.length +
+      "</small>" +
+      scatter(shown, 0) +
+      '<span class="chooseDot">' +
+      t("Select a dot", "点圆点选择") +
+      "</span></div>";
+  const detail = focus
+    ? "<strong>" +
+      t("Selected ", "当前选中 ") +
+      names(focus) +
+      (dist ? "" : " · " + seconds(focus[k])) +
+      "</strong>" +
+      " · " +
+      esc(s.seq || "—") +
+      " · " +
+      (focus.pitch_deg == null ? "—" : focus.pitch_deg + "°") +
+      " · " +
+      results()[states.indexOf(focus.result)]
+    : t("No matching trials", "无符合记录");
+  return (
+    '<section><div class="bar rule"><div class="row">' +
+    icon("graph") +
+    "<h2>" +
+    t("Test timeline", "测试时间轴") +
+    '</h2><span class="badge green">' +
+    source() +
+    '</span></div><div class="row modes"><div role="group" aria-labelledby="viewTitle"><small id="viewTitle">' +
+    t("View", "查看方式") +
+    '</small><div class="seg">' +
+    toggle("compare", t("Compare", "对比"), !dist) +
+    toggle("distribution", t("Distribution", "分布"), dist) +
+    '</div></div><div role="group" aria-labelledby="clockTitle"><small id="clockTitle">' +
+    t("Time axis", "时间依据") +
+    '</small><div class="seg">' +
+    toggle("playback", play(), k === P) +
+    toggle("release", release(), k === R) +
+    "</div></div></div></div>" +
+    reading(shown, focus) +
+    '<div class="chart"><div class="lane"><small>' +
+    (dist ? t("Manual", "人工标签") : t("Label", "人工标签")) +
+    '</small><div class="ruler">' +
+    [0, 1, 2, 3, 4]
+      .map(
+        (i) =>
+          '<span class="tick" style="left:' +
+          i * 25 +
+          '%">' +
+          Number(((end * i) / 4).toPrecision(6)) +
+          "</span>",
+      )
+      .join("") +
+    '</div><small style="text-align:right">' +
+    (dist ? t("Count", "数量") : "s") +
+    "</small></div>" +
+    lanes +
+    '<div class="bar"><span class="mut">' +
+    detail +
+    "</span>" +
+    focusActions(focus) +
+    (dist ? "" : "<small>" + t("Gap", "相差") + "</small>") +
+    '<strong class="diff">' +
+    (dist
+      ? t("Focus ", "选中 ") + seconds(focus?.[k])
+      : "Δ " + (both ? seconds(delta(a[k], b[k])) : "—")) +
+    "</strong></div></div></section>"
+  );
+}
+
+const delta = (x, y) => Number(Math.abs(x - y).toPrecision(12));
+function pinChoices() {
+  return ["—", ...s.data.map((r) => shortBatch(r) + " / " + r.trial)];
+}
+function expandPin(e) {
+  const el = e.target;
+  if (!el.matches("select[data-lazy]")) return;
+  const initial = el.value;
+  el.innerHTML = pinChoices()
+    .map((x, i) => '<option value="' + i + '">' + esc(x) + "</option>")
+    .join("");
+  el.value = initial;
+  delete el.dataset.lazy;
+}
+root.addEventListener("focusin", expandPin);
+root.addEventListener("pointerdown", expandPin);
+function comparison() {
+  const [a, b] = s.pins;
+  const metric = (name, k, fmt = seconds) =>
+    '<div class="pair"><small>' +
+    name +
+    '</small><span class="num">' +
+    fmt(a?.[k]) +
+    '</span><span class="num">' +
+    fmt(b?.[k]) +
+    '</span><span class="num">' +
+    (a?.[k] != null && b?.[k] != null ? fmt(delta(a[k], b[k])) : "—") +
+    "</span></div>";
+  const choices = s.data.length > 150 ? null : pinChoices();
+  return (
+    '<section id="comparison"><div class="bar"><h2>' +
+    t("Compare tests", "测试对比") +
+    "</h2>" +
+    btn("swap", t("⇄ Swap", "⇄ 互换"), "flat") +
+    "</div>" +
+    matchInfo() +
+    (s.pins.some((r) => r?.source || (r && shortBatch(r) !== r.batch))
+      ? "<details><summary>" +
+        t("Run IDs & source frames", "运行编号与帧来源") +
+        "</summary>" +
+        s.pins
+          .map((r) =>
+            r
+              ? "<p>" +
+                esc(shortBatch(r) + " = " + r.batch + " / " + r.trial) +
+                (r.source
+                  ? " · " +
+                    esc(
+                      r.source.kind +
+                        " #" +
+                        r.source.frame +
+                        " · " +
+                        r.source.end_reason +
+                        " · " +
+                        r.source.motion_status,
+                    )
+                  : " · CSV") +
+                "</p>"
+              : "",
+          )
+          .join("") +
+        "</details>"
+      : "") +
+    '<div class="pair"><small>' +
+    batch() +
+    " / ID</small>" +
+    s.pins
+      .map(
+        (r, i) =>
+          '<div class="' +
+          (i ? "b" : "a") +
+          '">' +
+          (i ? "◆ " : "● ") +
+          t("Test ", "对比 ") +
+          (i + 1) +
+          (choices
+            ? select(
+                "pin" + i,
+                choices,
+                s.data.indexOf(r) + 1,
+                t("Test ", "测试 ") + (i + 1),
+              )
+            : '<select id="pin' +
+              i +
+              '" aria-label="' +
+              t("Trial ", "测试 ") +
+              (i + 1) +
+              '" data-lazy><option value="' +
+              (s.data.indexOf(r) + 1) +
+              '">' +
+              (r ? names(r) : "—") +
+              "</option></select>") +
+          "</div>",
+      )
+      .join("") +
+    "<small>" +
+    t("Gap Δ", "相差 Δ") +
+    '</small></div><div class="pair"><small>' +
+    t("Sequence", "动画") +
+    "</small>" +
+    s.pins.map((r) => "<span>" + esc(r?.sequence || "—") + "</span>").join("") +
+    "</div>" +
+    metric(play(), P) +
+    metric(release(), R) +
+    metric(t("Camera pitch", "俯仰角"), "pitch_deg", (n) =>
+      n == null ? "—" : n + "°",
+    ) +
+    metric(t("Search hit", "搜索命中"), "hit") +
+    '<div class="pair"><small>' +
+    t("Manual label", "人工标签") +
+    "</small>" +
+    s.pins
+      .map((r) =>
+        r
+          ? '<b class="' +
+            r.result +
+            '">' +
+            results()[states.indexOf(r.result)] +
+            "</b>"
+          : "—",
+      )
+      .join("") +
+    "</div><details><summary>" +
+    t("Timing fields & CSV", "时间字段与 CSV 说明") +
+    "</summary><p>" +
+    t(
+      "Playback = first player position. Search hit = matched pose time, absent from CSV. A gap alone cannot establish cause.",
+      "播放时间是首播放器位置。搜索命中是匹配姿势的时间，CSV 不含该值。时间差不能证明原因。",
+    ) +
+    "</p>players[0].time_s → selected_time_s · search.time_s → " +
+    t("Search hit", "命中") +
+    " · release_elapsed_s → " +
+    release() +
+    "<p>" +
+    t(
+      "— means missing. Compare the same sequence and review interval. Unknown is not clear. CSV cannot restore frame history, search or full telemetry.",
+      "— 表示缺失。建议比较相同动画及复核区间。未知不等于未见穿模。CSV 无法恢复帧来源、搜索和完整遥测。",
+    ) +
+    "</p></details></section>"
+  );
+}
+const pageSize = 40;
+function log({ list, counts }) {
+  const pages = Math.max(1, Math.ceil(list.length / pageSize));
+  s.page = Math.min(s.page, pages - 1);
+  const seq = uniq("sequence"),
+    bs = uniq("batch");
+  const lab = (name, control) => "<label>" + name + control + "</label>";
+  return (
+    '<section class="log"><div class="bar"><h2>' +
+    t("Test log", "测试记录") +
+    " <small>" +
+    list.length +
+    " / " +
+    s.data.length +
+    "</small></h2>" +
+    btn("export", t("↓ Export CSV", "↓ 导出 CSV"), "flat") +
+    '</div><div class="exporthint">' +
+    t(
+      "CSV saves review results only. Keep the original JSON.",
+      "CSV 只保存复核结果，请保留原始 JSON。",
+    ) +
+    '</div><div class="filters">' +
+    lab(
+      t("Animation", "动画"),
+      select(
+        "sequence",
+        seq.map((x) => x || "—"),
+        seq.indexOf(s.seq),
+        "Sequence / 动画",
+      ),
+    ) +
+    lab(
+      batch(),
+      select(
+        "batch",
+        [
+          t("All", "全部"),
+          ...bs.map((batch) =>
+            shortBatch({ batch }) === batch
+              ? batch
+              : shortBatch({ batch }) + " · " + batch,
+          ),
+        ],
+        bs.indexOf(s.batch) + 1,
+        batch(),
+      ),
+    ) +
+    lab(
+      t("Review", "复核"),
+      select(
+        "result",
+        [
+          t("All", "全部") + " · " + counts.total,
+          ...results().map((x, i) => x + " " + counts[states[i]]),
+        ],
+        s.filter,
+        t("Review", "复核"),
+      ),
+    ) +
+    '</div><div class="logline mut"><span>ID</span><span>' +
+    play() +
+    "</span><span>" +
+    release() +
+    "</span><span>" +
+    t("Manual", "人工") +
+    '</span><span class="wide">' +
+    t("Assign", "对比位") +
+    '</span></div><div class="scroll">' +
+    list
+      .slice(s.page * pageSize, (s.page + 1) * pageSize)
+      .map((r) => {
+        const i = s.data.indexOf(r);
+        return (
+          '<div class="logline ' +
+          (s.focus === r ? "selected" : "") +
+          '">' +
+          btn("row" + i, names(r), "flat", "", 'data-row="' + i + '"') +
+          '<span class="num">' +
+          seconds(r[P]) +
+          '</span><span class="num">' +
+          seconds(r[R]) +
+          '</span><span class="' +
+          r.result +
+          '">' +
+          select(
+            "label" + i,
+            results(),
+            states.indexOf(r.result),
+            t("Manual label ", "人工标签 ") + names(r),
+          ) +
+          '</span><div class="slot">' +
+          s.pins
+            .map((p, j) =>
+              btn(
+                "set" + j + "_" + i,
+                j ? "◆ 2" : "● 1",
+                (j ? "b" : "a") + (p === r ? " on" : ""),
+                "",
+                'aria-label="' + names(r) + " → " + (j + 1) + '"',
+              ),
+            )
+            .join("") +
+          "</div></div>"
+        );
+      })
+      .join("") +
+    (list.length
+      ? ""
+      : '<p class="pad">' + t("No matches", "无符合记录") + "</p>") +
+    "</div>" +
+    (pages > 1
+      ? '<div class="bar">' +
+        btn(
+          "prev",
+          t("Previous", "上一页"),
+          "",
+          "",
+          "" + (s.page ? "" : "disabled"),
+        ) +
+        " " +
+        (s.page + 1) +
+        " / " +
+        pages +
+        btn(
+          "more",
+          t("Next", "下一页"),
+          "",
+          "",
+          s.page + 1 < pages ? "" : "disabled",
+        ) +
+        "</div>"
+      : "") +
+    "</section>"
+  );
+}
+let trackWidth = 800;
+function protect(e) {
+  e.preventDefault();
+  e.returnValue = true;
+}
+// Keep manual browsing independent of the selection until a new navigation intent.
+let renderedSession;
+function revealSelected(box) {
+  const row = box.querySelector(".selected");
+  if (!row) return;
+  const bounds = box.getBoundingClientRect();
+  const rect = row.getBoundingClientRect();
+  if (rect.top < bounds.top || rect.height > box.clientHeight)
+    box.scrollTop += rect.top - bounds.top;
+  else if (rect.bottom > bounds.bottom)
+    box.scrollTop += rect.bottom - bounds.bottom;
+}
+function render(target, locate = false) {
+  helpOpen = $("readHelp")?.open ?? helpOpen;
+  const current = view(),
+    pending = (saved || s).dirty;
+  if (pending) window.addEventListener("beforeunload", protect);
+  else window.removeEventListener("beforeunload", protect);
+  const old = document.activeElement.id;
+  if (renderedSession)
+    renderedSession.logScroll = document.querySelector(".scroll").scrollTop;
+  renderedSession = s;
+  if (locate)
+    s.page = current.focus ? Math.floor(current.list.indexOf(current.focus) / pageSize) : 0;
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  root.innerHTML =
+    '<header><div class="row">' +
+    logo +
+    "<strong>" +
+    brand.name +
+    '</strong><span class="badge">v0.5.0-beta.1' +
+    '</span><span class="wide mut">' +
+    brand.line +
+    '</span></div><div class="row"><span class="row wide green">' +
+    icon("shield") +
+    t("Local only", "仅本地处理") +
+    "</span>" +
+    btn("lang", t("简体中文", "English"), "flat", "globe") +
+    '</div></header><div class="bar intro"><div><h1>' +
+    t("Compare animation trials.", "对比多次动画记录") +
+    '</h1><p class="mut">' +
+    t(
+      "Pick two tests. How long since key release? How far into the animation?",
+      "选两次测试，看看松键后过了多久，动画播到了哪里。",
+    ) +
+    '</p></div><div class="actions">' +
+    (step ? "" : btn("tour", t("Start guide", "开始引导"), "primary", "play")) +
+    btn("open", t("Open Recording", "打开记录"), "", "folder") +
+    btn(
+      "batches",
+      t("Compare Batches", "对比批次"),
+      "",
+      "compare",
+      current.focus ? "" : "disabled",
+    ) +
+    '</div></div><div class="meta">' +
+    t(
+      "Try the example or open local JSON / CSV files. No installation. No video input or automatic clipping detection.",
+      "直接体验示例，或打开本地 JSON / CSV 文件。无需安装，不支持视频或自动识别穿模。",
+    ) +
+    "</div>" +
+    (panel ? importer() : "") +
+    (notice ? '<div class="warn">' + notice + "</div>" : "") +
+    guide() +
+    '<div class="bar" style="margin-bottom:10px"><div class="row">' +
+    (step || panel || saved
+      ? ""
+      : btn(
+          "reset",
+          s.type === "sample"
+            ? t("↺ Reset example", "↺ 重置示例")
+            : t("View example", "查看示例"),
+          "flat",
+        )) +
+    (saved && !step
+      ? btn(
+          "restore",
+          t("Read-only demo · Return to workspace", "只读演示 · 返回工作区"),
+          "a",
+        )
+      : "") +
+    (undo && !saved ? btn("undo", t("Undo import", "撤销导入")) : "") +
+    '</div><small role="status">' +
+    (pending ? t("Unsaved labels · ", "标签未保存 · ") : "") +
+    t(
+      "Drop JSON / CSV anywhere · Reload clears data",
+      "可拖入 JSON / CSV · 刷新清空数据",
+    ) +
+    "</small></div>" +
+    (pending
+      ? '<div class="warn">' +
+        t(
+          "Export before leaving. Mobile and browser settings can suppress exit prompts. ",
+          "离开前请导出。浏览器设置或移动端可能阻止离开提示。",
+        ) +
+        (!saved
+          ? s.exported
+            ? btn("ack", t("I verified the CSV", "已核对下载的 CSV"))
+            : btn("save", t("Export labels", "导出标签"))
+          : t("Return to export.", "请返回工作区导出。")) +
+        "</div>"
+      : "") +
+    '<div id="plot">' +
+    timeline(current) +
+    '</div><div class="bottom">' +
+    comparison() +
+    log(current) +
+    "</div><footer><span>" +
+    brand.subtitle +
+    t(" · Based on ", " · 源自 ") +
+    brand.origin +
+    "</span><span>" +
+    t("Offline review", "离线复核") +
+    "</span></footer>";
+  resize();
+  const logBox = document.querySelector(".scroll");
+  logBox.scrollTop = s.logScroll || 0;
+  if (locate) revealSelected(logBox);
+  for (const x of document.querySelectorAll("select[id^=label]")) {
+    const src = s.data[+x.id.slice(5)].source;
+    if (src && src.end_reason !== "complete") {
+      x.options[1].disabled = true;
+      x.title = t(
+        "Interrupted window: cannot mark no clip seen",
+        "窗口中断，不能标为未见穿模",
+      );
+    }
+  }
+  if (saved)
+    document.querySelectorAll("select[id^=label]").forEach((x) => {
+      x.disabled = true;
+      x.title = t(
+        "Read-only walkthrough. Return to workspace to edit.",
+        "演示只读，返回工作区后可编辑。",
+      );
+    });
+  const el = $(target || old);
+  if (el) el.focus({ preventScroll: true });
+}
+function resize() {
+  const w = $("track").clientWidth;
+  if (w !== trackWidth) {
+    helpOpen = $("readHelp")?.open ?? helpOpen;
+    trackWidth = w;
+    $("plot").innerHTML = timeline();
+  }
+}
+window.addEventListener("resize", resize);
+function restore() {
+  if (saved) s = saved;
+  saved = null;
+  step = 0;
+  after = false;
+}
+function demo(guided) {
+  closePanel();
+  if (!saved) saved = s;
+  s = example();
+  step = guided ? 1 : 0;
+  after = false;
+  s.axis = guided ? R : P;
+}
+function pin(i, r) {
+  s.auto = false;
+  if (r && r === s.pins[1 - i]) s.pins[1 - i] = s.pins[i];
+  s.pins[i] = r;
+  if (r) focusRow(r);
+}
+function download(text, name) {
+  const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  // Never offer a save acknowledgement for a file rejected by our byte gate.
+  if (blob.size > core.limits.csv) throw new RangeError("CSV byte budget exceeded");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportCSV() {
+  download(
+    core.toCSV(s.data),
+    s.synthetic || s.type === "sample" ? "synthetic-review" : "review",
+  );
+}
+root.addEventListener("click", (e) => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  const id = el.id;
+  let target;
+  if (step && (el.dataset.row != null || id.startsWith("set"))) step = 0;
+  if (step && ["batches", "swap", "playback", "release"].includes(id)) step = 0;
+  if (!["lang", "dismiss"].includes(id)) after = false;
+  if (id === "assign0" || id === "assign1") {
+    const r = view().focus;
+    if (!r) return;
+    const index = +id.at(-1);
+    if (s.pins[1 - index] === r) s.pins[1 - index] = s.pins[index];
+    s.pins[index] = r;
+    s.auto = false;
+    s.distribution = false;
+    step = 0;
+    target = "compare";
+  } else if (id === "prev" || id === "more") {
+    s.page += id === "more" ? 1 : -1;
+    document.querySelector(".scroll").scrollTop = 0;
+  } else if (id === "lang") zh = !zh;
+  else if (id === "compare" || id === "distribution") {
+    s.distribution = id === "distribution";
+    step = 0;
+  } else if (id === "ack") {
+    s.dirty = false;
+    s.exported = false;
+  } else if (id === "open") {
+    restore();
+    closePanel();
+    panel = true;
+    target = "files";
+  } else if (id === "reset" || id === "tour") {
+    if (id === "reset" && s.type === "sample" && !s.dirty) {
+      s = example();
+      after = false;
+    } else demo(id === "tour");
+    target = step ? "next" : "release";
+  } else if (id === "restore" || id === "exit") {
+    restore();
+    target = "tour";
+  } else if (id === "dismiss") after = false;
+  else if (id === "next" || id === "back" || id === "skip") {
+    step = id === "skip" ? 0 : step + (id === "next" ? 1 : -1);
+    if (step > 3) step = 0;
+    s.axis = step === 1 ? R : P;
+    after = !step;
+    target = step ? "next" : "release";
+  } else if (id === "playback" || id === "release")
+    s.axis = id === "playback" ? P : R;
+  else if (id === "swap") s.pins.reverse();
+  else if (id === "batches") {
+    const x = view().focus || s.focus,
+      y =
+        s.data.find(
+          (r) =>
+            r.batch !== x.batch &&
+            !!x.sequence &&
+            r.sequence === x.sequence &&
+            r.trial === x.trial,
+        ) ||
+        s.data.find(
+          (r) =>
+            r.batch !== x.batch && !!x.sequence && r.sequence === x.sequence,
+        ) ||
+        s.data.find((r) => r.batch !== x.batch);
+    if (y) {
+      s.batch = null;
+      s.pins = [x, y];
+      s.auto = true;
+      s.focus = x;
+      s.distribution = false;
+      s.filter = 0;
+      target = "pin1";
+    } else {
+      restore();
+      closePanel();
+      panel = true;
+      target = "files";
+      mode = "append";
+    }
+  } else if (id === "cancel") closePanel();
+  else if (id === "template")
+    return download(sample.split("\n")[0] + "\r\n", "template");
+  else if (id === "sampleCSV") return download(sample, "synthetic");
+  else if (id === "export" || id === "save") {
+    try {
+      exportCSV();
+      notice = "";
+    } catch {
+      notice = t(
+        "Download failed. Labels kept. Retry export.",
+        "下载失败，标签已保留，请重试。",
+      );
+      s.exported = false;
+      render();
+      return;
+    }
+    if (!s.dirty) return;
+    s.exported = true;
+    target = "ack";
+  } else if (id === "replace" || id === "append") {
+    mode = id;
+    ok = false;
+  } else if (id === "apply" && allowed()) {
+    let next;
+    try {
+      next = core.apply(plan(), s.data, { confirmReplace: ok || !needsOK() });
+    } catch (e) {
+      notice = esc(t(e.message, e.zhMessage));
+      render();
+      return;
+    }
+    undo = s;
+    s = session(next, "local");
+    s.synthetic =
+      next.every((r) => syntheticHashes.includes(r.source?.sha256)) ||
+      core.toCSV(next) === core.toCSV(rows);
+    if (mode === "append") s.dirty = undo.dirty;
+    closePanel();
+    target = "undo";
+  } else if (id === "undo") {
+    s = undo;
+    undo = null;
+    closePanel();
+  } else if (el.dataset.row != null) {
+    s.focus = s.data[+el.dataset.row];
+    target = id;
+  } else if (id.startsWith("set")) {
+    pin(+id[3], s.data[+id.slice(5)]);
+  } else return;
+  const locate = el.dataset.row != null || id.startsWith("set") ||
+    id === "assign0" || id === "assign1" || (id === "batches" && target === "pin1");
+  render(target, locate);
+  if (target) $(target)?.scrollIntoView({ block: "nearest" });
+  if (id === "batches" && target === "pin1")
+    $("comparison").scrollIntoView({ block: "nearest" });
+});
+root.addEventListener("change", (e) => {
+  const { id, value, files, checked } = e.target,
+    i = +value;
+  if (id === "files") return load([...files]);
+  after = false;
+  if (step && id !== "confirm") step = 0;
+  if (id === "confirm") ok = checked;
+  else if (id === "sequence" || id === "batch") {
+    if (id === "sequence") {
+      s.seq = uniq("sequence")[i];
+      s.batch = null;
+    } else {
+      s.batch = uniq("batch")[i - 1] ?? null;
+      if (!subset().length)
+        s.seq = s.data.find((r) => r.batch === s.batch).sequence;
+    }
+    const list = subset();
+    s.auto = false;
+    s.focus = list[0];
+    s.pins = [list[0], list[1]];
+    s.filter = 0;
+  } else if (id === "result") {
+    s.filter = i;
+  } else if (id.startsWith("pin")) pin(+id[3], s.data[i - 1]);
+  else if (id.startsWith("label")) {
+    const pos = +id.slice(5),
+      prior = s.data[pos];
+    if (saved) return;
+    if (s.type === "sample") prior.result = states[i];
+    else {
+      try {
+        s.data = core.label(s.data, pos, states[i]);
+      } catch (e) {
+        notice = esc(t(e.message, e.zhMessage));
+        render();
+        return;
+      }
+      if (s.focus === prior) s.focus = s.data[pos];
+      s.pins = s.pins.map((x) => (x === prior ? s.data[pos] : x));
+    }
+    s.edited = true;
+    s.dirty = true;
+    s.exported = false;
+    ok = false;
+    undo = null;
+  } else return;
+  if (id === "result" || id.startsWith("label")) {
+    const { list, focus } = view();
+    if (focus) s.focus = focus;
+    if (
+      s.filter &&
+      (s.pins.some((r) => r && !list.includes(r)) ||
+        (!s.pins[0] && list.length))
+    ) {
+      s.pins = list.slice(0, 2);
+      while (s.pins.length < 2) s.pins.push(undefined);
+      s.auto = false;
+    }
+    if (!s.filter && !s.pins[0]) s.pins = [list[0], list[1]];
+  }
+  const locate = ["sequence", "batch", "result"].includes(id) ||
+    (id.startsWith("pin") && i > 0) || (id.startsWith("label") && s.filter !== 0);
+  render(undefined, locate);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (panel) closePanel();
+    else if (saved) restore();
+    else return;
+    render("tour");
+  }
+});
+document.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  root.classList.add("drag");
+});
+document.addEventListener("dragleave", (e) => {
+  if (!e.relatedTarget) root.classList.remove("drag");
+});
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  root.classList.remove("drag");
+  if (e.dataTransfer.files.length) {
+    load([...e.dataTransfer.files]);
+    $("files")?.scrollIntoView({ block: "center" });
+  }
+});
+render();
+
+</script><!--
+MIT License
+
+Copyright (c) 2026 Bruce-xzzx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></body></html>

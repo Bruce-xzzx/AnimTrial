@@ -5,7 +5,7 @@
 ## Before you start
 
 - Use Windows and Unreal Engine **5.4.4**. Create a writable copy of Epic's Game Animation Sample for UE 5.4. Keep its default level and character for the first test.
-- Install the Visual Studio 2022 **Game development with C++** workload, **MSVC v143 14.38** and **Windows SDK 10.0.22621**. The Build Tools edition with equivalent C++ components was tested. Install Python 3.11 with the Windows `py` launcher for CSV export and use a local browser for Stop Review.
+- Install the Visual Studio 2022 **Game development with C++** workload, **MSVC v143 14.38** and **Windows SDK 10.0.22621**. The Build Tools edition with equivalent C++ components was tested. AnimTrial opens JSON directly. Only the optional converter below needs Python 3.11 with the Windows `py` launcher.
 - Extract the repository and open PowerShell in its root. Close the test editor before compiling. The standard Blueprint sample worked without a new C++ class, editing the project descriptor, generating a solution or manually enabling engine plugins. The recorder descriptor declares **PoseSearch, BlendStack and Enhanced Input**.
 
 ## Quick Start
@@ -30,7 +30,7 @@ if ($Project.Extension -ne '.uproject' -or $Project.PSIsContainer) {
 $Source = Get-Item -LiteralPath '.\Plugins\GASPStopRecorder' -ErrorAction Stop
 $Descriptor = Join-Path $Source.FullName 'GASPStopRecorder.uplugin'
 if (!(Test-Path -LiteralPath $Descriptor -PathType Leaf)) {
-    throw "Open PowerShell in the extracted HorrorFirstPersonGASP folder."
+    throw "Open PowerShell in the extracted AnimTrial source folder."
 }
 $Plugins = Join-Path $Project.DirectoryName 'Plugins'
 $Installed = Join-Path $Plugins 'GASPStopRecorder'
@@ -51,7 +51,9 @@ if ($LASTEXITCODE -ne 0) {
 
 **3. Record two releases.** Enter `GSR.Start` in the game console and close it. On flat ground, hold **W** for about a second, release it and give the game at least two unpaused seconds. Repeat once. Stock GASP defaults to Run. Tap **Left Ctrl** once to toggle Walk before the second movement. Use the mouse in the game viewport to pitch down if desired. Enter `GSR.Stop` in the game console and wait for the **Saved** messages.
 
-**4. Find and convert.** Open the test project's `Saved/GASPStopRecorder/Sessions`. The **Started** log gives the run folder, and **Saved** gives each file. The folder itself contains `T0001.json`, `T0002.json`, etc. Use the same PowerShell session as in step 1 and paste that folder when prompted.
+**4. Review directly.** In [AnimTrial](../tools/animtrial/AnimTrial.html), use **Open Recording** to select trial JSON from the folder below. Check the counts and apply. The initial observation is the release frame. Convert only for later frame selection or the legacy viewer.
+
+**Optional conversion.** Open the test project's `Saved/GASPStopRecorder/Sessions`. The **Started** log gives the run folder, and **Saved** gives each file. The folder itself contains `T0001.json`, `T0002.json`, etc. Use the same PowerShell session as in step 1 and paste that folder when prompted.
 
 ```powershell
 $Saved = Join-Path $Project.DirectoryName 'Saved\GASPStopRecorder\Sessions'
@@ -62,7 +64,7 @@ if ($LASTEXITCODE -ne 0) { throw "Read the converter error above and retry." }
 Start-Process -FilePath (Resolve-Path -LiteralPath '.\tools\stop-review\GASP-Stop-Review.html').Path
 ```
 
-**5. Inspect in Stop Review.** Choose **Open CSV** in the local page and pick `review.csv` in the run folder. Select a sequence and click a trial ID. Switch **Time axis** between **Playback** and **After release**. The default row uses the release frame, so the release axis reads 0.000 s. Try a later frame for a different elapsed time. See the [viewer guide](../tools/stop-review/README.md).
+**5. Optional legacy review in Stop Review.** Choose **Open CSV** in the local page and pick `review.csv` in the run folder. Select a sequence and click a trial ID. Switch **Time axis** between **Playback** and **After release**. The default row uses the release frame, so the release axis reads 0.000 s. Try a later frame for a different elapsed time. See the [viewer guide](../tools/stop-review/README.md).
 
 ## Choose a reviewed frame
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'''Dependency-free release checks for the HorrorFirstPersonGASP repository.'''
+'''Dependency-free release checks for the AnimTrial repository.'''
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = 'HorrorFirstPersonGASP'
-VERSION = '0.4.0-alpha.1'
+PROJECT = 'AnimTrial'
+VERSION = '0.5.0-beta.1'
 MANIFEST_NAME = 'release_manifest.json'
 DEFAULT_MAX_BYTES = 5 * 1024 * 1024
 # Reviewed offline capture of the built-in synthetic demo.
@@ -32,7 +32,11 @@ RECORDER_PLUGIN_FILES = {
         'GASPStopRecorder.cpp', 'StopFrame.cpp', 'StopFrame.h', 'StopWriter.cpp'
     )),
 }
+ANIMTRIAL_MEDIA = {'docs/media/animtrial.gif': '5c48f4bd4cf2cbee2556279fb71798436f8a5e660b8228ee5f86c2d5de57d245', 'tools/animtrial/brand/frames.svg': 'e4b2cffdf2a2fddeba17f9e31635893e08c296e75f11e93c7e2588629aecb67d'}
 RECORDER_FIXTURES = {
+    'tools/animtrial/fixtures/T0001.json': 'dd19ed10a1d2ad038ba89573a25396e1dd9e5170a51e4d94b92eb1bd9ea919fd',
+    'tools/animtrial/fixtures/T0002.json': 'caa4840a61f63cf0e73fd01b54b0f50f09f644156fffc0beeccf5773931c7641',
+
     'examples/stop-recorder-synthetic/T0001.json': '5d69e3d204028c05ab0d9aa28f6500fd2316e9cdf7c4c081096bb6be332eb82a',
     'examples/stop-recorder-synthetic/T0002.json': '696f89a015a774dda81f4634d3585264ecaf180a9c1f11ee2f3ff1db6a985a08',
 }
@@ -98,6 +102,7 @@ FORBIDDEN_SUFFIXES = {
 }
 
 MEDIA_SUFFIXES = {
+    '.svg',
     '.png',
     '.jpg',
     '.jpeg',
@@ -113,6 +118,7 @@ MEDIA_SUFFIXES = {
 }
 
 TEXT_SUFFIXES = {
+    '.svg',
     '.md',
     '.html',
     '.css',
@@ -140,6 +146,18 @@ TEXT_SUFFIXES = {
 TEXT_NAMES = {'.gitattributes', 'LICENSE', '.gitignore', 'README', 'MANIFEST'}
 
 REQUIRED_FILES = [
+    'docs/media/animtrial.gif',
+    'tools/animtrial/AnimTrial.html',
+    'tools/animtrial/brand/config.json',
+    'tools/animtrial/brand/frames.svg',
+    'tools/animtrial/build.cjs',
+    'tools/animtrial/fixtures/T0001.json',
+    'tools/animtrial/fixtures/T0002.json',
+    'tools/animtrial/src/Recorder.js',
+    'tools/animtrial/src/TrialCore.js',
+    'tools/animtrial/src/app.js',
+    'tools/animtrial/src/style.css',
+
     '.gitattributes',
     'README.md',
     'README.zh-CN.md',
@@ -298,6 +316,8 @@ def scan_media(root: Path) -> list[Issue]:
         if path.suffix.lower() not in MEDIA_SUFFIXES:
             continue
         rel = relative(root, path)
+        if rel in ANIMTRIAL_MEDIA and sha256_file(path) == ANIMTRIAL_MEDIA[rel]:
+            continue
         if rel == REVIEWED_README_GIF[0] and sha256_file(path) == REVIEWED_README_GIF[1]:
             continue
         issues.append(Issue('warning', 'MEDIA_REVIEW_REQUIRED', rel,

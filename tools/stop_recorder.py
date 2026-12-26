@@ -36,6 +36,31 @@ def reject_constant(value):
     raise ValueError(f'Invalid JSON number: {value}')
 
 
+def parse_float(literal):
+    value = float(literal)
+    require(math.isfinite(value), 'Non-finite JSON number')
+    # Exponent digits do not make a zero significand nonzero (e.g. 0e-512).
+    if value == 0 and re.search('[1-9]', re.split('[eE]', literal, maxsplit=1)[0]):
+        raise ValueError('Nonzero JSON number underflowed to zero')
+    return value
+
+
+def validate_search(search, frame):
+    if search is None:
+        return
+    field = f'Frame {frame} search'
+    require(isinstance(search, dict), f'{field} must be an object or null')
+    asset = search.get('asset')
+    named = isinstance(asset, str) and asset.strip() and not re.search(r'[\x00-\x1f\x7f]', asset)
+    require('asset' in search and (asset is None or named),
+            f'{field}.asset must be a name or null')
+    require('time_s' in search, f'Missing {field}.time_s')
+    clock = search['time_s']
+    if clock is not None:
+        require(asset and type(clock) in (int, float) and 0 <= clock <= 86400,
+                f'{field}.time_s must be finite seconds in [0, 86400] with an asset or null')
+
+
 def unique_object(pairs):
     result = {}
     for field, value in pairs:
@@ -47,7 +72,8 @@ def unique_object(pairs):
 def read_window(path):
     require(path.stat().st_size <= 32 * 1024 * 1024, 'Window exceeds 32 MiB')
     data = path.read_bytes()
-    w = json.loads(data, parse_constant=reject_constant, object_pairs_hook=unique_object)
+    w = json.loads(data, parse_float=parse_float, parse_constant=reject_constant,
+                   object_pairs_hook=unique_object)
     require(isinstance(w, dict) and w.get('schema') == 'gsr/1', 'Expected gsr/1')
     require(isinstance(w['run'], str) and re.fullmatch('[0-9a-fA-F]{32}', w['run']),
             'Invalid run ID')
@@ -63,6 +89,7 @@ def read_window(path):
         require(isinstance(f, dict) and type(f['frame']) is int and f['frame'] > previous,
                 'Frame IDs must increase')
         previous = f['frame']
+        validate_search(f['search'], previous)
         last_game = number(f['game_s'], last_game, 1e12)
         last_clock = number(f['monotonic_s'], last_clock, 1e12)
         require(number(f['delta_s']) > 0, 'Expected positive tick delta')

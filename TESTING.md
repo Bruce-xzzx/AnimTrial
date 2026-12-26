@@ -1,9 +1,18 @@
 # Testing
 
-Use a clean checkout and run commands from the repository root. The browser tool
-itself needs only its [HTML file](tools/stop-review/GASP-Stop-Review.html).
+Use a clean checkout and run commands from the repository root. AnimTrial needs only [one HTML file](tools/animtrial/AnimTrial.html) to run.
 
-## Offline viewer
+## AnimTrial v0.5.0-beta.1
+
+Rebuild with Node 24 from the root using `node tools/animtrial/build.cjs`. No npm install is required. Compare the output with the tracked HTML using the strict release check below. Keep the legacy HTML and root license in place during the build.
+
+In Chrome on Windows, open the downloaded file offline. Check A/T04 vs A/T08 on both axes (0.640 s playback difference, zero release difference), switch to Distribution, then open both [synthetic inputs](tools/animtrial/fixtures) together. Expect two unknown results, first playback 0.360 s and search 0.300 s, second playback absent. Label one, export, verify the download and import in a fresh tab. Compare the seven CSV fields. Search and source state should be absent. Also open [example.csv](tools/stop-review/example.csv) and compare batches. No engine session is needed.
+
+### Converter boundaries
+
+Copy only `tools/animtrial/fixtures/T0001.json` to a fresh run folder. With the optional Python converter, check the release frame and `--pick T0001=101`. The latter should export 0.61 s playback, 0.25 s after release and a separate 0.55 s search hit in the source map. Replace playback in that frame with the JSON number `3e-512` or the search time with a string or boolean. Both the converter and browser should reject the window. Verify unchanged input and no new CSV or source map. Explicit null measurements remain missing. Never use a source map as an import file.
+
+## Legacy Stop Review
 
 With Node.js 18+ the parser and simulated interface tests use only built-in modules.
 
@@ -32,7 +41,7 @@ keyboard selection and the Guided Demo with an imported CSV still loaded.
 
 ### Manual check without developer tools
 
-1. Follow the [Quick Start](README.md#quick-start). For A / T04 the highlighted time should change
+1. Follow the [Try the example](tools/stop-review/README.md#try-the-example). For A / T04 the highlighted time should change
    from 0.910 to 0.350 seconds. Switch languages and check that T04 stays selected.
 2. Click a numbered dot twice. Check that the trial ID changes. Try the next
    page and select a trial from the table.

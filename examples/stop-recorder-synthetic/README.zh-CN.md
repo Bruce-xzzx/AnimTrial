@@ -1,5 +1,7 @@
 # 合成 Recorder 演示
 
+这里是旧版转换器的合成样例。新版直读练习使用[另一组合成数据](../../tools/animtrial/fixtures)，请勿混淆两组同名文件。
+
 [English](README.md)
 
 两个 JSON 全部为手工构造的 **Synthetic** 样例，时间、动画名和移动数据都是虚构的。无需安装 UE。在仓库根目录用 Python 3.11 运行：

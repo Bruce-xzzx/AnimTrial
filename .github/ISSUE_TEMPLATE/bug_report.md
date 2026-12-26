@@ -24,6 +24,6 @@ title: "[Bug] "
 - OS and browser version, or UE version and PIE vs packaged / 系统、浏览器或 UE 版本与运行方式
 - For viewer issues, language, time axis and filters / 界面语言、时间轴和筛选条件
 
-### Minimal synthetic CSV or affected guide section / 最小合成 CSV 或相关文档章节
+### Minimal synthetic JSON or CSV or affected guide section / 最小合成 JSON 或 CSV 或相关文档章节
 
 <!-- For a possible privacy or security leak, use SECURITY.md and contact the owner privately. -->

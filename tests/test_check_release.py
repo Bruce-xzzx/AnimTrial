@@ -29,7 +29,7 @@ class CheckerTests(unittest.TestCase):
         for rel in checker.REQUIRED_FILES:
             path = self.root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
-            if rel in checker.RECORDER_REVIEWED_BYTES:
+            if rel in checker.RECORDER_REVIEWED_BYTES or rel in checker.ANIMTRIAL_MEDIA:
                 path.write_bytes((ROOT / rel).read_bytes())
                 continue
             if rel == 'LICENSE':
@@ -97,6 +97,15 @@ class CheckerTests(unittest.TestCase):
         (self.root / 'big.bin').write_bytes(b'x' * 20)
         issues = checker.scan_large_files(self.root, max_bytes=10)
         self.assertIn('LARGE_FILE', self.codes(issues))
+
+    def test_animtrial_media_and_json_require_exact_bytes(self) -> None:
+        self.assertEqual([], checker.scan_media(self.root))
+        for rel in checker.ANIMTRIAL_MEDIA:
+            (self.root / rel).write_bytes(b'changed')
+        self.assertEqual(set(checker.ANIMTRIAL_MEDIA), {x.path for x in checker.scan_media(self.root)})
+        path = self.root / 'tools/animtrial/fixtures/T0001.json'
+        path.write_bytes(path.read_bytes() + b' ')
+        self.assertIn('UNREVIEWED_RECORDER_BYTES', self.codes(checker.scan_forbidden_files(self.root)))
 
     def test_media_warning(self) -> None:
         (self.root / 'shot.png').write_bytes(b'not really a png')

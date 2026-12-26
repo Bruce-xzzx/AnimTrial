@@ -1,19 +1,31 @@
-# HorrorFirstPersonGASP v0.4.0-alpha.1
+# AnimTrial v0.5.0-beta.1 · Pre-release
 
-**First public pre-release · Source only**
+**[Try AnimTrial](https://bruce-xzzx.github.io/AnimTrial/)** · [English guide](https://github.com/Bruce-xzzx/AnimTrial/blob/v0.5.0-beta.1/README.md) · [中文指南](https://github.com/Bruce-xzzx/AnimTrial/blob/v0.5.0-beta.1/README.zh-CN.md)
 
-This candidate integrates **GASP Stop Recorder 0.1.0** with **Stop Review 0.3.0-rc.2**. Capture a forward release in UE5, export raw JSON, choose one frame per trial and convert to CSV, then use the offline viewer to compare playback and time since release.
+Open a GASP Stop Recorder trial in your browser, compare playback across runs and export your review. The viewer reads `gsr/1` JSON directly. No Python or Unreal installation is required to review a recording.
 
-- The stock GASP 5.4 installation and PIE workflow were verified on Windows with UE **5.4.4** and a local C++ toolchain. The tested stock setup required no AnimBP wiring. A separate Plan A run verified Win64 Development on the same engine version.
-- Recorder JSON distinguishes `search.time_s` from actual front-player playback at `players[0].time_s`. CSV `selected_time_s` carries the latter. Missing telemetry stays blank and visual labels remain manual.
-- The converter rejects duplicate JSON fields, including nested player times. It stages the CSV and mapping, then uses exclusive creation and cleans up files from a failed write.
-- The single-file viewer retains the two clocks, exact-time indicator, Guided Demo and two-trial comparison. The synthetic JSON exercise works without Unreal.
-- Normal PIE exit and recording-stop regression passed in the separate shutdown investigation. The original crash occurred during a Profiler-triggered editor exit while PIE was active. Full root cause remains unknown, and the investigation found no evidence of a Recorder defect. Profiler-driven exit and runtime DLL unload are outside this verification.
+### Which file should I download?
 
-### Downloads
+- **[Offline toolkit](https://github.com/Bruce-xzzx/AnimTrial/releases/download/v0.5.0-beta.1/AnimTrial-v0.5.0-beta.1-offline.zip)** — extract the folder and open `AnimTrial.html`. Includes two synthetic JSON trials, sample CSV, a blank template and bilingual instructions.
+- **[Source](https://github.com/Bruce-xzzx/AnimTrial/releases/download/v0.5.0-beta.1/AnimTrial-v0.5.0-beta.1-source.zip)** — the full project including GASP Stop Recorder 0.1 source, optional Python converter, viewer source, tests and guides. Build the plugin locally.
+- **[SHA256SUMS.txt](https://github.com/Bruce-xzzx/AnimTrial/releases/download/v0.5.0-beta.1/SHA256SUMS.txt)** covers those two project-built archives. GitHub-generated source archives have different bytes.
 
-- **A** · Complete source, including both tools, docs, tests and synthetic exercises.
-- **B** · Recorder plugin source for a local C++ build on Windows with UE 5.4.4.
-- **C** · Offline Stop Review HTML, blank CSV template and synthetic example.
+### What changed
 
-Each ZIP includes usage notes, its inventory and SHA-256 checksums. Original project material is MIT-licensed.
+- The optional Python converter now rejects nonzero numbers that would become zero and invalid search times, including strings and booleans. Explicit nulls stay missing. If an earlier export is suspect, convert the original JSON again to a fresh path.
+
+- Preview multiple files, review duplicates and conflicts, then append or replace. Compare tests across batches. Check the IDs and animation names before drawing conclusions.
+- Switch between playback and time since release. Use Distribution to see manual results. The synthetic walkthrough shows two observations at 0.350 s with a playback gap of 0.640 s.
+- Export and check the seven-column CSV before leaving. Keep the JSON separately. Reload clears the workspace and CSV omits search state, frame provenance and raw telemetry. Imported files stay local. No video analysis or automatic clipping detection.
+
+### Upgrading from v0.4
+
+HorrorFirstPersonGASP-Tools is now AnimTrial. Update your [demo bookmark](https://bruce-xzzx.github.io/AnimTrial/) and Git remote to [Bruce-xzzx/AnimTrial](https://github.com/Bruce-xzzx/AnimTrial). Existing seven-column files remain supported within the [input limits](https://github.com/Bruce-xzzx/AnimTrial/blob/v0.5.0-beta.1/KNOWN_LIMITATIONS.md). Direct import starts at release, so a zero elapsed time is expected. For later observations the Python converter still supports `--pick`. The legacy viewer has a smaller CSV limit. The [v0.4.0-alpha.1 pre-release](https://github.com/Bruce-xzzx/AnimTrial/releases/tag/v0.4.0-alpha.1) remains available.
+
+Recorder coverage remains Windows, UE 5.4.4 and the documented GASP configuration. The Profiler-triggered editor exit crash has an unknown root cause. Normal PIE exit regression passed. No new UE compatibility claim.
+
+### 中文速览
+
+本次为预发行版。可选的 Python 转换器会拒绝下溢为零的非零数值及字符串、布尔类型的搜索时间。合法空值仍保留。旧导出如有疑问，请用原始 JSON 重新转换到新路径。
+
+解压离线工具包，双击 `AnimTrial.html` 即可直读 Recorder 的松键 JSON 或七列 CSV。支持多文件预检、跨批次对比和人工标注。刷新前请导出并核对 CSV，另存原始 JSON。采集仍需在 Windows 上为 UE 5.4.4 编译 Recorder。请更新仓库地址和在线体验书签，旧版 Release 继续保留。

@@ -1,5 +1,7 @@
 # Synthetic Recorder run
 
+These synthetic inputs exercise the legacy converter. The [AnimTrial tutorial pair](../../tools/animtrial/fixtures) uses the same filenames with different values. Keep the sets separate.
+
 [简体中文](README.zh-CN.md)
 
 Both JSON files were written by hand. They contain invented times, sequences, identifiers and movement. No Unreal project is required. From the repository root with Python 3.11:

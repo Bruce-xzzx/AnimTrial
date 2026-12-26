@@ -5,7 +5,7 @@
 ## 准备工作
 
 - 使用 Windows 和虚幻引擎 **5.4.4**。把 Epic 提供的 UE 5.4 Game Animation Sample 复制到可写位置，初次测试使用默认地图和角色。
-- 在 Visual Studio 2022 安装 **使用 C++ 的游戏开发**工作负载、**MSVC v143 14.38** 和 **Windows SDK 10.0.22621**。本次实测用的是安装了等效 C++ 组件的 Build Tools。导出 CSV 需要 Python 3.11 和 Windows 的 `py` 启动器，Stop Review 用浏览器本地打开。
+- 在 Visual Studio 2022 安装 **使用 C++ 的游戏开发**工作负载、**MSVC v143 14.38** 和 **Windows SDK 10.0.22621**。本次实测用的是安装了等效 C++ 组件的 Build Tools。AnimTrial 直读 JSON。仅在使用下方可选转换命令时才需要 Python 3.11 和 Windows 的 `py` 启动器。
 - 解压仓库，在根目录打开 PowerShell。编译前关闭测试编辑器。标准蓝图样例可直接安装，无需新增 C++ 类、修改项目描述文件、生成解决方案或手动启用引擎插件。插件描述文件声明了 **PoseSearch、BlendStack 和 Enhanced Input**。
 
 ## 快速开始
@@ -30,7 +30,7 @@ if ($Project.Extension -ne '.uproject' -or $Project.PSIsContainer) {
 $Source = Get-Item -LiteralPath '.\Plugins\GASPStopRecorder' -ErrorAction Stop
 $Descriptor = Join-Path $Source.FullName 'GASPStopRecorder.uplugin'
 if (!(Test-Path -LiteralPath $Descriptor -PathType Leaf)) {
-    throw "Open PowerShell in the extracted HorrorFirstPersonGASP folder."
+    throw "Open PowerShell in the extracted AnimTrial source folder."
 }
 $Plugins = Join-Path $Project.DirectoryName 'Plugins'
 $Installed = Join-Path $Plugins 'GASPStopRecorder'
@@ -51,7 +51,9 @@ if ($LASTEXITCODE -ne 0) {
 
 **3. 录制两次急停。** 在游戏控制台输入 `GSR.Start`，关闭控制台。在平地按住 **W** 约一秒并松开，等至少两秒游戏时间，再做一次。标准样例初始为 Run，第二次前轻按一次**左 Ctrl** 可切换到 Walk，需要低头时在游戏视口移动鼠标。回到游戏控制台输入 `GSR.Stop`，等待出现 **Saved**。
 
-**4. 找到并转换记录。** 进入测试工程的 `Saved/GASPStopRecorder/Sessions`。日志 **Started** 给出运行目录，**Saved** 给出试次文件。选择直接包含 `T0001.json` 等文件的那一级目录。在第 1 步的 PowerShell 窗口里运行下面的命令。
+**4. 直接复核。** 在 [AnimTrial](../tools/animtrial/AnimTrial.html) 点“打开记录”，选择下述目录内的松键 JSON，核对预检后确认导入。默认取松键帧。需要指定后续帧或使用旧版查看器时，再执行可选转换。
+
+**可选转换。** 进入测试工程的 `Saved/GASPStopRecorder/Sessions`。日志 **Started** 给出运行目录，**Saved** 给出试次文件。选择直接包含 `T0001.json` 等文件的那一级目录。在第 1 步的 PowerShell 窗口里运行下面的命令。
 
 ```powershell
 $Saved = Join-Path $Project.DirectoryName 'Saved\GASPStopRecorder\Sessions'
@@ -62,7 +64,7 @@ if ($LASTEXITCODE -ne 0) { throw "Read the converter error above and retry." }
 Start-Process -FilePath (Resolve-Path -LiteralPath '.\tools\stop-review\GASP-Stop-Review.html').Path
 ```
 
-**5. 在 Stop Review 复核。** 页面本地打开后点击“打开 CSV”，选中刚生成的 `review.csv`。选择动画，再点试次编号，切换“动画播放”和“松键后”时间轴。默认使用松键帧，松键后为 0.000 秒。要看后续时刻，请另选帧。[查看器说明](../tools/stop-review/README.zh-CN.md)
+**5. 可选的旧版 Stop Review 复核。** 页面本地打开后点击“打开 CSV”，选中刚生成的 `review.csv`。选择动画，再点试次编号，切换“动画播放”和“松键后”时间轴。默认使用松键帧，松键后为 0.000 秒。要看后续时刻，请另选帧。[查看器说明](../tools/stop-review/README.zh-CN.md)
 
 ## 选择实际复核帧
 

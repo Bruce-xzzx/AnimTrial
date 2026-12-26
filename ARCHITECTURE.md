@@ -1,5 +1,9 @@
 # Architecture
 
+## AnimTrial browser review
+
+The [builder](tools/animtrial/build.cjs) reuses the seven-column parser and synthetic example from the legacy viewer. A Blob worker reads local files. The [Recorder reader](tools/animtrial/src/Recorder.js) validates release windows and keeps playback and search separate. [TrialCore](tools/animtrial/src/TrialCore.js) checks batch and trial identity before import. Both views use the same in-memory records. CSV exports one observation per test.
+
 The layers below describe the private UE reference implementation. The standalone
 [review tool](tools/stop-review/README.md) reads manual CSV observations and runs
 independently of these layers.

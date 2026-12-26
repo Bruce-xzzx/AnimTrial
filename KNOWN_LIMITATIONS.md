@@ -23,7 +23,15 @@ any remnants before deciding whether to retry with the same name. Input JSON
 stays untouched. The per-window size limit does not bound the aggregate memory
 used by a conversion.
 
-## Stop Review
+## AnimTrial v0.5.0-beta.1
+
+- Tested in Chrome on Windows. Requires a secure context supporting Web Crypto and local Blob workers. Some managed browsers restrict local files.
+- Import UTF-8 release windows (`gsr/1`, exact names like `T0001.json`) or seven-column CSV. Snapshots, mappings and video are unsupported. 32 MiB per JSON, 3 MiB per CSV, 256 MiB per selection, up to 2,500 files, 5,000 preview rows and 2,500 tests. These are guards, not a memory or sustained-load guarantee.
+- JSON opens at the release frame. Asset paths become sequence aliases. For a later observation use the optional converter. Strict validation can reject malformed input accepted by older workflows.
+- Check both run IDs and sequences. The automatic comparison may fall back to a different test. Times alone do not prove improvement or clipping. Do not label interrupted windows clear.
+- Export before leaving and verify the downloaded file. Exit prompts can be suppressed. CSV cannot restore source data, search state or interruption protections. Keep JSON. Files above 2 MiB cannot be reopened in legacy Stop Review.
+
+## Legacy Stop Review
 
 - The viewer reads a seven-column UTF-8 CSV with one manual observation per
   stop. It cannot inspect assets, footage, traces or a running project.
@@ -59,4 +67,4 @@ establish comfort or motion-sickness safety.
 
 Separate analyzer thresholds remain uncalibrated in the recorded evidence.
 The [manual guides](docs/TUTORIALS.md) require your own licensed assets.
-See [asset boundaries](ASSET_LICENSES.md) for pending rights review.
+See [asset boundaries](ASSET_LICENSES.md) for excluded third-party material.

@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "project": "HorrorFirstPersonGASP",
-  "release": "0.4.0-alpha.1",
+  "project": "AnimTrial",
+  "release": "0.5.0-beta.1",
   "hash_algorithm": "sha256",
   "generated_by": "tools/check_release.py --write-manifest",
   "included_files": [
     {
       "path": ".gitattributes",
-      "sha256": "f89164efc0befb990a06d9f0f88f832343a84ca7b8a01c0e23673dec9ecd85f3",
-      "bytes": 88
+      "sha256": "248b969016d18563fd2b4c66c00a2b321c180b968bf5f9a866a8209dc98cd453",
+      "bytes": 101
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.md",
-      "sha256": "1df1ff9b81508648c72c3a2c8a576f35e97ed5f10937467dada6880b7c0274d1",
-      "bytes": 1005
+      "sha256": "4ecfba3c6f99d6a028be79cdfa0aa9bdd88eb6b1c3906bb21a5d7668b9a8347b",
+      "bytes": 1022
     },
     {
       "path": ".github/ISSUE_TEMPLATE/feature_request.md",
@@ -22,38 +22,38 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "2d3dac8da5df43933da7f8e1f5f009ff515505696b3186089017dbca84219ae0",
-      "bytes": 596
+      "sha256": "23e59467c989165cfff9b4cd3cda2d00bf3e3d393616a7ecf288afcd47c737c6",
+      "bytes": 672
     },
     {
       "path": "ARCHITECTURE.md",
-      "sha256": "dafe08e73eb6a84dfc85b2394a1ffa86a7c803c9a6a1671ca30d76eabafb0a4c",
-      "bytes": 6185
+      "sha256": "93f3200a19c743c23172ceb4e3dadabfb78e90bc68e6ee7df012f9cca932f060",
+      "bytes": 6661
     },
     {
       "path": "ASSET_LICENSES.md",
-      "sha256": "1cf072209b3367e6c804b69147394d00cb4e93629774ef44edce9d684d5fd275",
-      "bytes": 1072
+      "sha256": "b7ff6b3c48704fd75244082c8ce1b72c7a891ce1068d6c3383c153b2e293ff9b",
+      "bytes": 1494
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c51a9477d3fc09374ed89557e89814b31e7eaf85fff085ce80c3e1fc01d45c76",
-      "bytes": 5336
+      "sha256": "fa30d93713721446eb26cf16deb7807d4d062755a8723a54ebf4acf2f9d2b9ca",
+      "bytes": 6204
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "1d4484104d6183e41f1e39e03b33d1cd6be0b5705c6d33dc3cd192a2aaec43aa",
-      "bytes": 1368
+      "sha256": "4b2ca7cbae3857f68709706dbe4f935197047282813ec7ccf532d8bc248b3ab1",
+      "bytes": 1356
     },
     {
       "path": "INSTALLATION.md",
-      "sha256": "9d266a7e22765bbe369971434200df6f6f39a4844e2b917fa0c2b720a569f7fb",
-      "bytes": 8633
+      "sha256": "9f9e38ab4ea40e7f04862ec6721b63e615145dc3731e158cbc5520f93b04fbf6",
+      "bytes": 8907
     },
     {
       "path": "KNOWN_LIMITATIONS.md",
-      "sha256": "cae26e856489a0a88a32a5220b45085fca35123052fd286912689475e1f9bd38",
-      "bytes": 3644
+      "sha256": "e37c17d2b6df7c0283663ef18ca80291c85d8a04824aa8f9c4fbdb9e1ca8a0e4",
+      "bytes": 4762
     },
     {
       "path": "LICENSE",
@@ -62,8 +62,8 @@
     },
     {
       "path": "MANIFEST.md",
-      "sha256": "c6e52e4f037642787383f382f63d3aa5362e8e4fd4c5100af346f5cf12bab400",
-      "bytes": 722
+      "sha256": "49d146ca66f10148ccb5adfcead74899a850f3d9faa65d6c61eb67dc360aa33c",
+      "bytes": 796
     },
     {
       "path": "Plugins/GASPStopRecorder/GASPStopRecorder.uplugin",
@@ -97,33 +97,33 @@
     },
     {
       "path": "README.md",
-      "sha256": "e5e050a14317fbec9722b4009a0897dc5c56394fb608bb08e3ca100986953c22",
-      "bytes": 4659
+      "sha256": "ed359d094b53c7a755205f042238df3f83c74bd08335719e69a73c113246c584",
+      "bytes": 3989
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "cb826341dd5871c9968336578a6d5703337f40cffd0cddfc80ac7356eba7a91e",
-      "bytes": 4377
+      "sha256": "439a35a55256bb77fa787efecfcbabb6c849f950081237f4c1b8f3f6d08d4b84",
+      "bytes": 4058
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "4a9f9fa496689331e7cce0d317c9fef9a29c51a0bba899625c840f85699c9466",
-      "bytes": 1870
+      "sha256": "ec2cb3e9a8057f09533c742f8ad0b1ba056e3ae3ee9d9e6519d25649557f0999",
+      "bytes": 3656
     },
     {
       "path": "SECURITY.md",
-      "sha256": "e4d82f10a22d5e1a833d2834e9b51f8b0ad12f4ae0c558383af3997560bea7b5",
-      "bytes": 812
+      "sha256": "b91701dc31cf8b552ba4a5564dcdb6485a8febdbc30ecf494f458abb833a67be",
+      "bytes": 1089
     },
     {
       "path": "TESTING.md",
-      "sha256": "d6bb2fdbf1d00a41828044c0ebd4bf9d4193f2f18335e4a430ca82672df8d026",
-      "bytes": 3802
+      "sha256": "1b3590c919d86a660e5c7f2df7fd7fecae83ad3f34b37371f01c944b1c71ea86",
+      "bytes": 5269
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "e40354453f38a8f4e04fc6d42cd6cb3458a77eea73ab2beda18bb8121fbdf607",
-      "bytes": 2833
+      "sha256": "400f8f4ff76b75d94255eba95d4da650c51165a91f3bfc34056659172f481772",
+      "bytes": 3121
     },
     {
       "path": "docs/CLEAN_PROJECT_REPRO_PLAN.md",
@@ -132,8 +132,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY_MATRIX.md",
-      "sha256": "7c1b4f3fa229e1b40dba3bc38143928d8cd744be219f1f8d27e183402875e1db",
-      "bytes": 10853
+      "sha256": "51e666719a8ede938a7f189c9522ed06ee7fde26e1fea37b8b62676682defec6",
+      "bytes": 11094
     },
     {
       "path": "docs/TUTORIALS.md",
@@ -164,6 +164,11 @@
       "path": "docs/horror_locomotion.md",
       "sha256": "8f5b6e9a46eaa5c3523590bcd5874d1be62fe7eae9319f9d883f0df2b0a10ebc",
       "bytes": 7788
+    },
+    {
+      "path": "docs/media/animtrial.gif",
+      "sha256": "5c48f4bd4cf2cbee2556279fb71798436f8a5e660b8228ee5f86c2d5de57d245",
+      "bytes": 75869
     },
     {
       "path": "docs/media/stop-review-demo.gif",
@@ -197,13 +202,13 @@
     },
     {
       "path": "docs/stop_recorder.md",
-      "sha256": "00ad41ee6298726b31f11682cb64751b19535fd2a54a5bc146655a899e350283",
-      "bytes": 9492
+      "sha256": "a478af27fec4ca08d75074ceb153c8394743d68545ebfe98d5ffb4a0248270eb",
+      "bytes": 9788
     },
     {
       "path": "docs/stop_recorder.zh-CN.md",
-      "sha256": "f52e1f014cd19db4f9f275c2fa26779c70b62edc262319dd85ae2709f54be7f8",
-      "bytes": 8898
+      "sha256": "b272a42919ca73e23e20ff2d7bd4aea40fbfb1b22e216d53df9ff7389f150ba8",
+      "bytes": 9173
     },
     {
       "path": "docs/troubleshooting.md",
@@ -222,13 +227,13 @@
     },
     {
       "path": "examples/stop-recorder-synthetic/README.md",
-      "sha256": "c4eea0e9f4d6c4c9e12f4631e472254cda07de8ec838ff7db7d23f54048b2179",
-      "bytes": 1316
+      "sha256": "ee0e0cecd36d3fcf4f9b603bf13534023b5ffdbbbe29f965e10b2182618262a5",
+      "bytes": 1504
     },
     {
       "path": "examples/stop-recorder-synthetic/README.zh-CN.md",
-      "sha256": "cab01d01ff01c66f5827388bd3365287ebf3189db8ba1f06896420236f8e9c38",
-      "bytes": 1155
+      "sha256": "4a0694b013f6dd4ff898ded479a87756b8a110f4ffec89eaff94e0f733922c0c",
+      "bytes": 1314
     },
     {
       "path": "examples/stop-recorder-synthetic/T0001.json",
@@ -252,23 +257,73 @@
     },
     {
       "path": "tests/test_check_release.py",
-      "sha256": "1e69f29b43a21618aff446ced1e95e2694c7aa6524c83511e09e06c2d2c474b5",
-      "bytes": 9324
+      "sha256": "84e257694859f686674b1c893ba6a195ec43e6413cddce35818ec518a559fcb4",
+      "bytes": 9914
     },
     {
       "path": "tests/test_stop_recorder.py",
-      "sha256": "27e021270eda8b0fa121035d998df5ddadfe9e9f69df4feb021f1f52b019b029",
-      "bytes": 8777
+      "sha256": "6962916f9a9e0f40602b6960f1ed7a9e84d955b9225b32f7d36307400211d158",
+      "bytes": 12455
     },
     {
       "path": "tools/README.md",
-      "sha256": "a417089c6ae088ba20fdcb24e45e4906c764780f906492185e74c1a422458d9d",
-      "bytes": 288
+      "sha256": "33f40da6b9401d476697203b98936d1eeac8c59b4e98a38405ef24e4c72ccae7",
+      "bytes": 570
+    },
+    {
+      "path": "tools/animtrial/AnimTrial.html",
+      "sha256": "47a15c688e6918916489c6f67d0411ff5ad674ba4b7379c948831a60137de65c",
+      "bytes": 93388
+    },
+    {
+      "path": "tools/animtrial/brand/config.json",
+      "sha256": "d8e171bccd9ee9426ee74d40ecb157aa1512a5d99b8a988eac67010dcab5ca85",
+      "bytes": 158
+    },
+    {
+      "path": "tools/animtrial/brand/frames.svg",
+      "sha256": "e4b2cffdf2a2fddeba17f9e31635893e08c296e75f11e93c7e2588629aecb67d",
+      "bytes": 251
+    },
+    {
+      "path": "tools/animtrial/build.cjs",
+      "sha256": "e3224d4aa9ec44298f986cef689068c675e6019b910e1ba788f8582bea586df9",
+      "bytes": 1274
+    },
+    {
+      "path": "tools/animtrial/fixtures/T0001.json",
+      "sha256": "dd19ed10a1d2ad038ba89573a25396e1dd9e5170a51e4d94b92eb1bd9ea919fd",
+      "bytes": 3057
+    },
+    {
+      "path": "tools/animtrial/fixtures/T0002.json",
+      "sha256": "caa4840a61f63cf0e73fd01b54b0f50f09f644156fffc0beeccf5773931c7641",
+      "bytes": 2649
+    },
+    {
+      "path": "tools/animtrial/src/Recorder.js",
+      "sha256": "4dc006949283df92d235b99f709bd33fa948ccf81a7bc323870b91b22a5fe69d",
+      "bytes": 10041
+    },
+    {
+      "path": "tools/animtrial/src/TrialCore.js",
+      "sha256": "5047bee7186b0fda9c5d89eb01f5cbfb48d32a76543fcca82df7a53452e00105",
+      "bytes": 14880
+    },
+    {
+      "path": "tools/animtrial/src/app.js",
+      "sha256": "073169e9f1efdc0a0cfc5aca189a82a29a7f262de77482625c411f15e43fc43f",
+      "bytes": 45773
+    },
+    {
+      "path": "tools/animtrial/src/style.css",
+      "sha256": "cee52c9dec876240bedad7a65e9eb3bf73d0a65c1b4b06633c5688bece54bc95",
+      "bytes": 14567
     },
     {
       "path": "tools/check_release.py",
-      "sha256": "13e242dff9dff5a9e23491c9cf19ad4a6ef5b9ff61d1e16420c340733dc2540d",
-      "bytes": 21266
+      "sha256": "26f038c2c452c36186a0052ed3e3211ab13e5b1ff0cd8e5630c381a7e0996482",
+      "bytes": 22230
     },
     {
       "path": "tools/stop-review/GASP-Stop-Review.html",
@@ -312,8 +367,8 @@
     },
     {
       "path": "tools/stop_recorder.py",
-      "sha256": "e8c95856e4360e60685bce65146b538fc3020a94f235c8650e6f32f1eecf9828",
-      "bytes": 9962
+      "sha256": "28ce9558cc27539f3653239816ec6cdb6ae0a283106dc9bc868c4f8713532517",
+      "bytes": 11131
     }
   ],
   "excluded_categories": [

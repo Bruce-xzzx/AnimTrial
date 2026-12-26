@@ -1,0 +1,153 @@
+{
+  "schema": "gsr/1",
+  "run": "A00000000000000000000000000000F1",
+  "engine": "Synthetic · no UE",
+  "provenance": "Synthetic. Fictional input for offline tests only.",
+  "action": "/Synthetic/Test",
+  "pre_s": 0.25,
+  "post_s": 0.25,
+  "end_reason": "complete",
+  "trial": 1,
+  "release_frame": 100,
+  "frames": [
+    {
+      "frame": 99,
+      "monotonic_s": 39.75,
+      "game_s": 3.75,
+      "delta_s": 0.25,
+      "forward": 1,
+      "right": 0,
+      "release_trial": null,
+      "since_release_s": -0.25,
+      "velocity_cm_s": [
+        200,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        1,
+        2,
+        3
+      ],
+      "pitch_deg": -20,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/Example",
+        "asset": "/Synthetic/Example_Start",
+        "time_s": 0.04999999999999999,
+        "pose_index": 2,
+        "jumped": false,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Example_Start",
+          "time_s": 0.10999999999999999
+        }
+      ]
+    },
+    {
+      "frame": 100,
+      "monotonic_s": 40.0,
+      "game_s": 4.0,
+      "delta_s": 0.25,
+      "forward": 0,
+      "right": 0,
+      "release_trial": 1,
+      "since_release_s": 0.0,
+      "velocity_cm_s": [
+        100,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        1,
+        2,
+        3
+      ],
+      "pitch_deg": -20,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/Example",
+        "asset": "/Synthetic/Example_Stop",
+        "time_s": 0.3,
+        "pose_index": 3,
+        "jumped": true,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Example_Stop",
+          "time_s": 0.36
+        },
+        {
+          "asset": "/Synthetic/Example_Start",
+          "time_s": 0.92
+        }
+      ]
+    },
+    {
+      "frame": 101,
+      "monotonic_s": 40.25,
+      "game_s": 4.25,
+      "delta_s": 0.25,
+      "forward": 0,
+      "right": 0,
+      "release_trial": null,
+      "since_release_s": 0.25,
+      "velocity_cm_s": [
+        0,
+        0,
+        0
+      ],
+      "accel_cm_s2": [
+        0,
+        0,
+        0
+      ],
+      "mode": 1,
+      "custom_mode": null,
+      "camera_cm": [
+        1,
+        2,
+        3
+      ],
+      "pitch_deg": -20,
+      "yaw_deg": 0,
+      "roll_deg": 0,
+      "motion_status": "observed",
+      "search": {
+        "database": "/Synthetic/Example",
+        "asset": "/Synthetic/Example_Stop",
+        "time_s": 0.55,
+        "pose_index": 4,
+        "jumped": false,
+        "mirrored": false
+      },
+      "players": [
+        {
+          "asset": "/Synthetic/Example_Stop",
+          "time_s": 0.61
+        }
+      ]
+    }
+  ]
+}
