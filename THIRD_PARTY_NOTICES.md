@@ -1,5 +1,7 @@
 # Third-Party Notices
 
+AnimTrial builds on Stop Review. AI tools assisted development, documentation and testing. The standalone viewer embeds the project’s own interface, icons and synthetic example and needs no external runtime packages. The frame mark and README animation depict project material only.
+
 Stop Review began as a project-specific viewer generated with ChatGPT and was
 integrated and tested with AI assistance. It uses original inline icons and
 synthetic fixtures. See the [MIT file scope](ASSET_LICENSES.md).
@@ -47,7 +49,7 @@ described only as optional, separately maintained workflows.
 ## Media and evidence
 
 The README animation captures the actual offline viewer with the built-in
-synthetic CSV. It contains no Unreal footage or game assets. Raw production
+synthetic tests. It contains no Unreal footage or game assets. Raw production
 captures, logs, packaged builds, backups and evidence archives are excluded. The public documents contain
 sanitized summaries, evidence categories, and test counts only. A screenshot or
 log must pass a separate privacy, provenance, and asset-license review before it

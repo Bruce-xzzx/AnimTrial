@@ -1,254 +1,983 @@
-<!doctype html>
-<html lang="zh-Hans">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GASP Stop Review • HorrorFirstPersonGASP</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#132c32;--soft:#50646c;--line:#d5dfde;--sea:#006854;--mint:#aef1cc;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-body{margin:0;background:#f1f4f2;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
-button,select,summary{cursor:pointer;font:inherit;color:inherit}
-button,select{border:1px solid #c7d3d1;border-radius:8px;padding:9px 13px;background:white;font-size:14px;font-weight:560}
-button:hover,select:hover{border-color:var(--sea);background:#f4fcf7}
-:focus-visible{outline:3px solid #1887db;outline-offset:2px}
-button:disabled{opacity:.4;cursor:default}
-header{background:#fff;border-bottom:1px solid var(--line)}
-main,.bar{width:min(1130px,92%);margin:auto}
-.bar,.row,.tools,.tag,.logo,.legend,.stat,.nav,.filters{display:flex;align-items:center;gap:12px}
-.bar,.row,.nav{justify-content:space-between}
-.bar{min-height:69px;gap:8px}
-.logo{font-size:18px;letter-spacing:-.55px;font-weight:750;gap:10px}
-.logo svg{width:32px;height:32px}
-.bar button{font-size:13px;padding:6px 11px}
-.soft,.tiny,.tag,.hint,footer{color:var(--soft)}
-.tiny,.tag,.hint,footer{font-size:13px}
-.hero{margin:33px 0 21px;flex-wrap:wrap}
-h1,h2,p{margin:0}
-h1{font-size:clamp(25px,3vw,35px);font-weight:740;letter-spacing:-1.15px;line-height:1.3;margin-bottom:8px}
-h2{font-size:18px;letter-spacing:-.4px;font-weight:680}
-.tools,.filters,.row{flex-wrap:wrap}
-.tools{gap:8px}
-.primary{background:var(--sea);color:white;border-color:var(--sea)}
-.primary:hover{background:#00503f}
-button svg{vertical-align:middle;margin:-3px 7px 0 0}
-.source{font-size:13px;border:1px solid #dbd5b8;color:#634d16;background:#fff8e3;border-radius:9px;padding:10px 15px;margin-bottom:17px;gap:6px}
-.source strong{font-weight:710}
-.source.own{background:#e0f4ec;border-color:#a4dcca;color:#125345;overflow-wrap:anywhere}
-.link{padding:0;border:0;border-radius:0;color:#075c4c;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-#error{background:#ffe5df;color:#922c22;padding:10px 15px;border-radius:7px;margin:10px 0;overflow-wrap:anywhere}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.filters{padding:19px 22px;gap:22px}
-.filters label{display:flex;gap:9px;align-items:center;min-width:0;max-width:100%;font-size:14px;font-weight:660;white-space:nowrap}
-.filters select{min-width:0;max-width:300px}
-#scope{margin-left:auto}
-.plotArea{display:grid;grid-template-columns:minmax(0,1fr) 273px;border-radius:10px;overflow:hidden;margin:0 11px;background:#112e33;color:#ecfff7}
-.graph{padding:23px 25px 12px;background:linear-gradient(116deg,#11353a,#132d34)}
-.graph .tiny,.detail .tiny{color:#b2c9ca}
-.graph h2{font-size:16px;font-weight:600}
-#tracks{position:relative;margin-top:22px;--columns:115px minmax(0,1fr);--track-gap:16px;--lane-margin:0 16px 0 10px;--axis-height:57px}
-.cursorGrid{position:absolute;inset:0 0 var(--axis-height);display:grid;grid-template-columns:var(--columns);gap:var(--track-gap);pointer-events:none;z-index:6}
-.cursorLane{grid-column:-2;position:relative;margin:var(--lane-margin)}
-.exact-line{position:absolute;top:0;bottom:0;width:2px;background:#fcdd81;transform:translateX(-50%)}
-.exact-label{position:absolute;top:calc(100% + 4px);transform:translateX(-50%);padding:1px 6px;border-radius:4px;background:#fcdd81;color:#382600;font:700 12px/19px var(--mono);white-space:nowrap}
-.exact-dot{position:absolute;z-index:7;top:50%;width:12px;height:12px;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #163137;border-radius:50%;background:#fcdd81;box-shadow:0 0 0 1px #fcdd81}
-.point.current.group:not(:focus-visible){outline:1px dashed #e2efea;outline-offset:3px}
-.inspector{min-width:0;background:#1f4348;padding-bottom:16px}
-#pin{display:block;margin:0 16px;background:#2a5356;border-color:#739b98;color:#effff8;text-align:left}
-#pin:hover{background:#356264}
-.guide,.comparison{margin:0 0 17px;padding:18px 22px}
-.guide{background:#f0faf4;border-color:#a9d3c0}
-.guide .row,.comparison .row{align-items:baseline}
-.guide .tools{margin-top:14px}
-.guide h2,.comparison h2{margin:4px 0}
-#guideStep{font-weight:650;color:#075c4c}
-#guideText p{margin:3px 0 12px}
-.guide-plot{--guide-label:6ch;display:grid;grid-template-columns:var(--guide-label) minmax(0,1fr);gap:6px 12px;padding:10px 13px;background:#173b3f;color:#effff8;border-radius:8px;font:13px/1.5 var(--mono)}
-.guide-plot .mini{position:relative;min-height:24px;background:linear-gradient(transparent 47%,#adc7ca66 47%,#adc7ca66 53%,transparent 53%)}
-.mini span{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:max-content;background:#fcdd81;color:#382600;border-radius:4px;padding:1px 5px}
-.mini-scale{display:flex;justify-content:space-between;color:#c7ded8;font-size:11px}
-.compare-grid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));margin:10px 0 5px;font-size:13px;border:1px solid #c8dcd2;border-radius:8px;overflow:hidden}
-.compare-row{display:contents}
-.compare-cell{padding:5px 9px;overflow-wrap:anywhere;min-width:0;border-bottom:1px solid #e3ece7}
-.compare-head,.compare-field{font-weight:650}
-.compare-head{background:#dfeee6}
-.compare-value{font-variant-numeric:tabular-nums}
-.compare-notes p{font-size:13px;margin:4px 0}
-#comparison{margin:17px 0 0}
-@media(max-width:510px){.guide,.comparison{padding:12px}.compare-cell{padding:5px;font-size:12px}.guide .tools{gap:6px}.guide .tools button{padding:7px 8px}}
-.track,.axis{display:grid;align-items:center;grid-template-columns:var(--columns);gap:var(--track-gap)}
-.track{height:49px}
-.caption{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:5px}
-.caption strong{font:600 16px var(--mono)}
-.lane,.marks{position:relative;margin:var(--lane-margin)}
-.lane{height:100%;background-image:linear-gradient(transparent 49%,#ffffff26 49%,#ffffff26 51%,transparent 51%)}
-.tick{position:absolute;top:0;bottom:0;width:1px;background:#adc7ca24}
-.point{position:absolute;top:50%;height:24px;min-width:24px;border:1px solid transparent;display:grid;place-items:center;font:700 11px var(--mono);color:#132d34;padding:0 4px;transform:translate(-50%,-50%);border-radius:15px;z-index:1}
-.point:after{content:"";width:9px;height:9px;background:currentColor;border-radius:100%}
-.point.group:after{display:none}
-.point:hover,.point.current,.point:focus-visible{z-index:5;outline:2px solid white;outline-offset:3px}
-.clip{color:#ff977e}.clear{color:#85e7bc}.unknown{color:#c6cedd}
-.point.clip{background:#ff977e;color:#8b2815}
-.point.clear{background:#85e7bc;color:#115338}
-.point.unknown{background:#c6cedd;color:#404b60}
-.marks{height:var(--axis-height)}
-.marks span{position:absolute;top:32px;transform:translateX(-50%);font:12px var(--mono);color:#bbcecf;white-space:nowrap}
-.detail{padding:22px 21px;background:#1f4348;min-width:0}
-.detail .mark{font:650 19px/1.4 var(--mono);margin:10px 0;overflow-wrap:anywhere}
-.detail .value{font:550 24px var(--mono);letter-spacing:-1px}
-.detail .smallRow{font-size:13px;margin:11px 0;display:flex;align-items:center;justify-content:space-between;gap:7px}
-.detail .smallRow strong{font:550 14px var(--mono)}
-.detail .indicator{display:inline-block;font-size:12px;border:1px solid currentColor;padding:2px 8px;border-radius:30px}
-.detail hr{border:0;border-top:1px solid #ffffff27;margin:16px 0}
-.hint{padding:14px 23px;line-height:1.6}
-.log{margin-top:17px}
-.logTop,.nav{padding:16px 22px}
-.logTop select{padding:6px 9px;font-size:13px}
-.scroller{overflow-x:auto}
-table{border-collapse:collapse;text-align:left;font:14px var(--mono);width:100%;white-space:nowrap}
-td,th{padding:12px 22px;border-top:1px solid #e4eae8}
-th{background:#f6f8f7;font:500 12px system-ui,"Microsoft YaHei",sans-serif;color:#436067}
-td button.link{font:600 14px var(--mono)}
-tr.active{background:#e5f5ef}
-td.clip{color:#a1331b}td.clear{color:#08604d}td.unknown{color:#54637d}
-td:last-child{font:600 13px system-ui,"Microsoft YaHei",sans-serif}
-.nav{border-top:1px solid #e4eae8;padding:12px 22px}
-.nav button{padding:4px 13px}
-details{font-size:14px;margin-top:17px;padding:15px 22px}
-summary{font-weight:620}
-details p{margin-top:11px}
-code{font:13px var(--mono);overflow-wrap:anywhere}
-#template{margin-right:5px}
-#lang,.nav button{min-height:36px}
-.logTop .tiny{margin-right:auto}
-#rows button.link{min-height:26px}
-#rows td:nth-child(-n+2),#rows button.link{max-width:22ch;white-space:normal;overflow-wrap:anywhere}
-.detail .smallRow strong,.detail .value{min-width:0;overflow-wrap:anywhere}
-.detail .smallRow strong{text-align:right}
-#scope,#pages{font-variant-numeric:tabular-nums}
-.detail .primaryValue{color:var(--mint)}
-button,select,summary{touch-action:manipulation}
-footer{margin:23px 0 34px;line-height:1.75}
-[hidden]{display:none!important}
-@media(max-width:800px){
-.plotArea{grid-template-columns:minmax(0,1fr)}
-.graph,.detail{padding:17px}
-#tracks{--columns:106px minmax(0,1fr)}
-.detail .mark{font-size:16px}
-.detail .smallRow{margin:7px 0}
-.detail hr{margin:10px 0}
-.bar .tag,.desktop{display:none}
-.filters{gap:11px;padding:14px}
-.filters label{width:100%;justify-content:space-between}
-.filters select{max-width:70%}
-.hero{margin:23px 0 16px}
-.logo{font-size:16px}.source{padding:11px}
-#scope{margin-left:0}
-.nav,.logTop,.hint,details{padding:12px}
-th,td{padding:10px 12px}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="worker-src blob:; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>AnimTrial · v0.5.0-beta.1</title><style>* {
+  box-sizing: border-box;
+  min-width: 0;
 }
-@media(max-width:620px){
-.hero .tools{gap:8px}
-.hero .tools button{padding:7px 9px}
-.hero .tools #template{padding:4px 0}
-.logTop .tiny{order:3;width:100%}
-.logTop{gap:5px}
-table,tbody{display:block}
-thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px;border-top:1px solid #d5dfde}
-td{display:flex;flex-direction:column;border:none;padding:0;white-space:normal;overflow-wrap:anywhere;align-items:start;font-size:13px}
-td:before{content:attr(data-label);font:12px system-ui,sans-serif;color:#436067}
-td:last-child{grid-area:1/3}
-#rows button.link{max-width:100%;text-align:left}
-#rows td:nth-child(-n+2){max-width:100%}
-.nav{flex-wrap:wrap}
+html {
+  color-scheme: dark;
+  --bg: #0c1015;
+  --box: #141a22;
+  --line: #2a3441;
+  --mut: #a6b4c5;
+  --a: #68e2bc;
+  --b: #b6a5ff;
+  background: var(--bg);
+  color: #edf2f7;
+  font:
+    14px/1.5 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
 }
-@media(max-width:430px){
-#tracks{--columns:minmax(0,1fr);--track-gap:0;--lane-margin:0 24px}
-.track{height:auto}
-.lane{height:44px}
-.caption{justify-content:flex-start;gap:10px}
-#tracks{margin-top:16px}
-.graph{padding:16px 14px}
-.filters select{max-width:68%}
+body,
+h1,
+h2,
+p {
+  margin: 0;
 }
-</style>
-</head>
-<body>
-<header><div class="bar">
-<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006854"/><path d="M7 12h8v12H7m22-12h-8v12h8" stroke="#aaf8cb" fill="none" stroke-width="2.5"/><circle cx="18" cy="18" r="3" fill="white"/></svg>GASP Stop Review</div>
-<div class="tools"><span class="tag" data-t="Local processing · No uploads|本机处理 · 不上传文件"></span><button id="lang"></button></div>
-</div></header>
-<main>
-<section class="row hero"><div>
-<h1 data-t="Review first-person clipping on stop|第一人称急停穿模复核"></h1>
-<p class="soft" data-t="Compare manual observations by animation time or time since release.|按动画播放时间或松键后经过的时间，对照人工复核结果。"></p></div>
-<div class="tools">
-<button id="guideStart" aria-expanded="false" aria-controls="guided" data-t="Try Guided Demo|体验引导演示"></button>
-<button class="link" id="template" data-t="Blank template ↓|空白模板 ↓"></button>
-<button id="save" data-t="Example CSV ↓|示例 CSV ↓"></button>
-<button class="primary" id="load"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13V2M5 7l5-5 5 5M3 12v5h14v-5"/></svg><span data-t="Open CSV…|打开 CSV…"></span></button>
-<input id="file" type="file" accept=".csv,text/csv" hidden>
-</div></section>
-<div class="source row" id="source"><strong id="sourceText"></strong><button id="reset" class="link"></button></div>
-<div id="error" role="alert" hidden></div>
-<section class="panel guide" id="guided" aria-labelledby="guideTitle" hidden>
-<div class="row"><h2 id="guideTitle" tabindex="-1" data-t="Guided Demo|引导演示"></h2>
-<span class="tiny" data-t="Synthetic demo · Demo_Stop_Right · Batch A|合成示例 · Demo_Stop_Right · A 批次"></span></div>
-<div id="guideStep" aria-live="polite"></div>
-<div id="guideText"></div>
-<div class="tools">
-<button id="guidePrev" data-t="Previous|上一步"></button>
-<button class="primary" id="guideNext"></button>
-<button id="guideSkip" data-t="Skip demo|跳过演示"></button>
-<button id="guideExit" data-t="Exit|退出"></button>
-<button id="guideRestart" class="link" data-t="Restart|重新体验"></button>
-</div>
-</section>
-<section class="panel">
-<div class="filters">
-<label><span data-t="Sequence|动画片段"></span><select id="sequence"></select></label>
-<label><span data-t="Batch|批次"></span><select id="batch"></select></label>
-<label><span data-t="Time axis|时间轴"></span><select id="clock"></select></label>
-<span class="tiny" id="scope" aria-live="polite"></span>
-</div>
-<div class="plotArea">
-<div class="graph">
-<div class="row"><h2 id="axisTitle"></h2><span class="tiny" data-t="Select a dot to inspect|点击圆点查看记录"></span></div>
-<div id="tracks" role="group" aria-labelledby="axisTitle"></div>
-<div class="tiny" id="missing"></div>
-</div>
-<div class="inspector"><div class="detail" id="detail" aria-live="polite"></div><button id="pin" aria-controls="comparison" hidden></button></div>
-</div>
-<div class="hint" data-t="The gold line marks the selected trial’s time. Batches share a scale within each sequence. Neither clock can determine a Pose Search exclusion range.|金色线标出所选试次的时间，同一动画的各批次共用刻度。两种时间都无法直接确定 Pose Search 排除区间。"></div>
-</section>
-<section class="panel comparison" id="comparison" aria-labelledby="compareTitle" hidden>
-<div class="row"><h2 id="compareTitle" data-t="Trial comparison|双试次对比"></h2>
-<button id="clearCompare" class="link" data-t="Clear comparison|清空对比"></button></div>
-<p id="compareStatus" class="tiny" aria-live="polite"></p>
-<div id="compareBody"></div>
-</section>
-<section class="panel log">
-<div class="row logTop"><h2 data-t="Trial log|逐次复核记录"></h2>
-<span class="tiny" data-t="This filter affects only the table.|筛选仅影响下表。"></span>
-<select id="result" aria-label="Filter table / 筛选表格"></select></div>
-<div class="scroller"><table aria-label="Trial log / 逐次复核记录"><thead><tr>
-<th data-t="Batch|批次"></th><th data-t="Trial|试次"></th><th data-t="Playback (s)|播放时间（秒）"></th><th data-t="After release (s)|松键后（秒）"></th><th data-t="Pitch|俯仰角"></th><th data-t="Review|复核结果"></th>
-</tr></thead><tbody id="rows"></tbody></table></div>
-<div class="nav"><span class="tiny" id="pages" aria-live="polite"></span><div class="tools"><button id="prev" aria-label="Previous / 上一页">←</button><button id="next" aria-label="Next / 下一页">→</button></div></div>
-</section>
-<details class="panel" id="help">
-<summary data-t="How to record a stop and prepare your CSV|怎样记录一次急停并制作 CSV"></summary>
-<p data-t="1. Use one row per stop. Pick a consistent review window after releasing forward input. Mark clip only if footage shows the body interior in view. Use clear only when the reviewed interval shows no intrusion. Mark missing or ambiguous frames unknown.|1. 每次松开前进键后，检查统一时长的画面，每次急停只记一行。看见身体内面入镜记 clip，复核范围内未见记 clear，关键画面缺失或无法判断记 unknown。"></p>
-<p data-t="2. For a clip, record the first confirmed frame. Otherwise choose a consistent reference frame. Log its active sequence, playback time, elapsed time since release and camera pitch. Leave unmeasured values blank. A stop can span several clips. A single frame cannot establish the cause.|2. 穿模试次记录首次确认的那一帧，其他试次用约定的参考帧。填入该帧的动画名、动画播放时间、松键后经过的时间和相机俯仰角。缺失值留空。一次急停可能切换多段动画，单帧不能证明原因。"></p>
-<p data-t="3. Use the example header below. UTF-8 CSV, up to 2,500 trials and 2 MiB. Each batch and trial pair must be unique. Import replaces the view only. Reloading clears local data.|3. 按下列列名制作 UTF-8 CSV，最多 2,500 次、2 MiB。同一批次内试次编号不能重复。打开文件只替换当前视图，刷新页面会清除导入的数据。"></p>
-<p><code>batch,trial,sequence,selected_time_s,release_elapsed_s,pitch_deg,result</code></p>
-<button class="link" id="blank" data-t="Download a blank CSV template|下载空白 CSV 模板"></button>
-</details>
-<footer>HorrorFirstPersonGASP &nbsp; / &nbsp; Stop Review v0.3.0-rc.2 &nbsp; · &nbsp; <span data-t="Manual annotations only. Independent tool. No Unreal Engine installation required.|仅汇总人工标注。独立离线工具，无需安装虚幻引擎。"></span></footer>
-</main>
-<script id="engine">
+main {
+  max-width: 1550px;
+  margin: auto;
+  padding: 0 3vw 28px;
+  overflow-wrap: anywhere;
+}
+header,
+footer,
+.row,
+.bar,
+.actions,
+.seg,
+.pair,
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header,
+.bar,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+header strong {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+header svg {
+  width: 36px;
+}
+small,
+.mut,
+footer,
+label {
+  color: var(--mut);
+  font-size: 13px;
+}
+h1 {
+  font-size: clamp(21px, 1.9vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.55px;
+  line-height: 1.25;
+  margin-bottom: 5px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.intro {
+  padding: 22px 0 15px;
+  gap: 14px;
+}
+.intro .mut {
+  font-size: 15px;
+}
+.meta {
+  margin-bottom: 17px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.badge,
+code,
+.num,
+.tick,
+.time,
+.diff,
+.id {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  font-size: 12px;
+  border: 1px solid #384455;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: #bbcada;
+}
+.a,
+.green {
+  color: var(--a);
+}
+.b {
+  color: var(--b);
+}
+.badge.green {
+  background: #142e2b;
+  border-color: #27534a;
+  color: var(--a);
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #384454;
+  border-radius: 7px;
+  background: #1c2530;
+  padding: 8px 12px;
+  cursor: pointer;
+  max-width: 100%;
+  min-height: 38px;
+}
+button {
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.35;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+button:hover,
+select:hover,
+summary:hover {
+  background: #293646;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--a);
+  color: #09251d;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #92f2d3;
+}
+.flat {
+  background: transparent;
+  border-color: transparent;
+  color: #bbc9d9;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+  outline: 3px solid #79bcff;
+  outline-offset: 2px;
+}
+select {
+  padding: 6px 9px;
+  text-overflow: ellipsis;
+  color: #edf2f7;
+  font-size: 14px;
+}
+input[type="checkbox"] {
+  min-height: auto;
+  accent-color: var(--a);
+}
+.seg {
+  gap: 2px;
+  background: #0d1219;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 8px;
+  flex-wrap: nowrap;
+}
+.seg button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--mut);
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.seg [aria-pressed="true"] {
+  color: #fff;
+  background: #2a3544;
+  border-color: #404d60;
+}
+section,
+.notice {
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+section > .bar,
+.pad,
+.notice {
+  padding: 14px 18px;
+}
+.rule {
+  border-bottom: 1px solid var(--line);
+}
+.notice {
+  border-left: 3px solid var(--a);
+  background: #132424;
+}
+.notice p,
+.pad p {
+  margin: 6px 0;
+}
+.drop {
+  text-align: center;
+  border: 1px dashed #587d80;
+  padding: 18px 8px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.drag .drop,
+.drag section:first-of-type {
+  outline: 2px solid var(--a);
+}
+.error,
+.clip {
+  color: #ffad96;
+}
+.clear {
+  color: var(--a);
+}
+.unknown {
+  color: #bfcbda;
+}
+.chart {
+  padding: 12px 20px 14px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 110px 1fr 98px;
+  align-items: center;
+  gap: 16px;
+}
+.track {
+  position: relative;
+  height: 54px;
+  background: linear-gradient(to right, #34414e 1px, transparent 1px) 0 0/25%
+    100%;
+  border-right: 1px solid #34414e;
+}
+.rail {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  background: #303b48;
+  border-radius: 3px;
+}
+.fill {
+  height: 100%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+.needle:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px #141a22;
+}
+.b .needle:after {
+  border-radius: 1px;
+  transform: translate(-50%, -40%) rotate(45deg);
+}
+.ruler {
+  height: 28px;
+  position: relative;
+  border-bottom: 1px solid #455364;
+  background: linear-gradient(to right, #475569 1px, transparent 1px) bottom
+    left/5% 6px repeat-x;
+}
+.tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #aebcce;
+}
+.time {
+  text-align: right;
+  font-size: 17px;
+}
+.id {
+  font-size: 15px;
+}
+.range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #869cc715;
+  border-inline: 1px dashed #697992;
+}
+.dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #222d39;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  min-height: 0;
+  font-size: 12px;
+}
+.dot.active {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.diff {
+  font-size: 20px;
+  color: var(--a);
+}
+.bottom {
+  align-items: flex-start;
+  gap: 14px;
+}
+.bottom > section {
+  flex: 1;
+}
+.bottom > .log {
+  flex: 1.25;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.88fr;
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+}
+.pair .num {
+  font-size: 14px;
+}
+.pair select {
+  width: 100%;
+}
+.logline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 80px;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 16px;
+  border-top: 1px solid var(--line);
+}
+.scroll {
+  max-height: 360px;
+  overflow: auto;
+  scrollbar-color: #425166 transparent;
+}
+.logline button {
+  min-height: 31px;
+  padding: 4px 7px;
+  font-size: 13px;
+}
+.logline.selected {
+  background: #203039;
+}
+.logline select {
+  width: 100%;
+  padding: 3px;
+  font-size: 13px;
+  min-height: 32px;
+}
+.slot {
+  display: flex;
+  gap: 4px;
+}
+.slot button {
+  flex: 1;
+}
+.on {
+  background: #354052;
+  border-color: currentColor;
+}
+.filters label {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.filters {
+  display: flex;
+  gap: 9px;
+  padding: 0 16px 12px;
+}
+.filters label:first-child {
+  flex: 1.55;
+}
+.filters select {
+  width: 100%;
+}
+details {
+  padding: 10px 16px;
+  color: var(--mut);
+}
+summary {
+  cursor: pointer;
+}
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chips span {
+  padding: 6px;
+  background: #1d2936;
+  border-radius: 5px;
+}
+footer {
+  padding-block: 8px;
+}
+@media (max-width: 1100px) {
+  .bottom {
+    display: block;
+  }
+  .intro {
+    padding-top: 14px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 1fr 100px;
+  }
+}
+@media (max-width: 650px) {
+  main {
+    padding-inline: 10px;
+  }
+  .wide {
+    display: none;
+  }
+  .lane {
+    grid-template-columns: 46px 1fr 64px;
+    gap: 12px;
+  }
+  .time,
+  .id,
+  .pair .num {
+    font-size: 12px;
+  }
+  .chart {
+    padding-inline: 10px;
+  }
+  .tick {
+    font-size: 11px;
+  }
+  .tick:nth-child(even) {
+    display: none;
+  }
+  .pair,
+  .logline,
+  section > .bar,
+  .pad,
+  .notice {
+    padding: 10px;
+    gap: 5px;
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr 1fr 0.85fr;
+    font-size: 12px;
+  }
+  .pair select {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .filters {
+    padding: 0 10px 10px;
+    flex-wrap: wrap;
+  }
+  .filters label:first-child {
+    flex: 100%;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    font-size: 12px;
+  }
+  .slot {
+    grid-column: 1/-1;
+  }
+  .slot button {
+    min-height: 36px;
+  }
+  .logline select {
+    font-size: 12px;
+    padding: 0;
+  }
+  .seg button,
+  button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .seg {
+    max-width: 100%;
+  }
+  .actions {
+    width: 100%;
+  }
+  .actions button {
+    flex: auto;
+  }
+  .intro .mut {
+    font-size: 14px;
+  }
+  header {
+    gap: 4px;
+  }
+  header .row {
+    gap: 5px;
+  }
+  header strong {
+    font-size: 19px;
+  }
+  header svg {
+    width: 28px;
+  }
+  .diff {
+    font-size: 17px;
+  }
+  .meta {
+    font-size: 12px;
+  }
+  .bar .row {
+    max-width: 100%;
+  }
+  .pair small {
+    font-size: 12px;
+  }
+  .chart .mut {
+    font-size: 12px;
+  }
+}
+.tick {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.tick:first-child {
+  transform: none;
+}
+.tick:last-child {
+  transform: translateX(-100%);
+}
+.lane .id {
+  line-height: 1.25;
+}
+.notice button {
+  flex-shrink: 0;
+}
+.logline button,
+.pair select {
+  min-height: 34px;
+}
+@media (max-width: 650px) {
+  .lane .id {
+    font-size: 11px;
+  }
+  .lane {
+    grid-template-columns: 52px 1fr 59px;
+  }
+  .chart .mut {
+    flex: 1 1 170px;
+  }
+  .notice {
+    position: relative;
+    padding-right: 36px;
+  }
+  .notice #dismiss {
+    position: absolute;
+    right: 4px;
+    top: 5px;
+  }
+  .logline select {
+    min-height: 36px;
+  }
+  .ruler .tick {
+    font-size: 10px;
+  }
+}
+@media (max-width: 365px) {
+  header .badge {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  header button svg {
+    display: none;
+  }
+  header {
+    padding-block: 10px;
+  }
+  .lane {
+    grid-template-columns: 45px 1fr 59px;
+  }
+  .ruler .tick:nth-child(3) {
+    display: none;
+  }
+}
+
+.clear {
+  color: #93ceff;
+}
+.unknown {
+  color: #b8c1cf;
+}
+.tag {
+  display: block;
+  color: inherit;
+  font:
+    12px/1.4 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.tag.clip {
+  color: #ffad96;
+}
+.tag.clear {
+  color: #93ceff;
+}
+.tag.unknown {
+  color: #b8c1cf;
+}
+.case,
+.match,
+.warn {
+  padding: 9px 18px;
+  background: #192532;
+  color: #d6e3ef;
+  font-size: 13px;
+}
+.case b {
+  color: var(--a);
+  font-weight: 500;
+}
+.match,
+.warn {
+  background: #2a241b;
+  color: #ffd697;
+}
+.warn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.lane {
+  grid-template-columns: 126px minmax(0, 1fr) 98px;
+}
+.lane .id {
+  font-size: 14px;
+}
+.bucket .time {
+  color: #edf2f7;
+}
+.bucket .needle {
+  color: white;
+}
+.chart .bar .mut {
+  flex: 1 1 200px;
+}
+.logline {
+  grid-template-columns: 1fr 1fr 1fr minmax(117px, 1.2fr) 80px;
+}
+.dot.mixed {
+  border-style: dashed;
+  color: #e1e8ef;
+}
+.num,
+.time {
+  overflow-wrap: anywhere;
+}
+.lane .time {
+  line-height: 1.2;
+}
+.lane .time .tag {
+  margin-top: 3px;
+}
+@media (max-width: 650px) {
+  .case b {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  .lane {
+    grid-template-columns: 72px minmax(0, 1fr) 64px;
+    gap: 14px;
+  }
+  .lane .id,
+  .bucket,
+  .lane small {
+    font-size: 11px;
+  }
+  .lane .time {
+    font-size: 12px;
+  }
+  .modes {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .modes .seg button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .case,
+  .match,
+  .warn {
+    padding: 8px 10px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr minmax(98px, 1.35fr);
+    gap: 3px;
+  }
+  .logline button {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .logline .slot {
+    gap: 8px;
+  }
+  #reset {
+    padding: 4px 0;
+  }
+  .meta {
+    margin-bottom: 4px;
+  }
+  .chart {
+    padding-top: 7px;
+  }
+  .actions button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 405px) {
+  .modes .seg {
+    flex: auto;
+  }
+  .modes .seg button {
+    flex: 1;
+    padding-inline: 3px;
+  }
+  .actions button svg {
+    display: none;
+  }
+  .actions button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .lane {
+    grid-template-columns: 64px minmax(0, 1fr) 56px;
+  }
+  .logline {
+    grid-template-columns: 1fr 1fr 1fr 88px;
+  }
+  .logline button {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .modes .seg {
+    width: 100%;
+  }
+}
+
+.exporthint {
+  padding: 0 16px 10px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.dot.mixed {
+  font-weight: bold;
+  color: #ffd697;
+}
+.scroll .logline .flat {
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  padding: 14px 0 10px;
+}
+.meta {
+  margin-bottom: 4px;
+}
+.modes {
+  gap: 20px;
+}
+.modes small {
+  display: block;
+  margin-bottom: 4px;
+}
+#plot section > .bar {
+  padding-block: 10px;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 14px;
+  padding: 10px 18px;
+  background: #192532;
+  font-size: 14px;
+  color: #c8d6e6;
+}
+.reading .totals {
+  grid-column: 1/-1;
+}
+.reading .totals b,
+.chart .mut strong {
+  color: #edf2f7;
+}
+#pairSummary {
+  grid-column: 1/-1;
+  padding: 0;
+  color: #e0eaf6;
+  font-weight: 500;
+}
+.axisHint b {
+  color: var(--a);
+}
+#readHelp {
+  padding: 0;
+  color: #b8cada;
+}
+#readHelp summary {
+  color: var(--a);
+  text-align: right;
+  list-style-position: inside;
+}
+#readHelp[open] {
+  grid-column: 1/-1;
+}
+#readHelp[open] summary {
+  text-align: left;
+}
+#readHelp p {
+  margin: 6px 0;
+}
+.chart .bar {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.assign button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 34px;
+}
+.chart .bar .mut {
+  flex: 1 1 260px;
+}
+.chart .diff {
+  white-space: normal;
+}
+.chart .bar > .mut strong {
+  font-size: 14px;
+}
+@media (max-width: 830px) {
+  .modes {
+    gap: 10px;
+  }
+  .reading {
+    grid-template-columns: 1fr;
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  #readHelp summary {
+    text-align: left;
+  }
+  .chart .bar .mut {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 650px) {
+  .modes {
+    gap: 5px;
+  }
+  .modes > div {
+    flex: auto;
+  }
+  .modes .seg button {
+    flex: 1;
+  }
+  .chart .bar {
+    gap: 6px;
+  }
+  .assign {
+    gap: 4px;
+  }
+  .assign button {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .chart .diff {
+    font-size: 14px;
+  }
+  #plot .track {
+    height: 43px;
+  }
+  .modes small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .modes > div {
+    flex: 1 1 45%;
+  }
+  .modes > div:last-child {
+    flex: 1 1 52%;
+  }
+  .modes .seg button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .chart .bar > .assign {
+    width: 100%;
+  }
+  .assign button {
+    flex: 1;
+  }
+}
+.chooseDot {
+  text-align: right;
+  font-size: 12px;
+  color: var(--mut);
+}
+@media (max-width: 650px) {
+  .lane .id {
+    font-size: 10px;
+  }
+  .chooseDot {
+    font-size: 11px;
+  }
+  .chart .bar {
+    justify-content: flex-start;
+  }
+  .assign {
+    margin-right: auto;
+  }
+}
+@media (max-width: 365px) {
+  .lane {
+    grid-template-columns: 70px minmax(0, 1fr) 55px;
+  }
+}
+</style><body><main></main><script id="engine">
 // One CSV row per stop trial. Unknown outcomes stay separate from reviewed stops.
 function parseTrials(csvText) {
   const names = ['batch', 'trial', 'sequence', 'selected_time_s',
@@ -386,436 +1115,1997 @@ B,T10,Demo_Stop_Left,0.72,0.33,-70,clear
 B,T11,Demo_Stop_Left,1.06,0.38,-80,clear
 B,T12,Demo_Stop_Left,,,-80,unknown
 </script>
-<script>
-'use strict';
-const $ = id => document.getElementById(id);
-const node = (tag, value, cls) => {
-  const el = document.createElement(tag);
-  if (value !== undefined) el.textContent = value;
-  if (cls) el.className = cls;
-  return el;
+<script>const brand={"name":"AnimTrial","subtitle":"Animation Trial Recorder & Review Toolkit","line":"Record. Compare. Review.","mark":"frames","origin":"HorrorFirstPersonGASP"},logo=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke-linejoin="round"><path d="M3 33 15 6h9L12 33z" fill="#69e3be"/><path d="M23 13 37 33H26l-7-11z" fill="#b5a4ff"/><path d="M3 19h34" stroke="#0d1218" stroke-width="3"/></svg>`;
+// Self-contained so it can run inside a local Blob worker.
+// Never pass untrusted text to the JS compiler. Only decode JSON string tokens.
+function recorderReader() {
+  "use strict";
+  function fail(code, path, en, zh) {
+    throw { code, en: path + " · " + en, zh: path + " · " + zh };
+  }
+  function check(ok, path, en, zh, code = "FIELD") {
+    if (!ok) fail(code, path, en, zh);
+  }
+
+  function parse(text) {
+    let i = 0, nodes = 0;
+    const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+    const ws = /[ \r\n\t]*/y;
+    const space = () => { ws.lastIndex = i; ws.exec(text); i = ws.lastIndex; };
+    const syntax = () => fail("JSON", "@" + i, "Invalid JSON", "JSON 语法错误");
+    function string() {
+      const start = i++;
+      while (i < text.length) {
+        if (i - start > 16384) fail("LIMIT", "@" + i, "Long string", "字符串过长");
+        const ch = text[i++];
+        if (ch === "\\") i++;
+        if (ch !== '"') continue;
+        let s;
+        try { s = JSON.parse(text.slice(start, i)); } catch { syntax(); }
+        if (/[\uD800-\uDFFF]/u.test(s)) fail("UNICODE", "@" + i, "Lone surrogate", "孤立代理项");
+        return s;
+      }
+      syntax();
+    }
+    function value(path, depth, integer) {
+      if (depth > 48 || ++nodes > 500000)
+        fail("LIMIT", path, "JSON depth or item limit", "JSON 深度或元素数超限");
+      space();
+      const ch = text[i];
+      if (ch === '"') return string();
+      if (ch === "[" || ch === "{") {
+        const array = ch === "[", close = array ? "]" : "}";
+        const obj = array ? [] : Object.create(null);
+        i++; space();
+        if (text[i] === close) { i++; return obj; }
+        for (;;) {
+          if (array) {
+            obj.push(value(path + "[" + obj.length + "]", depth + 1, false));
+          } else {
+            if (text[i] !== '"') syntax();
+            const k = string();
+            if (k.length > 128) fail("LIMIT", path, "Long key", "字段名过长");
+            const child = path + "." + k;
+            if (Object.hasOwn(obj, k))
+              fail("DUPLICATE_KEY", child, "Repeated JSON key", "JSON 字段重复");
+            space();
+            if (text[i++] !== ":") syntax();
+            const id = /^(trial|release_frame|frame|release_trial|pose_index|mode|custom_mode)$/.test(k);
+            obj[k] = value(child, depth + 1, id);
+          }
+          space();
+          if (text[i] === close) { i++; return obj; }
+          if (text[i++] !== ",") syntax();
+          space();
+        }
+      }
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      number.lastIndex = i;
+      const m = number.exec(text);
+      if (!m) syntax();
+      i = number.lastIndex;
+      const token = m[0], x = Number(token);
+      if (token.length > 128 || !Number.isFinite(x) ||
+          (x === 0 && /[1-9]/.test(token.split(/[eE]/)[0])))
+        fail("NUMBER", path, "Non-representable number", "数字溢出或下溢");
+      if (integer && (!Number.isSafeInteger(x) || /[.eE]/.test(token)))
+        fail("INTEGER", path, "Expected an exact integer", "须为精确整数");
+      return x;
+    }
+    const root = value("$", 0, false);
+    space();
+    if (i !== text.length) syntax();
+    return root;
+  }
+
+  const isObject = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const name = x => typeof x === "string" && !!x.trim() && !/[\x00-\x1f\x7f]/.test(x);
+  const finite = (x, min = 0, max = 86400) => Number.isFinite(x) && min <= x && x <= max;
+  const id = (x, low = 0, high = Number.MAX_SAFE_INTEGER) =>
+    Number.isSafeInteger(x) && low <= x && x <= high;
+  const maxID = 2147483647;
+  const unavailable = ["mesh_unavailable", "no_anim_instance", "no_graph_update",
+    "no_anim_class", "multiple_nodes", "no_node", "no_player", "no_current_player_tick"];
+  function source(s, path) {
+    check(isObject(s) && (s.asset === null || name(s.asset)), path + ".asset",
+      "Expected asset name or null", "需要资产名或 null");
+    check(s.time_s === null || (finite(s.time_s) && !!s.asset), path + ".time_s",
+      "Expected seconds with an asset, or null", "需要资产和有效秒数，或 null");
+  }
+  function motion(f, p) {
+    const s = f.search, stack = f.players;
+    check(Array.isArray(stack), p + ".players", "Expected list", "需要播放器列表");
+    stack.forEach((x, i) => source(x, p + ".players[" + i + "]"));
+    const status = f.motion_status;
+    check(status === "observed" ? isObject(s) && stack.length > 0 :
+      s === null && (status === "no_search_state" ? stack.length > 0 :
+        unavailable.includes(status) && !stack.length),
+      p + ".motion_status", "Inconsistent search or player state", "搜索或播放器状态不一致");
+    if (s !== null) {
+      source(s, p + ".search");
+      check(name(s.database) && (s.pose_index === null || id(s.pose_index, 0, maxID)) &&
+        typeof s.jumped === "boolean" && typeof s.mirrored === "boolean",
+        p + ".search", "Invalid search metadata", "搜索元数据错误");
+    }
+    check(f.pitch_deg === null || finite(f.pitch_deg, -90, 90), p + ".pitch_deg",
+      "Expected pitch in ±90° or null", "俯仰角须在 ±90° 内或为 null");
+    for (const k of ["yaw_deg", "roll_deg", "forward", "right"])
+      check(f[k] === null || Number.isFinite(f[k]), p + "." + k, "Number or null", "需要数字或 null");
+    for (const k of ["velocity_cm_s", "accel_cm_s2", "camera_cm"])
+      check(f[k] === null || (Array.isArray(f[k]) && f[k].length === 3 && f[k].every(Number.isFinite)),
+        p + "." + k, "Vector or null", "需要三维向量或 null");
+    for (const k of ["mode", "custom_mode"])
+      check(f[k] === null || id(f[k], 0, 255), p + "." + k, "Byte or null", "需要字节值或 null");
+  }
+  function validate(w) {
+    check(isObject(w) && w.schema === "gsr/1", "$.schema", "Expected gsr/1", "仅支持 gsr/1", "SCHEMA");
+    check(typeof w.run === "string" && /^[0-9a-f]{32}$/i.test(w.run), "$.run", "Invalid Run ID", "运行编号无效");
+    check(id(w.trial, 1, maxID), "$.trial", "Expected a release trial, not a snapshot", "需要急停试次，不支持快照");
+    check(id(w.release_frame), "$.release_frame", "Missing release", "松键帧无效");
+    check(name(w.engine) && name(w.action), "$.engine/action", "Expected names", "引擎或输入动作缺失");
+    check(finite(w.pre_s, 0, 5) && finite(w.post_s, 0, 10), "$.pre_s/post_s", "Invalid window", "采样窗口无效");
+    check(["complete", "stopped", "pawn_changed", "sample_limit"].includes(w.end_reason),
+      "$.end_reason", "Invalid end reason", "结束状态无效");
+    check(Array.isArray(w.frames) && w.frames.length >= 1 && w.frames.length <= 4096,
+      "$.frames", "Expected 1–4096 frames", "需要 1–4096 帧");
+    let previous = -1, game = 0, clock = 0, anchor;
+    for (const [i, f] of w.frames.entries()) {
+      const p = "$.frames[" + i + "]";
+      check(isObject(f) && id(f.frame) && f.frame > previous, p + ".frame", "Frame order", "帧编号须递增");
+      check(finite(f.game_s, game, 1e12) && finite(f.monotonic_s, clock, 1e12) &&
+        finite(f.delta_s) && f.delta_s > 0, p, "Invalid clocks or tick", "时钟倒退或帧间隔无效");
+      previous = f.frame; game = f.game_s; clock = f.monotonic_s;
+      check((f.release_trial === null || id(f.release_trial, 1, maxID)) &&
+        ((f.release_trial === w.trial) === (f.frame === w.release_frame)),
+        p + ".release_trial", "Release anchor mismatch", "松键事件与试次不符");
+      if (f.frame === w.release_frame) anchor = f;
+      motion(f, p);
+    }
+    check(anchor, "$.release_frame", "Anchor absent", "未找到松键帧");
+    w.frames.forEach((f, i) => {
+      const t = f.since_release_s;
+      check(finite(t, -5) && Math.abs(f.game_s - anchor.game_s - t) < 1e-6 &&
+        (f === anchor ? t === 0 : f.frame < anchor.frame ? t <= 0 : t >= 0),
+        "$.frames[" + i + "].since_release_s", "Inconsistent release clock", "松键后时钟不一致");
+    });
+    check(w.end_reason !== "complete" || w.frames.at(-1).since_release_s >= w.post_s,
+      "$.end_reason", "Incomplete post window", "松键后采样不足");
+  }
+
+  async function sha(bytes) {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return async function readRecorder(bytes, text, file, frame, result = "unknown") {
+    const w = parse(text);
+    validate(w);
+    const trial = "T" + String(w.trial).padStart(4, "0");
+    check(file === trial + ".json", "$.trial", "Filename must be " + trial + ".json",
+      "文件名应为 " + trial + ".json", "FILENAME");
+    const pick = frame === undefined ? w.release_frame : frame;
+    const f = w.frames.find(x => x.frame === pick);
+    check(f && pick >= w.release_frame, "$.frames", "Pick a recorded frame at or after release",
+      "请指定松键帧或此后已有帧", "PICK");
+    check(["clip", "unknown", "clear"].includes(result) &&
+      !(result === "clear" && w.end_reason !== "complete"),
+      "result", "Invalid label or interrupted clear", "标签无效或中断窗口标为未见穿模", "LABEL");
+    check(globalThis.crypto?.subtle, "SHA-256", "Secure context required", "需要安全上下文", "CRYPTO");
+    const player = f.players[0];
+    const sequence = player?.asset ?
+      "seq_" + (await sha(new TextEncoder().encode(player.asset))).slice(0, 16) : "";
+    return {
+      batch: "R" + w.run, trial, sequence, selected_time_s: player?.time_s ?? null,
+      release_elapsed_s: f.since_release_s, pitch_deg: f.pitch_deg, result,
+      hit: f.search?.time_s ?? null,
+      source: { kind: "gsr/1", sha256: await sha(bytes), frame: pick,
+        release_frame: w.release_frame, end_reason: w.end_reason,
+        motion_status: f.motion_status, player_count: f.players.length }
+    };
+  };
+}
+
+// Load Recorder.js and the public Stop Review parseTrials first.
+// One local worker per selection. Only immutable summaries cross back to the UI.
+function trialFileWorker(parseCSV, readRecorder, maxRows) {
+  "use strict";
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  async function read({ file, frame, result }) {
+    const bytes = await file.arrayBuffer();
+    let text;
+    try { text = decoder.decode(bytes); }
+    catch { throw { code: "UTF8", en: "Invalid UTF-8", zh: "UTF-8 编码错误" }; }
+    if (/\.json$/i.test(file.name))
+      return [await readRecorder(bytes, text, file.name, frame, result)];
+    if (frame !== undefined || result !== undefined)
+      throw { code: "PICK", en: "Picks require Recorder JSON", zh: "指定帧仅适用于 Recorder JSON" };
+    try { return parseCSV(text); }
+    catch (e) {
+      if (!e.zhMessage) throw e;
+      throw { code: "CSV", en: e.message, zh: e.zhMessage };
+    }
+  }
+  // A request that cannot be decoded never reaches onmessage. Null is the
+  // transfer-failure signal; normal replies are always arrays of groups.
+  self.addEventListener("messageerror", () => self.postMessage(null));
+  self.onmessage = async ({ data }) => {
+    const groups = [];
+    let total = 0;
+    for (const [index, item] of data.entries()) {
+      const name = item.file.name;
+      try {
+        const rows = await read(item);
+        total += rows.length;
+        if (total > maxRows) {
+          groups.push({ name, index, code: "ROW_BUDGET", error: ["Split this import", "请分批导入"] });
+          break;
+        }
+        groups.push({ name, index, rows, bytes: item.file.size });
+      } catch (e) {
+        const detail = e?.en && e?.zh ? [e.en, e.zh] : ["File read failed", "文件读取失败"];
+        groups.push({ name, index, code: e?.en ? e.code : "READ", error: detail });
+      }
+    }
+    self.postMessage(groups);
+  };
+}
+
+function createTrialCore(parseCSV) {
+  "use strict";
+  const MiB = 1024 * 1024;
+  const columns = ["batch", "trial", "sequence", "selected_time_s",
+    "release_elapsed_s", "pitch_deg", "result"];
+  // Budget for a full, canonical seven-column UTF-8 export (including merged files).
+  // A UTF-16 unit costs <=3 bytes; a doubled quote costs 2, a surrogate pair 4.
+  // JS decimal output uses <=17 significant digits. Fixed notation down to 1e-6
+  // needs at most 24 bytes plus a possible pitch sign. Exponent form is shorter.
+  const maxRows = 2500;
+  const rowBytes = 3 * 128 * 3 + (24 + 24 + 25) + 7 // three text fields, numbers, unknown
+    + 2 * columns.length + (columns.length - 1) + 2; // quotes, commas, CRLF
+  const exportBound = columns.join(",").length + maxRows * rowBytes; // ASCII header
+  const csvMiB = Math.ceil(exportBound / MiB); // 3,135,071 bytes rounded to 3 MiB
+  const limits = Object.freeze({ files: 2500, csv: csvMiB * MiB, json: 32 * MiB,
+    bytes: 256 * MiB, preview: 5000, trials: maxRows, issues: 40 });
+  const plans = new WeakMap(), valid = new WeakSet(), byteCosts = new WeakMap();
+  const freeze = Object.freeze;
+  const empty = freeze([]);
+  const problem = (code, en, zh) => Object.assign(new Error(en), { code, zhMessage: zh });
+  function row(r) {
+    if (r.source) freeze(r.source);
+    valid.add(r);
+    return freeze(r);
+  }
+  function seal(groups) {
+    return freeze(groups.map(g => {
+      if (g.rows) {
+        // Retain the cost but never the File or its contents. Also covers legacy
+        // callers combining results from individual read() calls into one plan.
+        const cost = freeze({ bytes: g.bytes });
+        g.rows = freeze(g.rows.map(r => {
+          byteCosts.set(r, cost);
+          return row(r);
+        }));
+      }
+      if (g.error) {
+        g.error = freeze(g.error.map(s => "[" + g.code + "] " + s));
+      }
+      return freeze(g);
+    }));
+  }
+  function failure(code, en, zh, name = "Import", index = 0) {
+    return seal([{ name, index, code, error: [en, zh] }]);
+  }
+  function readMany(files, { signal } = {}) {
+    const cancel = () => failure("ABORT", "Import cancelled", "已取消导入");
+    if (signal?.aborted) return Promise.resolve(cancel());
+    if (!files.length || files.length > limits.files)
+      return Promise.resolve(failure("FILES", "Choose 1–2500 files", "请选择 1–2500 个文件"));
+    const items = [], errors = [];
+    let total = 0;
+    for (const item of files) {
+      const { file, frame, result } = item instanceof File ? { file: item } : item ?? {};
+      const index = items.length;
+      if (!(file instanceof File))
+        return Promise.resolve(failure("FILE", "Expected File", "需要文件", "Import", index));
+      const name = file.name;
+      const limit = /\.json$/i.test(name) ? limits.json : /\.csv$/i.test(name) ? limits.csv : 0;
+      if (!limit || name.length > 255 || file.size > limit)
+        errors.push({ name: name.slice(0, 255), index, code: "FILE",
+          error: ["Use CSV ≤" + csvMiB + " MiB or JSON ≤32 MiB, filename ≤255",
+            "仅支持 CSV ≤" + csvMiB + " MiB 或 JSON ≤32 MiB，文件名最多 255 字符"] });
+      total += file.size;
+      items.push({ file, frame, result });
+    }
+    if (errors.length) return Promise.resolve(seal(errors));
+    if (total > limits.bytes)
+      return Promise.resolve(failure("BYTE_BUDGET", "Selection exceeds 256 MiB", "所选文件合计超过 256 MiB"));
+    return new Promise(resolve => {
+      let worker, url, settled = false;
+      const abort = () => finish(cancel());
+      function finish(groups) {
+        if (settled) return;
+        settled = true;
+        signal?.removeEventListener("abort", abort);
+        if (worker) {
+          worker.onmessage = worker.onerror = null;
+          worker.removeEventListener("messageerror", transferFailed);
+          worker.terminate();
+        }
+        if (url) URL.revokeObjectURL(url);
+        resolve(groups);
+      }
+      const transferFailed = () => finish(failure("WORKER",
+        "Import data transfer failed. Your workspace is unchanged. Retry the import.",
+        "导入数据传输失败，工作区未变。请重试导入。"));
+      const broken = () => finish(failure("WORKER", "Check local Worker and CSP support",
+        "请检查浏览器 Worker 和 CSP 设置"));
+      try {
+        const js = "(" + trialFileWorker + ")((" + parseCSV + "), (" +
+          recorderReader + ")(), " + limits.preview + ");";
+        url = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+        worker = new Worker(url);
+        worker.onmessage = e => Array.isArray(e.data) ? finish(seal(e.data)) : transferFailed();
+        worker.onerror = broken;
+        // Some browsers dispatch this event without an onmessageerror property.
+        worker.addEventListener("messageerror", transferFailed);
+        signal?.addEventListener("abort", abort, { once: true });
+        worker.postMessage(items);
+      } catch { broken(); }
+    });
+  }
+  async function read(file, options = {}) {
+    const [g] = await readMany([{ file, frame: options.frame, result: options.result }], options);
+    if (g.error) throw Object.assign([...g.error], { code: g.code });
+    return g.rows;
+  }
+
+  // Reserve the converter's Run + numeric trial namespace, even for re-imported CSV.
+  const run = b => /^R[0-9a-f]{32}$/i.test(b);
+  function identity(r) {
+    const trial = run(r.batch) && /^T[0-9]+$/i.test(r.trial)
+      ? "T" + r.trial.slice(1).replace(/^0+(?=\d)/, "") : r.trial;
+    return JSON.stringify([run(r.batch) ? r.batch.toUpperCase() : r.batch, trial]);
+  }
+  // Only validated, finite scalar fields enter this key. CSV has no frame proof.
+  function observation(r, result = r.result) {
+    return JSON.stringify([r.source?.sha256, r.source?.frame,
+      ...columns.map(k => k === "result" ? result : r[k])]);
+  }
+  function matchesResident(current, incoming) {
+    return observation(current) === observation(incoming,
+      incoming.result === "unknown" ? current.result : incoming.result);
+  }
+  function plan(groups, base = empty, mode = "append") {
+    const seen = new Map(), batches = new Map(), next = [], issues = [], codes = [];
+    const counts = [0, 0, 0, 0];
+    let total = 0;
+    function note(kind, code, at, en, zh) {
+      counts[kind]++;
+      const i = issues.length < limits.issues ? issues.length :
+        kind >= 2 ? codes.indexOf("DUPLICATE") : -1;
+      if (i >= 0) {
+        issues[i] = freeze([at, "[" + code + "] " + en, "[" + code + "] " + zh]);
+        codes[i] = code;
+      }
+    }
+    // TC-01: compare the selection strictly before applying any resident-label
+    // exception. Keep distinct variants so A,A,B and B,A,A count identically.
+    const selection = new Map();
+    function stage(r, file) {
+      if (!valid.has(r)) {
+        note(3, "ROW", file, "Use validated input rows", "请使用已校验的行");
+        return;
+      }
+      const key = identity(r), signature = observation(r);
+      if (!selection.has(key)) selection.set(key, new Map());
+      const variants = selection.get(key);
+      if (variants.has(signature))
+        note(1, "DUPLICATE", file + " · " + r.batch + "/" + r.trial,
+          "Repeated input counted once", "相同输入只计一次");
+      else variants.set(signature, { r, file });
+    }
+    function add(r, file, resident) {
+      if (!valid.has(r)) {
+        note(3, "ROW", file, "Use validated input rows", "请使用已校验的行");
+        return;
+      }
+      const key = identity(r), previous = seen.get(key);
+      const at = file + " · " + r.batch + "/" + r.trial;
+      if (run(r.batch)) {
+        const batch = r.batch.toUpperCase();
+        if (batches.has(batch) && batches.get(batch) !== r.batch) {
+          note(2, "RUN_CASE", at, "Run spelling differs", "相同运行编号大小写不一致");
+          return;
+        }
+        batches.set(batch, r.batch);
+      }
+      if (previous) {
+        if (!resident && previous.resident && matchesResident(previous.r, r))
+          note(1, "DUPLICATE", at, "Skipped, existing label kept", "跳过重复，保留原标签");
+        else note(2, "CONFLICT", at, "Check source, pick or label against " + previous.file,
+          "请核对来源、观察帧或标签，对照 " + previous.file);
+        return;
+      }
+      seen.set(key, { r, resident, file });
+      if (!resident) { next.push(r); counts[0]++; }
+    }
+    if (mode !== "append" && mode !== "replace")
+      note(3, "MODE", "Import", "Invalid mode", "模式无效");
+    if (mode === "append") for (const r of base) add(r, "Workspace", true);
+    let bytes = 0;
+    if (!groups.length || groups.length > limits.files)
+      note(3, "FILES", "Import", "Choose 1–2500 files", "请选择 1–2500 个文件");
+    else for (const [i, g] of groups.entries()) {
+      const at = "#" + ((g.index ?? i) + 1) + " " + g.name;
+      if (g.error) {
+        note(3, g.code || g.error.code || "READ", at, ...g.error.map(x => x.replace(/^\[\w+\] /, "")));
+        continue;
+      }
+      if (!g.rows?.length || (total += g.rows.length) > limits.preview) {
+        note(3, "ROW_BUDGET", at, "Expected 1–5000 preview rows", "预检行数须为 1–5000");
+        break;
+      }
+      const costs = new Set(g.rows.map(r => byteCosts.get(r)));
+      for (const cost of costs) bytes += cost?.bytes ?? 0;
+      if (bytes > limits.bytes) {
+        note(3, "BYTE_BUDGET", at, "Selection exceeds 256 MiB", "所选文件合计超过 256 MiB");
+        break;
+      }
+      for (const r of g.rows) stage(r, at);
+    }
+    for (const [key, variants] of selection) {
+      let first = variants.values().next().value;
+      if (variants.size > 1) {
+        // Choose a resident match for accounting only. Every other distinct
+        // variant still conflicts, so no row of this plan can be committed.
+        const current = seen.get(key)?.r;
+        if (current) {
+          for (const v of variants.values()) {
+            if (matchesResident(current, v.r)) { first = v; break; }
+          }
+        }
+        for (const v of variants.values()) {
+          if (v !== first)
+            note(2, "CONFLICT", v.file + " · " + v.r.batch + "/" + v.r.trial,
+              "Input conflicts with " + first.file, "新增记录与以下输入冲突 " + first.file);
+        }
+      }
+      add(first.r, first.file, false);
+    }
+    if (seen.size > limits.trials)
+      note(3, "CAPACITY", "Import", "Limit of 2500 trials", "工作区最多 2500 条");
+    const ready = counts[0] > 0 && !counts[2] && !counts[3];
+    const report = freeze({ counts: freeze(counts), issues: freeze(issues), codes: freeze(codes),
+      next: ready ? freeze(next) : empty, ready, mode });
+    if (ready) plans.set(report, base);
+    return report;
+  }
+  function apply(report, current = empty, { confirmReplace = false } = {}) {
+    if (!report.ready || plans.get(report) !== current)
+      throw problem("STALE", "Invalid or stale plan", "预检无效或已过期");
+    if (report.mode === "replace" && current.length && confirmReplace !== true)
+      throw problem("CONFIRM", "Confirm replacement including labels", "请确认替换工作区与标签");
+    plans.delete(report);
+    return report.mode === "replace" ? report.next : freeze(current.concat(report.next));
+  }
+  function update(data, index, item) {
+    const changed = data.slice();
+    changed[index] = item;
+    return freeze(changed);
+  }
+  function label(data, index, result) {
+    const r = data[index];
+    if (!Number.isInteger(index) || !valid.has(r) || !["unknown", "clear", "clip"].includes(result) ||
+        (result === "clear" && r.source && r.source.end_reason !== "complete"))
+      throw problem("LABEL", "Invalid label or interrupted clear", "标签无效，中断窗口不得标为未见穿模");
+    const edited = row({ ...r, result });
+    byteCosts.set(edited, byteCosts.get(r));
+    return update(data, index, edited);
+  }
+  function reselect(data, index, picked, { confirmReset = false } = {}) {
+    const old = data[index];
+    if (!Number.isInteger(index) || !valid.has(old) || !valid.has(picked) || !old.source ||
+        old.source.sha256 !== picked.source?.sha256 || identity(old) !== identity(picked) ||
+        picked.result !== "unknown" || picked.source.frame === old.source.frame)
+      throw problem("PICK", "Pick another frame from the same file, without a label",
+        "请从同一文件选取另一帧，不传标签");
+    if (old.result !== "unknown" && confirmReset !== true)
+      throw problem("CONFIRM", "Confirm resetting the old label", "请确认重置旧帧标签");
+    return update(data, index, picked);
+  }
+  function toCSV(data) {
+    const quote = x => '"' + String(x ?? "").replaceAll('"', '""') + '"';
+    return [columns.join(","), ...data.map(r => columns.map(k => quote(r[k])).join(","))].join("\r\n");
+  }
+  return freeze({ limits, read, readMany, plan, apply, identity, label, reselect, toCSV });
+}
+
+const core=createTrialCore(parseTrials);
+const syntheticHashes=["dd19ed10a1d2ad038ba89573a25396e1dd9e5170a51e4d94b92eb1bd9ea919fd","caa4840a61f63cf0e73fd01b54b0f50f09f644156fffc0beeccf5773931c7641"];
+const $ = (id) => document.getElementById(id),
+  root = document.querySelector("main");
+let zh = navigator.language.startsWith("zh");
+const t = (en, cn) => (zh ? cn : en),
+  esc = (x) =>
+    String(x)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+const P = "selected_time_s",
+  R = "release_elapsed_s",
+  sample = $("sample").textContent,
+  rows = parseTrials(sample);
+const icons = {
+  play: "M6 4L20 12 6 20Z",
+  folder: "M3 19V5H10L13 8H21V19Z",
+  compare: "M3 7H21M8 3V11M3 17H21M16 13V21",
+  shield: "M12 2L20 5V11Q20 17 12 22Q4 17 4 11V5ZM8 11L11 14L16 9",
+  globe:
+    "M2 12H22M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 2Q4 12 12 22Q20 12 12 2",
+  graph: "M2 12H6L9 4L14 20L17 12H22",
 };
-let zh = /^zh/i.test(navigator.language);
-const T = (en, cn) => zh ? cn : en;
-const states = ['clip','clear','unknown'];
-const label = s => ({clip:T('Clipping','出现穿模'),clear:T('No clip seen','未见穿模'),unknown:T('Unknown','无法判断')})[s];
-const sec = x => x === null ? '—' : (x > 0 && x < .001 ? String(x) : x.toFixed(3));
-const pitch = x => x === null ? '—' : x+'°';
-const demo = $('sample').textContent;
-const demoRows = parseTrials(demo);
-let dataset = demoRows, fileName = '', subset = [], chosen = null, page = 0;
-const pageSize = 6;
-const playback = 'selected_time_s', elapsed = 'release_elapsed_s';
-let importError = null, matchesDemo = false;
-let pins = [], guideIndex = 0;
-let cursor;
-function showError(error) {
-  importError = error;
-  $('error').hidden = !error;
-  $('error').textContent = error ?
-    T('Import failed. Previous data kept. ', '导入失败，保留上一次数据。') +
-    T(error.message, error.zhMessage) : '';
+const icon = (k) =>
+  k
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+      icons[k] +
+      '"/></svg>'
+    : "";
+const btn = (id, label, cls = "", pic = "", attrs = "") =>
+  '<button id="' +
+  id +
+  '" class="' +
+  cls +
+  '" ' +
+  attrs +
+  ">" +
+  icon(pic) +
+  label +
+  "</button>";
+const toggle = (id, label, on) =>
+  btn(id, label, "", "", 'aria-pressed="' + on + '"');
+const select = (id, arr, index, name) =>
+  '<select id="' +
+  id +
+  '" aria-label="' +
+  name +
+  '">' +
+  arr
+    .map(
+      (x, i) =>
+        "<option " +
+        (i === index ? "selected" : "") +
+        ' value="' +
+        i +
+        '">' +
+        esc(x) +
+        "</option>",
+    )
+    .join("") +
+  "</select>";
+const states = ["clip", "clear", "unknown"],
+  results = () =>
+    zh ? ["穿模", "未见穿模", "未知"] : ["Clipping", "No clip seen", "Unknown"];
+const shortBatch = (r) => s.aliases.get(r.batch) || r.batch,
+  names = (r) => esc(shortBatch(r) + " / " + r.trial),
+  num = (n) =>
+    n == null ? "—" : Number(n.toFixed(3)) === n ? n.toFixed(3) : String(n),
+  seconds = (n) => (n == null ? "—" : num(n) + " s");
+function aliases(data) {
+  const batches = new Set(data.map((r) => r.batch)),
+    map = new Map();
+  let i = 0;
+  for (const b of batches)
+    if (/^R[0-9a-f]{32}$/i.test(b)) {
+      let key;
+      do {
+        key = "R" + ++i;
+      } while (batches.has(key));
+      map.set(b, key);
+    }
+  return map;
 }
-function options(el, items, value) {
-  el.replaceChildren(...items.map(([v,t]) => new Option(t,v)));
-  if(items.some(pair => pair[0]===value)) el.value=value;
+function session(data, type) {
+  return {
+    data,
+    type,
+    page: 0,
+    aliases: aliases(data),
+    pins: [data[0], data[1]],
+    focus: data[0],
+    seq: data[0].sequence,
+    batch: null,
+    filter: 0,
+    axis: P,
+    dirty: false,
+    distribution: false,
+    auto: false,
+    exported: false,
+  };
 }
-function localize(reset = false) {
-  document.documentElement.lang = zh ? 'zh-Hans' : 'en';
-  $('lang').textContent = T('中文','English');
-  document.querySelectorAll('[data-t]').forEach(el => {
-    el.textContent = T(...el.dataset.t.split('|'));
-  });
-  showError(importError);
-  const preferred = !dataset.some(r => r[playback] !== null) && dataset.some(r => r[elapsed] !== null)
-    ? elapsed : playback;
-  options($('clock'), [[playback,T('Playback','动画播放')], [elapsed,T('After release','松键后')]],
-    reset ? preferred : $('clock').value);
-  const seqs = [...new Set(dataset.map(d => d.sequence))];
-  options($('sequence'), seqs.map(s=>[s,s || T('(Missing sequence)','（未记录动画）')]),
-    reset?seqs[0]:$('sequence').value);
-  updateBatches(reset?'':$('batch').value);
-  options($('result'), [['',T('Table · All results','表格 · 全部结果')],...states.map(s=>[s,label(s)])],reset?'':$('result').value);
-  $('source').classList.toggle('own',!!fileName);
-  $('sourceText').textContent=fileName ? T('Local CSV · ','本地 CSV · ')+fileName :
-    T('Synthetic demo · 24 trial records across two sequences. No game data included.',
-    '合成示例 · 共 24 次急停，分属两段动画。未使用真实游戏数据。');
-  if (fileName && matchesDemo) $('sourceText').textContent += T(' · Synthetic demo',' · 合成示例');
-  $('reset').textContent=fileName?T('Back to demo','返回示例'):T('CSV format and guide','查看 CSV 格式与记录方法');
-  refresh(reset);
-  renderComparison();
-  if (!$('guided').hidden) renderGuide();
+function example() {
+  let x = session(
+    rows.map((r) => ({ ...r })),
+    "sample",
+  );
+  x.batch = "A";
+  x.focus = x.pins[0] = x.data[3];
+  x.pins[1] = x.data[7];
+  return x;
 }
-function updateBatches(value) {
-  const keys = new Set(dataset.filter(d=> d.sequence===$('sequence').value).map(d=>d.batch));
-  options($('batch'),[['',T('All batches','全部批次')],...[...keys].map(k=>[k,k])],value);
+let s = example(),
+  saved = null,
+  step = 0,
+  after = false,
+  panel = false,
+  groups = [],
+  mode = "replace",
+  ok = false,
+  busy = false,
+  epoch = 0,
+  undo = null;
+const uniq = (k) => [...new Set(s.data.map((d) => d[k]))];
+const subset = () =>
+  s.data.filter(
+    (r) => r.sequence === s.seq && (s.batch === null || s.batch === r.batch),
+  );
+function view() {
+  const all = subset(),
+    list = all.filter((r) => !s.filter || r.result === states[s.filter - 1]);
+  const focus = list.includes(s.focus) ? s.focus : list[0];
+  return { list, focus, counts: summarizeTrials(all) };
 }
-function refresh(reset=true) {
-  subset=dataset.filter(d=> d.sequence===$('sequence').value &&
-    (!$('batch').value || d.batch===$('batch').value));
-  $('scope').textContent=T(subset.length+' of '+dataset.length+' trials in view',
-    '当前 '+subset.length+' 次 / 全部 '+dataset.length+' 次');
-  if(reset) {
-    chosen=subset.find(d=>d.result==='clip') || subset[0];
-    $('result').value='';
-    page=Math.floor(subset.indexOf(chosen)/pageSize);
+function matchInfo() {
+  const [a, b] = s.pins;
+  if (
+    !a ||
+    !b ||
+    (a.batch === b.batch && a.sequence && a.sequence === b.sequence)
+  )
+    return "";
+  const same = !!a.sequence && a.sequence === b.sequence,
+    id = a.trial === b.trial;
+  const rule = s.auto
+    ? same
+      ? id
+        ? t(
+            "First matching record in import order",
+            "按文件顺序取其他批次首个同动画同编号测试",
+          )
+        : t(
+            "Fallback: first record with matching sequence",
+            "回退到首个同动画测试，编号不同",
+          )
+      : t("Fallback: first trial from another batch", "回退到其他批次首条记录")
+    : a.batch === b.batch
+      ? t("Same batch", "同一批次")
+      : t("Cross-batch pair", "跨批次对比");
+  return (
+    '<div class="match" role="status">' +
+    rule +
+    " · " +
+    (same
+      ? t("Same sequence", "动画相同")
+      : t("Different or missing sequence", "动画不同或缺失")) +
+    " · " +
+    (id ? t("Same ID", "编号相同") : t("Different IDs", "编号不同")) +
+    (zh ? "。" : ". ") +
+    t(
+      "Check conditions. Δ does not measure fix quality.",
+      "请核对实验条件，差值不能证明修复效果。",
+    ) +
+    "</div>"
+  );
+}
+let helpOpen = false;
+function reading(shown, focus) {
+  const c = summarizeTrials(shown),
+    [a, b] = s.pins;
+  const total = t(
+    "Filtered: " + c.total + " tests",
+    "当前筛选共 " + c.total + " 次测试",
+  );
+  const counts = states.map((k, i) => results()[i] + " " + c[k]).join(" · ");
+  const isExample =
+    s.type === "sample" &&
+    !s.distribution &&
+    !step &&
+    a &&
+    b &&
+    [a, b].every((r) => r === s.data[3] || r === s.data[7]);
+  const explain = (k) => {
+    const title =
+      k === P ? t("Playback", "播放位置") : t("After release", "松键后时间");
+    if (a[k] == null || b[k] == null)
+      return title + t(" unavailable", "缺数据，无法比较");
+    if (a[k] === b[k]) return title + t(" both at ", "都是 ") + seconds(a[k]);
+    return title + t(" differs by ", "相差 ") + seconds(delta(a[k], b[k]));
+  };
+  const pair =
+    a && b
+      ? names(a) +
+        " ↔ " +
+        names(b) +
+        "　" +
+        explain(R) +
+        t(" · ", "，") +
+        explain(P) +
+        (!a.sequence || a.sequence !== b.sequence
+          ? t(" · Different or missing animation.", " · 动画不同或缺失。")
+          : "")
+      : t(
+          "Select two tests to see the time difference.",
+          "选两次测试后可看时间差。",
+        );
+  const axis =
+    s.axis === P
+      ? t(
+          "Like a video progress bar: how far has the animation played?",
+          "像视频进度条，表示动画播到了第几秒。",
+        )
+      : t(
+          "Like a stopwatch: how much time has passed since the key was released?",
+          "像秒表，从松开按键开始计时，看过去了多久。",
+        );
+  const missing = shown.filter((r) => r[s.axis] == null).length;
+  return (
+    '<div class="reading"><div class="totals" aria-live="polite"><b>' +
+    total +
+    "</b>　" +
+    counts +
+    (missing ? t(" · Missing time: ", " · 缺时间 ") + missing : "") +
+    "</div>" +
+    '<div id="pairSummary" class="' +
+    (isExample ? "case" : "") +
+    '">' +
+    pair +
+    "</div>" +
+    '<div class="axisHint"><b>' +
+    (s.axis === P
+      ? t("Playback position", "动画播放位置")
+      : t("Time after release", "松键后时间")) +
+    "</b> · " +
+    axis +
+    "</div>" +
+    '<details id="readHelp" ' +
+    (helpOpen ? "open" : "") +
+    "><summary>" +
+    t("How to read this chart", "怎么看这张图？") +
+    "</summary><div>" +
+    "<p>" +
+    (s.distribution
+      ? t(
+          "Each row groups tests by manual result. The number on the right counts tests, including those missing a time.",
+          "每一行是一种人工判断，右侧数字是测试数，包括缺少时间的测试。",
+        )
+      : t(
+          "Mint ● and purple ◆ identify tests 1 and 2. They do not mean safe or unsafe. The bottom row shows all filtered tests. Pick a dot, then use Set as 1 or 2 to change the pair.",
+          "薄荷绿 ● 和浅紫 ◆ 分别代表对比 1、2，不表示安全或危险。底行圆点来自当前筛选的全部测试。点圆点只会选中，点「设为对比 1 / 2」才会更换对比对象。",
+        )) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Each dot marks a test. Further right means later. A number groups nearby tests. Click repeatedly to cycle. The white ring marks the group and the vertical line shows the exact selected time.",
+      "一个圆点代表一次测试，越靠右表示时间越晚。数字表示附近有几次测试，重复点击可轮换。白圈标出选中的组，竖线标出当前测试的准确时间。",
+    ) +
+    "</p>" +
+    '<p><b class="clip">' +
+    t("Orange: clipping", "橙色：穿模") +
+    '</b> · <b class="clear">' +
+    t("Blue: no clip seen", "蓝色：未见穿模") +
+    "</b> · " +
+    t(
+      "Gray: unknown. Dashed ! includes clipping. Dashed ? mixes unknown and no clip seen.",
+      "灰色：未知。虚线 ! 表示组里有穿模，虚线 ? 表示未见穿模和未知混在一起。",
+    ) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Clipping means a body part appears through another surface or blocks the camera from inside. These labels come from people. Δ is the absolute gap in seconds (s), not a cause or a score. A dash means missing data.",
+      "穿模指身体穿过物体，或镜头看到身体内部。标签来自人工判断。Δ 表示两个时间相差几秒（s），不能说明原因或修复效果。— 表示数据缺失。",
+    ) +
+    "</p>" +
+    "<p>" +
+    t(
+      "Playback starts with the animation. The stopwatch starts at key release. The animation may already be playing then. ",
+      "动画开始播放和松开按键是两个计时起点。松键时，动画可能已经播了一段。",
+    ) +
+    (focus
+      ? t("Selected: ", "当前选中：") +
+        names(focus) +
+        " · " +
+        play() +
+        " " +
+        seconds(focus[P]) +
+        " · " +
+        release() +
+        " " +
+        seconds(focus[R])
+      : t("No matching tests.", "没有匹配的测试。")) +
+    "</p></div></details></div>"
+  );
+}
+function focusActions(focus) {
+  if (!focus) return "";
+  return (
+    '<div class="row assign">' +
+    [0, 1]
+      .map((i) =>
+        btn(
+          "assign" + i,
+          (i ? "◆ " : "● ") + t("Set as ", "设为对比 ") + (i + 1),
+          i ? "b" : "a",
+          "",
+          s.pins[i] === focus ? "disabled" : "",
+        ),
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function focusRow(r) {
+  s.focus = r;
+  s.seq = r.sequence;
+  if (s.batch !== null) s.batch = r.batch;
+  s.filter = 0;
+}
+function source() {
+  return s.type === "sample" || s.synthetic
+    ? s.type === "sample"
+      ? t("Synthetic demo", "合成示例")
+      : s.data[0].source
+        ? t("Recorder JSON · synthetic", "Recorder JSON · 合成")
+        : t("Synthetic CSV", "合成 CSV")
+    : s.data.some((r) => r.source)
+      ? s.data.some((r) => !r.source)
+        ? t("Local JSON + CSV", "本地 JSON + CSV")
+        : t("Recorder JSON · release frame", "Recorder JSON · 松键帧")
+      : t("Local CSV", "本地 CSV");
+}
+const play = () => t("Playback", "动画播放"),
+  release = () => t("After release", "松键后"),
+  batch = () => t("Batch", "批次");
+function guide() {
+  if (!step && !after) return "";
+  const copy = [
+    t(
+      "Next: switch the axis, compare batches or return to your workspace.",
+      "下一步可切换时间轴、跨批次对比或返回工作区。",
+    ),
+    t(
+      "T04 and T08 are both 0.350 s after release at −80°. What was playing?",
+      "T04 与 T08 均在松键后 0.350 秒，俯仰角 −80°。此时动画播到哪里？",
+    ),
+    t(
+      "The clocks start at different events. Playback is 0.910 s vs 1.550 s, a gap of 0.640 s.",
+      "两个时钟起点不同。同一动画播到 0.910 和 1.550 秒，相差 0.640 秒。",
+    ),
+    t(
+      "T04 was marked clip, T08 no clip seen. These manual observations do not prove a cause.",
+      "T04 人工标记为穿模，T08 未见穿模。时间差不能证明原因。",
+    ),
+  ];
+  return (
+    '<div class="notice bar" role="status"><div><b>' +
+    (step
+      ? step + " / 3 · " + t("Synthetic walkthrough", "合成引导")
+      : t("Comparison ready", "对比已保留")) +
+    "</b><p>" +
+    copy[step] +
+    '</p></div><div class="row">' +
+    (step
+      ? (step > 1 ? btn("back", t("Back", "上一步")) : "") +
+        btn(
+          "next",
+          step === 3 ? t("Finish", "完成") : t("Next", "下一步"),
+          "primary",
+        ) +
+        btn("skip", t("Skip", "跳过"), "flat") +
+        btn("exit", t("Exit", "退出"), "flat")
+      : btn("dismiss", "×", "", "", 'aria-label="Dismiss / 关闭"')) +
+    "</div></div>"
+  );
+}
+function importer() {
+  let html =
+    '<section class="pad"><div class="bar"><h2>' +
+    t("Open recording · local preview", "打开记录 · 本地预检") +
+    "</h2>" +
+    btn("cancel", t("Cancel", "取消")) +
+    '</div><div class="drop"><b>' +
+    t(
+      "Drop Recorder JSON or seven-column CSV files here",
+      "拖入 Recorder JSON 或七列 CSV，支持多选",
+    ) +
+    "</b><details><summary>" +
+    t("File types and limits", "格式与大小限制") +
+    "</summary><p>" +
+    t(
+      "UTF-8 · JSON ≤32 MiB · CSV ≤" + core.limits.csv / 1048576 + " MiB · 256 MiB per selection · 2,500 trials",
+      "UTF-8 · JSON ≤32 MiB · CSV ≤" + core.limits.csv / 1048576 + " MiB · 单次 ≤256 MiB · 最多 2500 条",
+    ) +
+    '</p></details><input type="file" multiple id="files" aria-label="Recorder JSON / CSV" accept=".csv,.json"></div><div class="row">' +
+    btn("template", t("Blank template", "空白模板")) +
+    btn("sampleCSV", t("Sample CSV", "示例 CSV")) +
+    "</div><details><summary>" +
+    t("Recording & CSV columns", "采集方式与 CSV 列名") +
+    "</summary><p>" +
+    t(
+      "Capture requires UE Recorder and C++. gsr/1 release windows only. Keep original names (T0001.json). Review starts at release. Sequence names become aliases. CSV columns below.",
+      "采集需要 UE Recorder 和 C++。仅支持 gsr/1 松键窗口。保留原文件名（如 T0001.json）。默认复核松键帧，动画名以别名显示。CSV 列名如下。",
+    ) +
+    "</p><code>" +
+    sample.split("\n")[0] +
+    "</code></details>";
+  if (uniq("batch").length < 2)
+    html +=
+      '<p class="a">' +
+      t(
+        "Compare batches: choose another Run or batch.",
+        "对比批次需不同 Run 或批次。",
+      ) +
+      "</p>";
+  if (busy) html += '<p role="status">' + t("Reading…", "读取中…") + "</p>";
+  if (groups.length) {
+    const { counts, issues } = plan();
+    html +=
+      "<p>" +
+      groups
+        .slice(0, 6)
+        .map((g) => esc(g.name))
+        .join(" · ") +
+      (groups.length > 6 ? " … × " + groups.length : "") +
+      '</p><div class="row">' +
+      btn("replace", t("Replace", "替换"), mode === "replace" ? "on a" : "") +
+      btn(
+        "append",
+        t("Append", "追加"),
+        mode === "append" ? "on a" : "",
+        "",
+        canAppend() ? "" : "disabled",
+      ) +
+      "<small>" +
+      t(
+        "Append to local data. Duplicates skipped. Conflicts block import. Editing ends undo.",
+        "可追加到本地记录。重复跳过，冲突阻止导入。改标签后无法撤销导入。",
+      ) +
+      '</small></div><p class="chips" role="status">' +
+      counts
+        .map(
+          (n, i) =>
+            "<span>" +
+            t(
+              ["New", "Duplicates", "Conflicts", "Errors"][i],
+              ["新增", "重复", "冲突", "错误"][i],
+            ) +
+            " " +
+            n +
+            "</span>",
+        )
+        .join("") +
+      "</p>";
+    if (mode === "append" && counts[2])
+      html +=
+        "<p>" +
+        t(
+          "Conflicts block this selection. Check labels within the selection and against the workspace.",
+          "本次导入被阻止。请核对新文件之间以及与工作区的标签和来源。",
+        ) +
+        "</p>";
+    for (const [file, en, cn] of issues)
+      html += '<p class="error">' + esc(file) + " · " + esc(t(en, cn)) + "</p>";
+    if (s.dirty)
+      html +=
+        '<p class="error">' +
+        t(
+          "Manual edits present. Export your CSV before replacing.",
+          "已有人工修改，替换前建议导出。",
+        ) +
+        "</p>";
+    if (needsOK())
+      html +=
+        '<p><label><input type="checkbox" id="confirm" ' +
+        (ok ? "checked" : "") +
+        ">" +
+        t(
+          "Replace the current workspace and its labels",
+          "确认替换当前工作区和标签",
+        ) +
+        "</label></p>";
+    html += btn(
+      "apply",
+      t("Apply import", "确认导入"),
+      "primary",
+      "",
+      allowed() ? "" : "disabled",
+    );
   }
-  draw(); detail(); table();
+  return html + "</section>";
 }
-function selectRecord(d,fromPlot=false) {
-  chosen=d;
-  if(fromPlot) {
-    $('result').value='';
-    page=Math.floor(subset.indexOf(d)/pageSize);
+function canAppend() {
+  return s.type === "local";
+}
+function needsOK() {
+  return mode === "replace" && (s.dirty || s.edited || s.type !== "sample");
+}
+function plan() {
+  return core.plan(groups, s.data, mode);
+}
+function allowed() {
+  const { counts: c } = plan();
+  return !busy && c[0] > 0 && !c[2] && !c[3] && (!needsOK() || ok);
+}
+let controller,
+  notice = "";
+function closePanel() {
+  controller?.abort();
+  notice = "";
+  panel = false;
+  groups = [];
+  busy = ok = false;
+  epoch++;
+}
+async function load(files) {
+  if (!files.length) return;
+  if (saved) restore();
+  controller?.abort();
+  controller = new AbortController();
+  notice = "";
+  const token /* import sequence */ = ++epoch;
+  panel = busy = true;
+  groups = [];
+  ok = false;
+  mode = canAppend() ? "append" : "replace";
+  render();
+  const items = await core.readMany(files, { signal: controller.signal });
+  if (token !== epoch) return;
+  groups = items;
+  busy = false;
+  render();
+}
+function timeline({ list: shown, focus } = view()) {
+  const k = s.axis,
+    dist = s.distribution,
+    [a, b] = s.pins;
+  const values = [a, b, s.focus, ...s.data.filter((r) => r.sequence === s.seq)]
+    .map((r) => r?.[k])
+    .filter((n) => n != null);
+  const raw = Math.max(0.01, ...values) / 4,
+    scale = 10 ** Math.floor(Math.log10(raw)),
+    end =
+      4 *
+      scale *
+      [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10].find(
+        (x) => x * scale >= raw,
+      );
+  const pct = (r) => (r[k] / end) * 100;
+  const both = a?.[k] != null && b?.[k] != null;
+  const band = both
+    ? '<div class="range" style="left:' +
+      Math.min(pct(a), pct(b)) +
+      "%;width:" +
+      Math.abs(pct(a) - pct(b)) +
+      '%"></div>'
+    : "";
+  const line = (r, i) =>
+    '<div class="lane ' +
+    (i ? "b" : "a") +
+    '"><span class="id">' +
+    (i ? "◆2 " : "●1 ") +
+    (r
+      ? names(r) +
+        '<small class="tag ' +
+        r.result +
+        '">' +
+        results()[states.indexOf(r.result)] +
+        "</small>"
+      : "—") +
+    '</span><div class="track">' +
+    band +
+    '<div class="rail">' +
+    (r?.[k] != null
+      ? '<div class="fill" style="width:' + pct(r) + '%"></div>'
+      : "") +
+    "</div>" +
+    (r?.[k] != null
+      ? '<div class="needle" style="left:' + pct(r) + '%"></div>'
+      : "") +
+    '</div><span class="time">' +
+    seconds(r?.[k]) +
+    "</span></div>";
+  function scatter(items, key) {
+    const marks = [];
+    for (const r of items
+      .filter((x) => x[k] != null)
+      .sort((a, b) => a[k] - b[k])) {
+      const prev = marks.at(-1);
+      if (prev && ((pct(r) - pct(prev[0])) * trackWidth) / 100 < 31)
+        prev.push(r);
+      else marks.push([r]);
+    }
+    const dots = marks
+      .map((g, i) => {
+        const r = g.includes(focus) ? focus : g[0],
+          n = g[(g.indexOf(focus) + 1) % g.length];
+        const mixed = g.some((x) => x.result !== r.result);
+        const hint = esc(
+          (mixed
+            ? states
+                .map(
+                  (k, j) =>
+                    results()[j] +
+                    " × " +
+                    g.filter((x) => x.result === k).length,
+                )
+                .join(" · ") + " | "
+            : "") +
+            g
+              .slice(0, 12)
+              .map(
+                (x) =>
+                  x.batch +
+                  "/" +
+                  x.trial +
+                  " " +
+                  results()[states.indexOf(x.result)] +
+                  " " +
+                  seconds(x[k]),
+              )
+              .join(" · "),
+        );
+        return btn(
+          "dot" + key + "-" + i,
+          mixed
+            ? g.some((x) => x.result === "clip")
+              ? "!"
+              : "?"
+            : g.length > 1
+              ? g.length
+              : "",
+          "dot " +
+            (mixed ? "mixed" : r.result) +
+            (r === focus ? " active" : ""),
+          "",
+          'aria-label="' +
+            hint +
+            '" title="' +
+            hint +
+            '" data-row="' +
+            s.data.indexOf(n) +
+            '" style="left:' +
+            pct(g[0]) +
+            '%"',
+        );
+      })
+      .join("");
+    const cursor =
+      items.includes(focus) && focus?.[k] != null
+        ? '<div class="needle" style="pointer-events:none;left:' +
+          pct(focus) +
+          '%"></div>'
+        : "";
+
+    return (
+      "<div " +
+      (key === 0 ? 'id="track"' : "") +
+      ' class="track"><div class="rail"></div>' +
+      cursor +
+      dots +
+      "</div>"
+    );
   }
-  for(const b of document.querySelectorAll('.point')) {
-    b.classList.toggle('current', b.trials.includes(chosen));
-    b.setAttribute('aria-pressed',String(b.trials.includes(chosen)));
-  }
-  updateCursor(); detail();
-  if (fromPlot) table();
-  else {
-    // Keep the activated button in the DOM for keyboard navigation.
-    for (const row of $('rows').children) {
-      row.classList.toggle('active',row.record===chosen);
-      row.children[1].children[0].setAttribute('aria-pressed', String(row.record===chosen));
+  const lanes = dist
+    ? states
+        .map((state, i) => {
+          const items = shown.filter((r) => r.result === state),
+            missing = items.filter((r) => r[k] == null).length;
+          return (
+            '<div class="lane bucket ' +
+            state +
+            '"><span>' +
+            results()[i] +
+            "</span>" +
+            scatter(items, i) +
+            '<span class="time">' +
+            items.length +
+            (missing
+              ? '<small class="tag">' +
+                t("No time ", "缺时间 ") +
+                missing +
+                "</small>"
+              : "") +
+            "</span></div>"
+          );
+        })
+        .join("")
+    : line(a, 0) +
+      line(b, 1) +
+      '<div class="lane"><small>' +
+      t("Tests", "全部") +
+      " · " +
+      shown.length +
+      "</small>" +
+      scatter(shown, 0) +
+      '<span class="chooseDot">' +
+      t("Select a dot", "点圆点选择") +
+      "</span></div>";
+  const detail = focus
+    ? "<strong>" +
+      t("Selected ", "当前选中 ") +
+      names(focus) +
+      (dist ? "" : " · " + seconds(focus[k])) +
+      "</strong>" +
+      " · " +
+      esc(s.seq || "—") +
+      " · " +
+      (focus.pitch_deg == null ? "—" : focus.pitch_deg + "°") +
+      " · " +
+      results()[states.indexOf(focus.result)]
+    : t("No matching trials", "无符合记录");
+  return (
+    '<section><div class="bar rule"><div class="row">' +
+    icon("graph") +
+    "<h2>" +
+    t("Test timeline", "测试时间轴") +
+    '</h2><span class="badge green">' +
+    source() +
+    '</span></div><div class="row modes"><div role="group" aria-labelledby="viewTitle"><small id="viewTitle">' +
+    t("View", "查看方式") +
+    '</small><div class="seg">' +
+    toggle("compare", t("Compare", "对比"), !dist) +
+    toggle("distribution", t("Distribution", "分布"), dist) +
+    '</div></div><div role="group" aria-labelledby="clockTitle"><small id="clockTitle">' +
+    t("Time axis", "时间依据") +
+    '</small><div class="seg">' +
+    toggle("playback", play(), k === P) +
+    toggle("release", release(), k === R) +
+    "</div></div></div></div>" +
+    reading(shown, focus) +
+    '<div class="chart"><div class="lane"><small>' +
+    (dist ? t("Manual", "人工标签") : t("Label", "人工标签")) +
+    '</small><div class="ruler">' +
+    [0, 1, 2, 3, 4]
+      .map(
+        (i) =>
+          '<span class="tick" style="left:' +
+          i * 25 +
+          '%">' +
+          Number(((end * i) / 4).toPrecision(6)) +
+          "</span>",
+      )
+      .join("") +
+    '</div><small style="text-align:right">' +
+    (dist ? t("Count", "数量") : "s") +
+    "</small></div>" +
+    lanes +
+    '<div class="bar"><span class="mut">' +
+    detail +
+    "</span>" +
+    focusActions(focus) +
+    (dist ? "" : "<small>" + t("Gap", "相差") + "</small>") +
+    '<strong class="diff">' +
+    (dist
+      ? t("Focus ", "选中 ") + seconds(focus?.[k])
+      : "Δ " + (both ? seconds(delta(a[k], b[k])) : "—")) +
+    "</strong></div></div></section>"
+  );
+}
+
+const delta = (x, y) => Number(Math.abs(x - y).toPrecision(12));
+function pinChoices() {
+  return ["—", ...s.data.map((r) => shortBatch(r) + " / " + r.trial)];
+}
+function expandPin(e) {
+  const el = e.target;
+  if (!el.matches("select[data-lazy]")) return;
+  const initial = el.value;
+  el.innerHTML = pinChoices()
+    .map((x, i) => '<option value="' + i + '">' + esc(x) + "</option>")
+    .join("");
+  el.value = initial;
+  delete el.dataset.lazy;
+}
+root.addEventListener("focusin", expandPin);
+root.addEventListener("pointerdown", expandPin);
+function comparison() {
+  const [a, b] = s.pins;
+  const metric = (name, k, fmt = seconds) =>
+    '<div class="pair"><small>' +
+    name +
+    '</small><span class="num">' +
+    fmt(a?.[k]) +
+    '</span><span class="num">' +
+    fmt(b?.[k]) +
+    '</span><span class="num">' +
+    (a?.[k] != null && b?.[k] != null ? fmt(delta(a[k], b[k])) : "—") +
+    "</span></div>";
+  const choices = s.data.length > 150 ? null : pinChoices();
+  return (
+    '<section id="comparison"><div class="bar"><h2>' +
+    t("Compare tests", "测试对比") +
+    "</h2>" +
+    btn("swap", t("⇄ Swap", "⇄ 互换"), "flat") +
+    "</div>" +
+    matchInfo() +
+    (s.pins.some((r) => r?.source || (r && shortBatch(r) !== r.batch))
+      ? "<details><summary>" +
+        t("Run IDs & source frames", "运行编号与帧来源") +
+        "</summary>" +
+        s.pins
+          .map((r) =>
+            r
+              ? "<p>" +
+                esc(shortBatch(r) + " = " + r.batch + " / " + r.trial) +
+                (r.source
+                  ? " · " +
+                    esc(
+                      r.source.kind +
+                        " #" +
+                        r.source.frame +
+                        " · " +
+                        r.source.end_reason +
+                        " · " +
+                        r.source.motion_status,
+                    )
+                  : " · CSV") +
+                "</p>"
+              : "",
+          )
+          .join("") +
+        "</details>"
+      : "") +
+    '<div class="pair"><small>' +
+    batch() +
+    " / ID</small>" +
+    s.pins
+      .map(
+        (r, i) =>
+          '<div class="' +
+          (i ? "b" : "a") +
+          '">' +
+          (i ? "◆ " : "● ") +
+          t("Test ", "对比 ") +
+          (i + 1) +
+          (choices
+            ? select(
+                "pin" + i,
+                choices,
+                s.data.indexOf(r) + 1,
+                t("Test ", "测试 ") + (i + 1),
+              )
+            : '<select id="pin' +
+              i +
+              '" aria-label="' +
+              t("Trial ", "测试 ") +
+              (i + 1) +
+              '" data-lazy><option value="' +
+              (s.data.indexOf(r) + 1) +
+              '">' +
+              (r ? names(r) : "—") +
+              "</option></select>") +
+          "</div>",
+      )
+      .join("") +
+    "<small>" +
+    t("Gap Δ", "相差 Δ") +
+    '</small></div><div class="pair"><small>' +
+    t("Sequence", "动画") +
+    "</small>" +
+    s.pins.map((r) => "<span>" + esc(r?.sequence || "—") + "</span>").join("") +
+    "</div>" +
+    metric(play(), P) +
+    metric(release(), R) +
+    metric(t("Camera pitch", "俯仰角"), "pitch_deg", (n) =>
+      n == null ? "—" : n + "°",
+    ) +
+    metric(t("Search hit", "搜索命中"), "hit") +
+    '<div class="pair"><small>' +
+    t("Manual label", "人工标签") +
+    "</small>" +
+    s.pins
+      .map((r) =>
+        r
+          ? '<b class="' +
+            r.result +
+            '">' +
+            results()[states.indexOf(r.result)] +
+            "</b>"
+          : "—",
+      )
+      .join("") +
+    "</div><details><summary>" +
+    t("Timing fields & CSV", "时间字段与 CSV 说明") +
+    "</summary><p>" +
+    t(
+      "Playback = first player position. Search hit = matched pose time, absent from CSV. A gap alone cannot establish cause.",
+      "播放时间是首播放器位置。搜索命中是匹配姿势的时间，CSV 不含该值。时间差不能证明原因。",
+    ) +
+    "</p>players[0].time_s → selected_time_s · search.time_s → " +
+    t("Search hit", "命中") +
+    " · release_elapsed_s → " +
+    release() +
+    "<p>" +
+    t(
+      "— means missing. Compare the same sequence and review interval. Unknown is not clear. CSV cannot restore frame history, search or full telemetry.",
+      "— 表示缺失。建议比较相同动画及复核区间。未知不等于未见穿模。CSV 无法恢复帧来源、搜索和完整遥测。",
+    ) +
+    "</p></details></section>"
+  );
+}
+const pageSize = 40;
+function log({ list, counts }) {
+  const pages = Math.max(1, Math.ceil(list.length / pageSize));
+  s.page = Math.min(s.page, pages - 1);
+  const seq = uniq("sequence"),
+    bs = uniq("batch");
+  const lab = (name, control) => "<label>" + name + control + "</label>";
+  return (
+    '<section class="log"><div class="bar"><h2>' +
+    t("Test log", "测试记录") +
+    " <small>" +
+    list.length +
+    " / " +
+    s.data.length +
+    "</small></h2>" +
+    btn("export", t("↓ Export CSV", "↓ 导出 CSV"), "flat") +
+    '</div><div class="exporthint">' +
+    t(
+      "CSV saves review results only. Keep the original JSON.",
+      "CSV 只保存复核结果，请保留原始 JSON。",
+    ) +
+    '</div><div class="filters">' +
+    lab(
+      t("Animation", "动画"),
+      select(
+        "sequence",
+        seq.map((x) => x || "—"),
+        seq.indexOf(s.seq),
+        "Sequence / 动画",
+      ),
+    ) +
+    lab(
+      batch(),
+      select(
+        "batch",
+        [
+          t("All", "全部"),
+          ...bs.map((batch) =>
+            shortBatch({ batch }) === batch
+              ? batch
+              : shortBatch({ batch }) + " · " + batch,
+          ),
+        ],
+        bs.indexOf(s.batch) + 1,
+        batch(),
+      ),
+    ) +
+    lab(
+      t("Review", "复核"),
+      select(
+        "result",
+        [
+          t("All", "全部") + " · " + counts.total,
+          ...results().map((x, i) => x + " " + counts[states[i]]),
+        ],
+        s.filter,
+        t("Review", "复核"),
+      ),
+    ) +
+    '</div><div class="logline mut"><span>ID</span><span>' +
+    play() +
+    "</span><span>" +
+    release() +
+    "</span><span>" +
+    t("Manual", "人工") +
+    '</span><span class="wide">' +
+    t("Assign", "对比位") +
+    '</span></div><div class="scroll">' +
+    list
+      .slice(s.page * pageSize, (s.page + 1) * pageSize)
+      .map((r) => {
+        const i = s.data.indexOf(r);
+        return (
+          '<div class="logline ' +
+          (s.focus === r ? "selected" : "") +
+          '">' +
+          btn("row" + i, names(r), "flat", "", 'data-row="' + i + '"') +
+          '<span class="num">' +
+          seconds(r[P]) +
+          '</span><span class="num">' +
+          seconds(r[R]) +
+          '</span><span class="' +
+          r.result +
+          '">' +
+          select(
+            "label" + i,
+            results(),
+            states.indexOf(r.result),
+            t("Manual label ", "人工标签 ") + names(r),
+          ) +
+          '</span><div class="slot">' +
+          s.pins
+            .map((p, j) =>
+              btn(
+                "set" + j + "_" + i,
+                j ? "◆ 2" : "● 1",
+                (j ? "b" : "a") + (p === r ? " on" : ""),
+                "",
+                'aria-label="' + names(r) + " → " + (j + 1) + '"',
+              ),
+            )
+            .join("") +
+          "</div></div>"
+        );
+      })
+      .join("") +
+    (list.length
+      ? ""
+      : '<p class="pad">' + t("No matches", "无符合记录") + "</p>") +
+    "</div>" +
+    (pages > 1
+      ? '<div class="bar">' +
+        btn(
+          "prev",
+          t("Previous", "上一页"),
+          "",
+          "",
+          "" + (s.page ? "" : "disabled"),
+        ) +
+        " " +
+        (s.page + 1) +
+        " / " +
+        pages +
+        btn(
+          "more",
+          t("Next", "下一页"),
+          "",
+          "",
+          s.page + 1 < pages ? "" : "disabled",
+        ) +
+        "</div>"
+      : "") +
+    "</section>"
+  );
+}
+let trackWidth = 800;
+function protect(e) {
+  e.preventDefault();
+  e.returnValue = true;
+}
+// Keep manual browsing independent of the selection until a new navigation intent.
+let renderedSession;
+function revealSelected(box) {
+  const row = box.querySelector(".selected");
+  if (!row) return;
+  const bounds = box.getBoundingClientRect();
+  const rect = row.getBoundingClientRect();
+  if (rect.top < bounds.top || rect.height > box.clientHeight)
+    box.scrollTop += rect.top - bounds.top;
+  else if (rect.bottom > bounds.bottom)
+    box.scrollTop += rect.bottom - bounds.bottom;
+}
+function render(target, locate = false) {
+  helpOpen = $("readHelp")?.open ?? helpOpen;
+  const current = view(),
+    pending = (saved || s).dirty;
+  if (pending) window.addEventListener("beforeunload", protect);
+  else window.removeEventListener("beforeunload", protect);
+  const old = document.activeElement.id;
+  if (renderedSession)
+    renderedSession.logScroll = document.querySelector(".scroll").scrollTop;
+  renderedSession = s;
+  if (locate)
+    s.page = current.focus ? Math.floor(current.list.indexOf(current.focus) / pageSize) : 0;
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  root.innerHTML =
+    '<header><div class="row">' +
+    logo +
+    "<strong>" +
+    brand.name +
+    '</strong><span class="badge">v0.5.0-beta.1' +
+    '</span><span class="wide mut">' +
+    brand.line +
+    '</span></div><div class="row"><span class="row wide green">' +
+    icon("shield") +
+    t("Local only", "仅本地处理") +
+    "</span>" +
+    btn("lang", t("简体中文", "English"), "flat", "globe") +
+    '</div></header><div class="bar intro"><div><h1>' +
+    t("Compare animation trials.", "对比多次动画记录") +
+    '</h1><p class="mut">' +
+    t(
+      "Pick two tests. How long since key release? How far into the animation?",
+      "选两次测试，看看松键后过了多久，动画播到了哪里。",
+    ) +
+    '</p></div><div class="actions">' +
+    (step ? "" : btn("tour", t("Start guide", "开始引导"), "primary", "play")) +
+    btn("open", t("Open Recording", "打开记录"), "", "folder") +
+    btn(
+      "batches",
+      t("Compare Batches", "对比批次"),
+      "",
+      "compare",
+      current.focus ? "" : "disabled",
+    ) +
+    '</div></div><div class="meta">' +
+    t(
+      "Try the example or open local JSON / CSV files. No installation. No video input or automatic clipping detection.",
+      "直接体验示例，或打开本地 JSON / CSV 文件。无需安装，不支持视频或自动识别穿模。",
+    ) +
+    "</div>" +
+    (panel ? importer() : "") +
+    (notice ? '<div class="warn">' + notice + "</div>" : "") +
+    guide() +
+    '<div class="bar" style="margin-bottom:10px"><div class="row">' +
+    (step || panel || saved
+      ? ""
+      : btn(
+          "reset",
+          s.type === "sample"
+            ? t("↺ Reset example", "↺ 重置示例")
+            : t("View example", "查看示例"),
+          "flat",
+        )) +
+    (saved && !step
+      ? btn(
+          "restore",
+          t("Read-only demo · Return to workspace", "只读演示 · 返回工作区"),
+          "a",
+        )
+      : "") +
+    (undo && !saved ? btn("undo", t("Undo import", "撤销导入")) : "") +
+    '</div><small role="status">' +
+    (pending ? t("Unsaved labels · ", "标签未保存 · ") : "") +
+    t(
+      "Drop JSON / CSV anywhere · Reload clears data",
+      "可拖入 JSON / CSV · 刷新清空数据",
+    ) +
+    "</small></div>" +
+    (pending
+      ? '<div class="warn">' +
+        t(
+          "Export before leaving. Mobile and browser settings can suppress exit prompts. ",
+          "离开前请导出。浏览器设置或移动端可能阻止离开提示。",
+        ) +
+        (!saved
+          ? s.exported
+            ? btn("ack", t("I verified the CSV", "已核对下载的 CSV"))
+            : btn("save", t("Export labels", "导出标签"))
+          : t("Return to export.", "请返回工作区导出。")) +
+        "</div>"
+      : "") +
+    '<div id="plot">' +
+    timeline(current) +
+    '</div><div class="bottom">' +
+    comparison() +
+    log(current) +
+    "</div><footer><span>" +
+    brand.subtitle +
+    t(" · Based on ", " · 源自 ") +
+    brand.origin +
+    "</span><span>" +
+    t("Offline review", "离线复核") +
+    "</span></footer>";
+  resize();
+  const logBox = document.querySelector(".scroll");
+  logBox.scrollTop = s.logScroll || 0;
+  if (locate) revealSelected(logBox);
+  for (const x of document.querySelectorAll("select[id^=label]")) {
+    const src = s.data[+x.id.slice(5)].source;
+    if (src && src.end_reason !== "complete") {
+      x.options[1].disabled = true;
+      x.title = t(
+        "Interrupted window: cannot mark no clip seen",
+        "窗口中断，不能标为未见穿模",
+      );
     }
   }
+  if (saved)
+    document.querySelectorAll("select[id^=label]").forEach((x) => {
+      x.disabled = true;
+      x.title = t(
+        "Read-only walkthrough. Return to workspace to edit.",
+        "演示只读，返回工作区后可编辑。",
+      );
+    });
+  const el = $(target || old);
+  if (el) el.focus({ preventScroll: true });
 }
-function draw() {
-  const counts=summarizeTrials(subset);
-  const clock=$('clock').value;
-  $('axisTitle').textContent=clock===playback ?
-    T('Animation playback time (s)','动画播放时间（秒）') :
-    T('Time after release (s)','松键后经过的时间（秒）');
-  // Keep positions comparable as the batch filter changes.
-  const series=dataset.filter(d=>d.sequence===$('sequence').value);
-  const extent=Math.max(0,...series.map(d=>d[clock]??0));
-  const raw=Math.max(extent,.01)/4;
-  const scale=10**Math.floor(Math.log10(raw));
-  const step=scale*[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(x=>x*scale>=raw);
-  const end=step*4;
-  const root=$('tracks');
-  root.replaceChildren();
-  const dots = new Map();
-  for(const s of states) {
-    const track=node('div',undefined,'track');
-    const col=node('div',undefined,'caption '+s);
-    col.append(node('span',label(s)),node('strong',counts[s]));
-    const lane=node('div',undefined,'lane');
-    track.append(col,lane);root.append(track);
-    for(let i=0;i<5;i++) {
-      const tick=node('span',undefined,'tick');
-      tick.style.left=(i*25)+'%'; lane.append(tick);
+function resize() {
+  const w = $("track").clientWidth;
+  if (w !== trackWidth) {
+    helpOpen = $("readHelp")?.open ?? helpOpen;
+    trackWidth = w;
+    $("plot").innerHTML = timeline();
+  }
+}
+window.addEventListener("resize", resize);
+function restore() {
+  if (saved) s = saved;
+  saved = null;
+  step = 0;
+  after = false;
+}
+function demo(guided) {
+  closePanel();
+  if (!saved) saved = s;
+  s = example();
+  step = guided ? 1 : 0;
+  after = false;
+  s.axis = guided ? R : P;
+}
+function pin(i, r) {
+  s.auto = false;
+  if (r && r === s.pins[1 - i]) s.pins[1 - i] = s.pins[i];
+  s.pins[i] = r;
+  if (r) focusRow(r);
+}
+function download(text, name) {
+  const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  // Never offer a save acknowledgement for a file rejected by our byte gate.
+  if (blob.size > core.limits.csv) throw new RangeError("CSV byte budget exceeded");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportCSV() {
+  download(
+    core.toCSV(s.data),
+    s.synthetic || s.type === "sample" ? "synthetic-review" : "review",
+  );
+}
+root.addEventListener("click", (e) => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  const id = el.id;
+  let target;
+  if (step && (el.dataset.row != null || id.startsWith("set"))) step = 0;
+  if (step && ["batches", "swap", "playback", "release"].includes(id)) step = 0;
+  if (!["lang", "dismiss"].includes(id)) after = false;
+  if (id === "assign0" || id === "assign1") {
+    const r = view().focus;
+    if (!r) return;
+    const index = +id.at(-1);
+    if (s.pins[1 - index] === r) s.pins[1 - index] = s.pins[index];
+    s.pins[index] = r;
+    s.auto = false;
+    s.distribution = false;
+    step = 0;
+    target = "compare";
+  } else if (id === "prev" || id === "more") {
+    s.page += id === "more" ? 1 : -1;
+    document.querySelector(".scroll").scrollTop = 0;
+  } else if (id === "lang") zh = !zh;
+  else if (id === "compare" || id === "distribution") {
+    s.distribution = id === "distribution";
+    step = 0;
+  } else if (id === "ack") {
+    s.dirty = false;
+    s.exported = false;
+  } else if (id === "open") {
+    restore();
+    closePanel();
+    panel = true;
+    target = "files";
+  } else if (id === "reset" || id === "tour") {
+    if (id === "reset" && s.type === "sample" && !s.dirty) {
+      s = example();
+      after = false;
+    } else demo(id === "tour");
+    target = step ? "next" : "release";
+  } else if (id === "restore" || id === "exit") {
+    restore();
+    target = "tour";
+  } else if (id === "dismiss") after = false;
+  else if (id === "next" || id === "back" || id === "skip") {
+    step = id === "skip" ? 0 : step + (id === "next" ? 1 : -1);
+    if (step > 3) step = 0;
+    s.axis = step === 1 ? R : P;
+    after = !step;
+    target = step ? "next" : "release";
+  } else if (id === "playback" || id === "release")
+    s.axis = id === "playback" ? P : R;
+  else if (id === "swap") s.pins.reverse();
+  else if (id === "batches") {
+    const x = view().focus || s.focus,
+      y =
+        s.data.find(
+          (r) =>
+            r.batch !== x.batch &&
+            !!x.sequence &&
+            r.sequence === x.sequence &&
+            r.trial === x.trial,
+        ) ||
+        s.data.find(
+          (r) =>
+            r.batch !== x.batch && !!x.sequence && r.sequence === x.sequence,
+        ) ||
+        s.data.find((r) => r.batch !== x.batch);
+    if (y) {
+      s.batch = null;
+      s.pins = [x, y];
+      s.auto = true;
+      s.focus = x;
+      s.distribution = false;
+      s.filter = 0;
+      target = "pin1";
+    } else {
+      restore();
+      closePanel();
+      panel = true;
+      target = "files";
+      mode = "append";
     }
-    const records=subset.filter(d=>d.result===s && d[clock]!==null)
-      .sort((a,b)=>a[clock]-b[clock]);
-    // Group crowded dots using the current plot width. Keep all original trials in the table.
-    const gap = Math.min(1,Math.max(32,String(records.length).length*8+16)/Math.max(lane.clientWidth,1));
-    const groups=[];
-    for(const d of records) {
-      const x=d[clock]/end;
-      let g=groups[groups.length-1];
-      if(!g || x-g.x>=gap) {g={x,items:[]};groups.push(g)}
-      g.items.push(d);
-    }
-    for(const group of groups) {
-      const g=group.items, many=g.length>1;
-      const b=node('button',many?String(g.length):undefined,
-        'point '+s+(many?' group':'')+(g.includes(chosen)?' current':''));
-      b.trials=g;
-      b.style.left=group.x*100+'%';
-      b.title=label(s)+' · '+(many? T('Click to cycle through ','逐次切换 ')+g.length+T(' trials',' 条记录')+' · ':
-        g[0].batch+' / '+g[0].trial+' · ')+sec(g[0][clock])+(many?' – '+sec(g[g.length-1][clock]):'')+' s';
-      b.setAttribute('aria-label',b.title);
-      b.setAttribute('aria-pressed',String(g.includes(chosen)));
-      b.onclick=()=>selectRecord(g[(g.indexOf(chosen)+1)%g.length],true);
-      lane.append(b);
-    }
-    const dot = node('span',undefined,'exact-dot');
-    dot.setAttribute('aria-hidden','true');
-    lane.append(dot);
-    dots.set(s,dot);
-  }
-  const axis=node('div',undefined,'axis'), marks=node('div',undefined,'marks');
-  for(let i=0;i<5;i++) {
-    const mark=node('span',+(i*step).toPrecision(6));
-    mark.style.left=(i*25)+'%'; marks.append(mark);
-  }
-  axis.append(node('span'),marks);root.append(axis);
-  // Show fewer labels when adjacent numbers would collide.
-  const width=marks.clientWidth;
-  const needed=Math.max(...Array.from(marks.children,el=>el.textContent.length))*8+6;
-  const stride=width<2*needed?4:width<4*needed?2:1;
-  Array.from(marks.children).forEach((mark,i)=>{mark.hidden=i%stride!==0});
-  const n=subset.filter(d=>d[clock]===null).length;
-  axis.hidden=n===subset.length;
-  const overlay = node('div',undefined,'cursorGrid');
-  overlay.setAttribute('aria-hidden','true');
-  const cursorLane = node('div',undefined,'cursorLane');
-  const line = node('div',undefined,'exact-line'), tag = node('span',undefined,'exact-label');
-  cursorLane.append(line,tag);
-  overlay.append(cursorLane);
-  root.append(overlay);
-  cursor = {overlay,line,tag,dots,end,clock};
-  updateCursor();
-  $('missing').textContent=n?T(n+' trial(s) lack this time. See the table or switch the time axis.',n+' 次缺少当前时间，请查看表格或切换时间轴。'):
-    T('Click a numbered dot repeatedly to cycle through its trials.','重复点击带数字的圆点，逐次查看记录。');
-}
-function updateCursor() {
-  const {overlay,line,tag,dots,end,clock} = cursor;
-  const value = chosen?.[clock] ?? null;
-  const position = value === null ? '' : 100 * value / end + '%';
-  overlay.hidden = value === null;
-  line.style.left = position;
-  tag.textContent = value === null ? '' : exactSeconds(value);
-  const half = Math.ceil(tag.textContent.length * 3.65 + 7)+'px';
-  tag.style.left = position ? 'clamp('+half+', '+position+', calc(100% - '+half+'))' : '';
-  for (const [state,dot] of dots) {
-    dot.hidden = value === null || state !== chosen.result;
-    dot.style.left = position;
-  }
-}
-const seconds = value => sec(value)+(value===null?'':' s');
-function exactSeconds(value) {
-  if (value === null) return '—';
-  const rounded = sec(value);
-  return (+rounded === value ? rounded : String(value))+' s';
-}
-function detail() {
-  const d=chosen, box=$('detail');box.replaceChildren();
-  const byRelease=$('clock').value===elapsed;
-  const primary=byRelease?elapsed:playback;
-  const secondary=byRelease?playback:elapsed;
-  updatePin();
-  if(!d) return;
-  box.append(node('span',label(d.result),'indicator '+d.result),node('div',d.batch+' / '+d.trial,'mark'),
-    node('div',byRelease?T('After release','松键后'):T('Animation playback time','动画播放时间'),'tiny'),
-    node('div',seconds(d[primary]),'value primaryValue'),node('hr'));
-  for(const [k,v] of [[byRelease?T('Playback','动画播放'):T('After release','松键后'),seconds(d[secondary])],
-    [T('Camera pitch','相机俯仰角'),pitch(d.pitch_deg)]]) {
-    const row=node('div',undefined,'smallRow');
-    row.append(node('span',k,'tiny'),node('strong',v));box.append(row);
-  }
-}
-function table() {
-  const data=subset.filter(d=>!$('result').value||d.result===$('result').value);
-  const root=$('rows');root.replaceChildren();
-  const headers=document.querySelectorAll('thead th');
-  for(const d of data.slice(page*pageSize,(page+1)*pageSize)) {
-    const tr=node('tr');
-    tr.classList.toggle('active',d===chosen);
-    const id=node('td'), b=node('button',d.trial,'link');
-    tr.record=d;
-    b.setAttribute('aria-pressed',String(d===chosen));
-    b.onclick=()=>selectRecord(d);
-    id.append(b);
-    tr.append(node('td',d.batch),id,node('td',sec(d.selected_time_s)),node('td',sec(d.release_elapsed_s)),
-      node('td',pitch(d.pitch_deg)),node('td',label(d.result),d.result));
-    Array.from(tr.children).forEach((cell,i)=>{cell.dataset.label=headers[i].textContent});
-    root.append(tr);
-  }
-  $('pages').textContent=data.length?(page*pageSize+1)+'–'+Math.min((page+1)*pageSize,data.length)+' / '+data.length :
-    T('No trials with this result.','本筛选条件下无记录。');
-  $('prev').disabled=page===0;
-  $('next').disabled=(page+1)*pageSize>=data.length;
-}
-function download(text,name) {
-  const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
-  const a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-$('save').onclick=()=>download(demo,'example.csv');
-$('template').onclick=$('blank').onclick=()=>download(demo.split('\n')[0]+'\n','template.csv');
-$('lang').onclick=()=>{zh=!zh;localize()};
-$('sequence').onchange=()=>{updateBatches('');refresh()};
-$('batch').onchange=()=>refresh();
-$('clock').onchange=()=>{draw();detail()};
-$('result').onchange=()=>{page=0;table()};
-$('prev').onclick=()=>{page--;table()};
-$('next').onclick=()=>{page++;table()};
-$('load').onclick=()=>$('file').click();
-$('reset').onclick=()=>{
-  showError(null);
-  if(fileName) {dataset=demoRows;fileName='';pins=[];localize(true)}
-  else {$('help').open=true;$('help').scrollIntoView({block:'center'})}
-};
-$('file').onchange=async ev=>{
-  const file=ev.target.files[0];if(!file)return;
-  ev.target.value='';
-  showError(null);
-  $('reset').disabled=$('load').disabled=true;
-  try {
-    if(file.size>2097152) {
-      showError({message:'File exceeds 2 MiB.',zhMessage:'文件超过 2 MiB。'});
+  } else if (id === "cancel") closePanel();
+  else if (id === "template")
+    return download(sample.split("\n")[0] + "\r\n", "template");
+  else if (id === "sampleCSV") return download(sample, "synthetic");
+  else if (id === "export" || id === "save") {
+    try {
+      exportCSV();
+      notice = "";
+    } catch {
+      notice = t(
+        "Download failed. Labels kept. Retry export.",
+        "下载失败，标签已保留，请重试。",
+      );
+      s.exported = false;
+      render();
       return;
     }
-    const csv=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
-    const rows=parseTrials(csv);
-    matchesDemo=csv.replace(/\r\n?/g,'\n').trim()===demo.trim();
-    dataset=rows;
-    pins=[];
-    fileName=file.name;
-    localize(true);
-  } catch(err) {
-    showError(err.zhMessage ? err : {
-      message:'Cannot read file. Save it as UTF-8 CSV and try again.',
-      zhMessage:'无法读取文件，请另存为 UTF-8 CSV 后重试。'
-    });
-  } finally {$('reset').disabled=$('load').disabled=false}
-};
-function updatePin() {
-  const button = $('pin');
-  const pinned = pins.includes(chosen);
-  button.hidden = !chosen;
-  button.disabled = pins.length === 2 && !pinned;
-  button.setAttribute('aria-pressed',String(pinned));
-  button.textContent = pinned ? T('Remove from comparison','从对比中移除') :
-    button.disabled ? T('Comparison full','已选两次') :
-    T('Add to comparison','加入对比');
-}
-function renderComparison() {
-  const panel = $('comparison'), body = $('compareBody');
-  panel.hidden = !pins.length;
-  $('compareStatus').textContent = pins.length === 1 ?
-    T('1 of 2 selected. Choose another trial, then add it to comparison.','已选 1 / 2。选择另一条试次，再将它加入对比。') :
-    T('2 of 2 selected. Δ shows the absolute difference.','已选 2 / 2。Δ 表示绝对差值。');
-  renderPair(body,pins);
-}
-function renderPair(root, pair) {
-  root.replaceChildren();
-  if (!pair.length) return;
-  const [a,b] = pair;
-  const grid = node('div',undefined,'compare-grid');
-  grid.setAttribute('role','table');
-  grid.setAttribute('aria-label',T('Trial comparison values','双试次对比数值'));
-  const append = (name, values, head = false) => {
-    const row = node('div',undefined,'compare-row');
-    row.setAttribute('role','row');
-    [name,...values].forEach((value,index) => {
-      const cell = node('div',value,'compare-cell '+(head?'compare-head':index===0?'compare-field':'compare-value'));
-      cell.setAttribute('role',head?'columnheader':index===0?'rowheader':'cell');
-      row.append(cell);
-    });
-    grid.append(row);
-  };
-  const text = (name,key,format) => append(name,[
-    a[key] ? format(a[key]) : '—', b?.[key] ? format(b[key]) : '—', '—'
-  ]);
-  const measure = (name,key,format) => {
-    const left = a[key], right = b?.[key] ?? null;
-    const delta = left === null || right === null ? null : Math.abs(left-right);
-    // Round arithmetic noise without losing the precision of small measurements.
-    append(name,[format(left),format(right),format(delta === null ? null : +delta.toPrecision(12))]);
-  };
-  append(T('Field','字段'),[T('Trial 1','试次 1'),T('Trial 2','试次 2'),'Δ'],true);
-  text(T('Trial ID','试次编号'),'trial',String);
-  text(T('Batch','批次'),'batch',String);
-  text(T('Sequence','动画片段'),'sequence',String);
-  measure(T('Playback','动画播放'),playback,exactSeconds);
-  measure(T('After release','松键后'),elapsed,exactSeconds);
-  measure(T('Camera pitch','相机俯仰角'),'pitch_deg',pitch);
-  text(T('Result','人工结果'),'result',label);
-  const notes = node('div',undefined,'compare-notes');
-  notes.append(
-    node('p',T('Measurements: playback, time after release, and camera pitch. Result: manual observation.',
-      '测量数据包括动画播放时间、松键后时间和相机俯仰角。结果来自人工观察。')),
-    node('p',T('Interpretation: a difference alone cannot explain clipping or establish a Pose Search exclusion range.',
-      '判断时请结合原始画面。差值本身无法解释穿模原因，也无法确定 Pose Search 排除区间。'))
-  );
-  root.append(grid,notes);
-}
-$('pin').onclick = () => {
-  if (!chosen) return;
-  if (pins.includes(chosen)) pins = pins.filter(row => row !== chosen);
-  else if (pins.length < 2) pins.push(chosen);
-  updatePin();
-  renderComparison();
-};
-$('clearCompare').onclick = () => {
-  pins = [];
-  updatePin();
-  renderComparison();
-  $('pin').focus();
-};
-
-const guidedPair = demoRows.filter(row => row.sequence === 'Demo_Stop_Right' &&
-  row.batch === 'A' && ['T04','T08'].includes(row.trial));
-function renderGuide() {
-  const title = [
-    T('Same time after release','相同的松键后时间'),
-    T('Different animation positions','不同的动画播放位置'),
-    T('Compare the two trials','对照两条试次')
-  ][guideIndex];
-  $('guideStep').textContent = (guideIndex+1)+' / 3 · '+title;
-  const box = $('guideText');
-  box.replaceChildren();
-  $('guidePrev').disabled = guideIndex===0;
-  $('guideNext').textContent = guideIndex===2 ? T('Finish','完成') : T('Next','下一步');
-  if (guideIndex===2) {
-    box.append(node('p',T('The labels differ at the same release time. Replay the chosen frames and check the active pose and blend before drawing a conclusion.',
-      '两次试次的松键后时间相同，人工标签却不同。请回看所选帧、核对实际姿势和混合过程，再判断原因。')));
-    const pair = node('div');
-    renderPair(pair,guidedPair);
-    box.append(pair);
-    return;
+    if (!s.dirty) return;
+    s.exported = true;
+    target = "ack";
+  } else if (id === "replace" || id === "append") {
+    mode = id;
+    ok = false;
+  } else if (id === "apply" && allowed()) {
+    let next;
+    try {
+      next = core.apply(plan(), s.data, { confirmReplace: ok || !needsOK() });
+    } catch (e) {
+      notice = esc(t(e.message, e.zhMessage));
+      render();
+      return;
+    }
+    undo = s;
+    s = session(next, "local");
+    s.synthetic =
+      next.every((r) => syntheticHashes.includes(r.source?.sha256)) ||
+      core.toCSV(next) === core.toCSV(rows);
+    if (mode === "append") s.dirty = undo.dirty;
+    closePanel();
+    target = "undo";
+  } else if (id === "undo") {
+    s = undo;
+    undo = null;
+    closePanel();
+  } else if (el.dataset.row != null) {
+    s.focus = s.data[+el.dataset.row];
+    target = id;
+  } else if (id.startsWith("set")) {
+    pin(+id[3], s.data[+id.slice(5)]);
+  } else return;
+  const locate = el.dataset.row != null || id.startsWith("set") ||
+    id === "assign0" || id === "assign1" || (id === "batches" && target === "pin1");
+  render(target, locate);
+  if (target) $(target)?.scrollIntoView({ block: "nearest" });
+  if (id === "batches" && target === "pin1")
+    $("comparison").scrollIntoView({ block: "nearest" });
+});
+root.addEventListener("change", (e) => {
+  const { id, value, files, checked } = e.target,
+    i = +value;
+  if (id === "files") return load([...files]);
+  after = false;
+  if (step && id !== "confirm") step = 0;
+  if (id === "confirm") ok = checked;
+  else if (id === "sequence" || id === "batch") {
+    if (id === "sequence") {
+      s.seq = uniq("sequence")[i];
+      s.batch = null;
+    } else {
+      s.batch = uniq("batch")[i - 1] ?? null;
+      if (!subset().length)
+        s.seq = s.data.find((r) => r.batch === s.batch).sequence;
+    }
+    const list = subset();
+    s.auto = false;
+    s.focus = list[0];
+    s.pins = [list[0], list[1]];
+    s.filter = 0;
+  } else if (id === "result") {
+    s.filter = i;
+  } else if (id.startsWith("pin")) pin(+id[3], s.data[i - 1]);
+  else if (id.startsWith("label")) {
+    const pos = +id.slice(5),
+      prior = s.data[pos];
+    if (saved) return;
+    if (s.type === "sample") prior.result = states[i];
+    else {
+      try {
+        s.data = core.label(s.data, pos, states[i]);
+      } catch (e) {
+        notice = esc(t(e.message, e.zhMessage));
+        render();
+        return;
+      }
+      if (s.focus === prior) s.focus = s.data[pos];
+      s.pins = s.pins.map((x) => (x === prior ? s.data[pos] : x));
+    }
+    s.edited = true;
+    s.dirty = true;
+    s.exported = false;
+    ok = false;
+    undo = null;
+  } else return;
+  if (id === "result" || id.startsWith("label")) {
+    const { list, focus } = view();
+    if (focus) s.focus = focus;
+    if (
+      s.filter &&
+      (s.pins.some((r) => r && !list.includes(r)) ||
+        (!s.pins[0] && list.length))
+    ) {
+      s.pins = list.slice(0, 2);
+      while (s.pins.length < 2) s.pins.push(undefined);
+      s.auto = false;
+    }
+    if (!s.filter && !s.pins[0]) s.pins = [list[0], list[1]];
   }
-  const releaseView = guideIndex===0;
-  const key = releaseView ? elapsed : playback;
-  const limit = releaseView ? 0.5 : 2;
-  const note = releaseView ?
-    T('Both trials were observed 0.350 s after release with a camera pitch of −80°. Next, compare where each animation was playing.',
-      '两次都在松键后 0.350 秒观察，相机俯仰角都是 −80°。下一步看动画分别播放到哪里。') :
-    T('The input clock and animation clock start at different events. At the same release time, T04 is at 0.910 s while T08 is at 1.550 s.',
-      '输入和动画各有自己的计时起点。松键后时间相同时，T04 的动画播到 0.910 秒，T08 则播到 1.550 秒。');
-  const plot = node('div',undefined,'guide-plot');
-  for (const trial of guidedPair) {
-    const lane = node('div',undefined,'mini');
-    const mark = node('span',seconds(trial[key]));
-    mark.style.left = 100*trial[key]/limit+'%';
-    lane.append(mark);
-    plot.append(node('strong',trial.trial),lane);
+  const locate = ["sequence", "batch", "result"].includes(id) ||
+    (id.startsWith("pin") && i > 0) || (id.startsWith("label") && s.filter !== 0);
+  render(undefined, locate);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (panel) closePanel();
+    else if (saved) restore();
+    else return;
+    render("tour");
   }
-  const scale = node('div',undefined,'mini-scale');
-  scale.append(node('span','0 s'),node('span',limit+' s'));
-  plot.append(node('span'),scale);
-  box.append(node('p',note),plot);
-}
-function closeGuide() {
-  $('guided').hidden = true;
-  $('guideStart').setAttribute('aria-expanded','false');
-  $('guideStart').textContent = T('Replay Guided Demo','重新体验引导演示');
-  $('guideStart').dataset.t = 'Replay Guided Demo|重新体验引导演示';
-  $('guideStart').focus();
-}
-$('guideStart').onclick = () => {
-  if ($('guided').hidden) guideIndex = 0;
-  $('guided').hidden = false;
-  $('guideStart').setAttribute('aria-expanded','true');
-  renderGuide();
-  $('guideTitle').focus();
-};
-$('guidePrev').onclick = () => {
-  if (guideIndex>0) guideIndex--;
-  renderGuide();
-  if (!guideIndex) $('guideNext').focus();
-};
-$('guideNext').onclick = () => {
-  if (guideIndex===2) closeGuide();
-  else { guideIndex++; renderGuide(); }
-};
-$('guideExit').onclick = $('guideSkip').onclick = closeGuide;
-$('guideRestart').onclick = () => {
-  guideIndex = 0;
-  renderGuide();
-  $('guideTitle').focus();
-};
-$('guided').onkeydown = event => {
-  if (event.key==='Escape') { event.preventDefault(); closeGuide(); }
-};
-let redraw;
-window.addEventListener('resize',()=>{clearTimeout(redraw);redraw=setTimeout(draw,100)});
-localize(true);
+});
+document.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  root.classList.add("drag");
+});
+document.addEventListener("dragleave", (e) => {
+  if (!e.relatedTarget) root.classList.remove("drag");
+});
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  root.classList.remove("drag");
+  if (e.dataTransfer.files.length) {
+    load([...e.dataTransfer.files]);
+    $("files")?.scrollIntoView({ block: "center" });
+  }
+});
+render();
 
-</script>
-</body></html>
+</script><!--
+MIT License
+
+Copyright (c) 2026 Bruce-xzzx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></body></html>
